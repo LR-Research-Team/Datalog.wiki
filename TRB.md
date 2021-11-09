@@ -1,4 +1,4 @@
-The TRB files are containers with various sections used to define the model (textures, shaders, skeleton, geometry etc).
+The TRB files are containers with various sections used to define the model (textures, shaders, skeleton, geometry etc). A binary template for this file format can be found [here](https://github.com/LR-Research-Team/010-binary-templates/tree/main/Model%20formats).
 
 ## Sections
 
