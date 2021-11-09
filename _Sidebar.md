@@ -6,6 +6,7 @@
 
    <details>
    <summary>Database Formats</summary>
+
    </details> 
 
    <details>
@@ -14,7 +15,10 @@
 
    <details>
    <summary>Model Formats</summary>
+
+   * [TRB](https://github.com/LR-Research-Team/Datalog/wiki/TRB)
    </details>
+
 * Guides
 * Resources  
 * Miscellaneous
