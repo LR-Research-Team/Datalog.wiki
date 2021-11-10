@@ -14,7 +14,7 @@
    </details>
 
    <details>
-   <summary>Model Formats</summary>
+   <summary>Model/Texture Formats</summary>
 
    * [TRB](https://github.com/LR-Research-Team/Datalog/wiki/TRB)
    </details>
