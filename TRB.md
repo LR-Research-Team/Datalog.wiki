@@ -105,6 +105,33 @@ Finally the SEDBtxb section is 16 bytes aligned, some 0 padding is used to prope
 
 ### SEDBelb
 
+This section is used to define the ["sockets"](https://docs.unrealengine.com/4.27/en-US/WorkingWithContent/Types/SkeletalMeshes/Sockets/), which are used as location to attach weapons, accessories etc.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x30 | SectionHeader| The header of this section |
+| 0x30 | 0x4 | UInt32| Socket count  |
+| 0x34 | 0xC | UInt32[3]| Reserved, always null |
+
+Next are some structs (socket count of them) used to define the names, bone parenting and location info of the sockets. 
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32| Parent bone name offset (relative to the beginning of the SEDBelb section) |
+| 0x4 | 0x4 | UInt32| Socket name offset (relative to the beginning of the SEDBelb section) |
+| 0x8 | 0xC | Float32[3]| Socket location, in local space (i.e. relative to the parent bone) |
+| 0x14 | 0xC | Float32[3]| Reserved, always null. May be padding. |
+
+Next some euler angles (socket count of them), used to define the socket rotation.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | Float32| X axis rotation (in radians) |
+| 0x4 | 0x4 | Float32| Y axis rotation (in radians) |
+| 0x8 | 0x4 | Float32| Z axis rotation (in radians) |
+
+Finally, a section where all the null-terminated strings referenced by the previous offsets are packed. Socket names and their bone parent names can be found here.
+
 --------------------------------
 
 ### SEDBPHB
