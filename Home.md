@@ -6,5 +6,5 @@ The XIII trilogy modding scene is currently in its infancy/investigation phases.
 
 ## Credits
 
--Rich Whitehouse, revelation, nohbody for the initial research on various formats
--The LR Research Team 
+* Rich Whitehouse, revelation, nohbody for the initial research on various formats
+* The LR Research Team 
