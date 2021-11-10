@@ -1,8 +1,8 @@
 The TRB files are containers with various sections used to define the model (textures, shaders, skeleton, geometry etc). A binary template for this file format can be found [here](https://github.com/LR-Research-Team/010-binary-templates/tree/main/Model%20formats).
 
-## Sections
+# Sections
 
-### Section Header
+## Section Header
 
 The following header is for all the different sections.
 
@@ -16,9 +16,9 @@ The following header is for all the different sections.
 | 0x10 | 0x4 | UInt32 | Section size, header included |
 | 0x14 | 0x1C | UInt32[7] | Reserved, always null |
 
-### Section Types
+## Section Types
 
-#### SEDBRES
+### SEDBRES
 
 This section is used to define and encapsulate all the other ones. It contains information such as the sections count, offsets and other info. To avoid confusion, sections contained in this one will be called "subsections".
 
@@ -41,26 +41,72 @@ Next are the actual subsection definitions, which are 0x10 in length (their numb
 
 --------------------------------
 
-#### SEDBtxb
+### SEDBtxb
+
+This section is used to define a single texture (so each texture used by the model will have an associated SEDBtxb section).
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x30 | SectionHeader| The header of this section |
+| 0x30 | 0x4 | UInt32| GTEX (defined below) offset ?  |
+| 0x34 | 0xC | UInt32[3]| Reserved, always null |
+
+After this comes the **GTEX chunk**, which is used to define the texture specs :
+
+#### GTEX
+
+N.B.: This chunk is in Big Endian.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32| FourCC. Always 0x47544558 (GTEX) |
+| 0x4 | 0x2 | UInt16| Version |
+| 0x6 | 0x1 | UInt8 | Texture format (see below) |
+| 0x7 | 0x1 | UInt8 | Mipmap Count |
+| 0x8 | 0x1 | UInt8 | Unknown (srgb flag or something ?) |
+| 0x9 | 0x1 | UInt8 | Boolean, 1 if cubemap |
+| 0xA | 0x2 | UInt16 | Width |
+| 0xC | 0x2 | UInt16 | Height |
+| 0xE | 0x2 | UInt16 | Depth |
+| 0x10 | 0x4 | UInt32 | Mipmap information offset (relative to the GTEX start) |
+| 0x14 | 0x4 | UInt32 | Reserved (always null) |
+
+The texture formats are the following : 
+
+| Value | Format |
+| --- | --- | 
+| 0x3 | R8G8B8A8 | 
+| 0x18 | DXT1 | 
+| 0x19 | DXT3 | 
+| 0x1A | DXT5 |
+
+Next (at the mip info offset) are the actual mip specs definitions. They define the necessary information to extract the texture data from the associated **IMGB** file.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32| Mip data offset (in the imgb file)|
+| 0x4 | 0x4 | UInt32| Mip data size|
+
+Finally SEDBtxb is 16 bytes aligned, some 0 padding is used to align if necessary.
 
 --------------------------------
 
-#### SEDBshd
+### SEDBshd
 
 --------------------------------
 
-#### SEDBwrb
+### SEDBwrb
 
 --------------------------------
 
-#### SEDBSKL
+### SEDBSKL
 
 --------------------------------
 
-#### SEDBelb
+### SEDBelb
 
 --------------------------------
 
-#### SEDBPHB
+### SEDBPHB
 
 --------------------------------
