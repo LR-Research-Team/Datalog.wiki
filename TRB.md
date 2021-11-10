@@ -87,7 +87,7 @@ Next (at the mip info offset) are the actual mip specs definitions. They define 
 | 0x0 | 0x4 | UInt32| Mip data offset (in the imgb file)|
 | 0x4 | 0x4 | UInt32| Mip data size|
 
-Finally SEDBtxb is 16 bytes aligned, some 0 padding is used to align if necessary.
+Finally the SEDBtxb section is 16 bytes aligned, some 0 padding is used to properly align if necessary.
 
 --------------------------------
 
