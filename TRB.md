@@ -98,7 +98,7 @@ This struct defines the necessary information to extract the texture data from t
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
-| 0x30 | Variable | SHD | SHD Chunk |
+| 0x30 | Variable | [SHD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SHD) | SHD Chunk |
 
 --------------------------------
 
@@ -163,6 +163,16 @@ The following header is for all the different chunks.
 | 0x8 | 0x4 | UInt32 | Chunk Size (arbitrary, depending on the chunk it may be the size, size - 0xC, size - 0x4 etc)|
 | 0xC | 0x4 | UInt32 | Next chunk offset (a 0 value means there's none) |
 
+### FILE
+
+### VCAP
+
+### PCAP
+
+### PRAM
+
+--------------------------------
+
 ## Chunk Containers
 
 ### Chunk Container Header
@@ -175,4 +185,15 @@ The following header is for all the different chunks.
 | 0x10 | 0x4 | UInt32 | Children chunk count |
 | 0x14 | 0xC | UInt32[3]| Reserved, always null.|
 
-### Chunk Container Header
+### SHD
+
+This is the main chunk container for the shader section.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | Variable | [FILE[9]](https://github.com/LR-Research-Team/Datalog/wiki/TRB#FILE) | FILE Chunks |
+| Variable | 0x20 | [VCAP](https://github.com/LR-Research-Team/Datalog/wiki/TRB#VCAP) | VCAP Chunk |
+| Variable | 0x90 | [PCAP](https://github.com/LR-Research-Team/Datalog/wiki/TRB#PCAP) | PCAP Chunk |
+| Variable | Variable | [PRAM](https://github.com/LR-Research-Team/Datalog/wiki/TRB#PRAM) | PRAM Chunk |
+
+--------------------------------
