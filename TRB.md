@@ -165,6 +165,22 @@ The following header is for all the different chunks.
 
 ### FILE
 
+This chunk contains the actual DX9 shader code and name. As of now the best way to disassemble/decompile the bytecode is to use the following [PR build](https://github.com/spacehamster/DXDecompiler/pull/10).
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x4 | UInt32 | Shader block size (starting from the checksum, see below) |
+| 0x14 | 0x4 | UInt32 | Shader name offset (relative to the chunk header's end)|
+| 0x18 | 0x4 | UInt32 | Shader block offset (relative to the chunk header's end)|
+| Shader name offset | Variable | Stringz | Shader name|
+| Shader block offset | 0x10 | UInt8[16] | MD5 checksum of the shader bytecode|
+| Shader block offset + 0x10| 0x4 | UInt32 | Shader bytecode length|
+| Shader block offset + 0x14| 0x4 | UInt32 | Unknown|
+| Shader block offset + 0x18| 0x8 | UInt32[2] | Reserved (always null ?)|
+| Shader block offset + 0x20| Variable | Bytecode | DX9 shader bytecode|
+
+
 ### VCAP
 
 ### PCAP
