@@ -47,7 +47,7 @@ This section is used to define a single texture (so each texture used by the mod
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x30 | SectionHeader| The header of this section |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
 | 0x30 | 0x4 | UInt32| GTEX Chunk offset ?  |
 | 0x34 | 0xC | UInt32[3]| Reserved, always null |
 | GTEX Chunk Offset | Variable | [GTEX](https://github.com/LR-Research-Team/Datalog/wiki/TRB#gtex)| GTEX Chunk |
@@ -97,7 +97,7 @@ This struct defines the necessary information to extract the texture data from t
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x30 | SectionHeader| The header of this section |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
 | 0x30 | Variable | SHD | SHD Chunk |
 
 --------------------------------
@@ -116,7 +116,7 @@ This section is used to define the ["sockets"](https://docs.unrealengine.com/4.2
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x30 | SectionHeader| The header of this section |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
 | 0x30 | 0x4 | UInt32| Socket count  |
 | 0x34 | 0xC | UInt32[3]| Reserved, always null |
 
