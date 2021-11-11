@@ -48,8 +48,11 @@ This section is used to define a single texture (so each texture used by the mod
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x30 | SectionHeader| The header of this section |
-| 0x30 | 0x4 | UInt32| GTEX (defined below) offset ?  |
+| 0x30 | 0x4 | UInt32| GTEX Chunk offset ?  |
 | 0x34 | 0xC | UInt32[3]| Reserved, always null |
+| GTEX Chunk Offset | Variable | [GTEX](https://github.com/LR-Research-Team/Datalog/wiki/TRB#gtex)| GTEX Chunk |
+
+N.B.: The SEDBtxb section is 16 bytes aligned, some 0 padding is used to properly align if necessary.
 
 #### GTEX
 
@@ -69,9 +72,6 @@ N.B.: This chunk is in Big Endian.
 | 0x10 | 0x4 | UInt32 | Mipmap information offset (relative to the GTEX start) |
 | 0x14 | 0x4 | UInt32 | Reserved (always null) |
 | Mip Info Offset | 0x8 x Mipmap Count | [Mipmap Specs](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mipmap-specs)[Mipmap Count] | The mipmaps' information |
-
-N.B.: The SEDBtxb section is 16 bytes aligned, some 0 padding is used to properly align if necessary.
-
 
 #### Texture Format
 
