@@ -93,6 +93,11 @@ Finally the SEDBtxb section is 16 bytes aligned, some 0 padding is used to prope
 
 ### SEDBshd
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x30 | SectionHeader| The header of this section |
+| 0x30 | Variable | SHD Chunk |
+
 --------------------------------
 
 ### SEDBwrb
@@ -137,3 +142,33 @@ Finally, a section where all the null-terminated strings referenced by the previ
 ### SEDBPHB
 
 --------------------------------
+
+
+# Chunks
+
+Chunks are structures used to subdivide the above sections in several blocks of information. There are two chunk types : chunks and chunk containers. The latter are used to "pack" several chunks, which will be referred to as their "children".
+
+## Chunks 
+
+### Chunk Header
+
+The following header is for all the different chunks.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32| FourCC, used to define the chunk |
+| 0x4 | 0x4 | UInt32 | Version |
+| 0x8 | 0x4 | UInt32 | Chunk Size (arbitrary, depending on the chunk it may be the size, size - 0xC, size - 0x4 etc)|
+| 0xC | 0x4 | UInt32 | Next chunk offset (a 0 value means there's none) |
+
+### Chunk Containers
+
+### Chunk Container Header
+
+The following header is for all the different chunks.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB/_edit#chunk-header) | Chunk Header |
+| 0x10 | 0x4 | UInt32 | Children chunk count |
+| 0x14 | 0xC | UInt32[3]| Reserved, always null.|
