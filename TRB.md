@@ -68,6 +68,10 @@ N.B.: This chunk is in Big Endian.
 | 0xE | 0x2 | UInt16 | Depth |
 | 0x10 | 0x4 | UInt32 | Mipmap information offset (relative to the GTEX start) |
 | 0x14 | 0x4 | UInt32 | Reserved (always null) |
+| Mip Info Offset | 0x8 x Mipmap Count | [Mipmap Specs](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mipmap-specs)[Mipmap Count] | The mipmaps' information |
+
+N.B.: The SEDBtxb section is 16 bytes aligned, some 0 padding is used to properly align if necessary.
+
 
 #### Texture Format
 
@@ -86,8 +90,6 @@ This struct defines the necessary information to extract the texture data from t
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32| Mip data offset (in the paired imgb file)|
 | 0x4 | 0x4 | UInt32| Mip data size|
-
-Finally the SEDBtxb section is 16 bytes aligned, some 0 padding is used to properly align if necessary.
 
 --------------------------------
 
