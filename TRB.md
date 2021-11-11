@@ -51,8 +51,6 @@ This section is used to define a single texture (so each texture used by the mod
 | 0x30 | 0x4 | UInt32| GTEX (defined below) offset ?  |
 | 0x34 | 0xC | UInt32[3]| Reserved, always null |
 
-After this comes the **GTEX chunk**, which is used to define the texture specs :
-
 #### GTEX
 
 N.B.: This chunk is in Big Endian.
@@ -71,7 +69,7 @@ N.B.: This chunk is in Big Endian.
 | 0x10 | 0x4 | UInt32 | Mipmap information offset (relative to the GTEX start) |
 | 0x14 | 0x4 | UInt32 | Reserved (always null) |
 
-The texture formats are the following : 
+#### Texture format
 
 | Value | Format |
 | --- | --- | 
@@ -80,11 +78,13 @@ The texture formats are the following :
 | 0x19 | DXT3 | 
 | 0x1A | DXT5 |
 
-Next (at the mip info offset) are the actual mip specs definitions. They define the necessary information to extract the texture data from the associated **IMGB** file.
+#### Mipmap specs
+
+This struct defines the necessary information to extract the texture data from the associated **IMGB** file.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x4 | UInt32| Mip data offset (in the imgb file)|
+| 0x0 | 0x4 | UInt32| Mip data offset (in the paired imgb file)|
 | 0x4 | 0x4 | UInt32| Mip data size|
 
 Finally the SEDBtxb section is 16 bytes aligned, some 0 padding is used to properly align if necessary.
@@ -96,7 +96,7 @@ Finally the SEDBtxb section is 16 bytes aligned, some 0 padding is used to prope
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x30 | SectionHeader| The header of this section |
-| 0x30 | Variable | SHD Chunk |
+| 0x30 | Variable | SHD | SHD Chunk |
 
 --------------------------------
 
