@@ -163,7 +163,7 @@ The following header is for all the different chunks.
 | 0x8 | 0x4 | UInt32 | Chunk Size (arbitrary, depending on the chunk it may be the size, size - 0xC, size - 0x4 etc)|
 | 0xC | 0x4 | UInt32 | Next chunk offset (a 0 value means there's none) |
 
-### Chunk Containers
+## Chunk Containers
 
 ### Chunk Container Header
 
@@ -174,3 +174,5 @@ The following header is for all the different chunks.
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x4 | UInt32 | Children chunk count |
 | 0x14 | 0xC | UInt32[3]| Reserved, always null.|
+
+### Chunk Container Header
