@@ -24,7 +24,7 @@ This section is used to define and encapsulate all the other ones. It contains i
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x30 | SectionHeader| The header of this section |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
 | 0x30 | 0x4 | UInt32| File paths count, this should match the subsection count |
 | 0x34 | 0x4 | UInt32| File paths offset, relative to the beginning of the first subsection |
 | 0x38 | 0x4 | UInt32| Subsection count |
