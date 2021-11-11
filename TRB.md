@@ -169,6 +169,6 @@ The following header is for all the different chunks.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB/_edit#chunk-header) | Chunk Header |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x4 | UInt32 | Children chunk count |
 | 0x14 | 0xC | UInt32[3]| Reserved, always null.|
