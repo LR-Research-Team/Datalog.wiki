@@ -59,7 +59,7 @@ N.B.: This chunk is in Big Endian.
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32| FourCC. Always 0x47544558 (GTEX) |
 | 0x4 | 0x2 | UInt16| Version |
-| 0x6 | 0x1 | UInt8 | Texture format (see below) |
+| 0x6 | 0x1 | UInt8 | [Texture format](https://github.com/LR-Research-Team/Datalog/wiki/TRB#texture-format) |
 | 0x7 | 0x1 | UInt8 | Mipmap Count |
 | 0x8 | 0x1 | UInt8 | Unknown (srgb flag or something ?) |
 | 0x9 | 0x1 | UInt8 | Boolean, 1 if cubemap |
@@ -69,7 +69,7 @@ N.B.: This chunk is in Big Endian.
 | 0x10 | 0x4 | UInt32 | Mipmap information offset (relative to the GTEX start) |
 | 0x14 | 0x4 | UInt32 | Reserved (always null) |
 
-#### Texture format
+#### Texture Format
 
 | Value | Format |
 | --- | --- | 
@@ -78,7 +78,7 @@ N.B.: This chunk is in Big Endian.
 | 0x19 | DXT3 | 
 | 0x1A | DXT5 |
 
-#### Mipmap specs
+#### Mipmap Specs
 
 This struct defines the necessary information to extract the texture data from the associated **IMGB** file.
 
