@@ -191,7 +191,22 @@ This chunk contains the actual DX9 shader code and name. As of now the best way 
 
 ### VCAP
 
+The purpose of this chunk is currently unknown. It seems to always have the same size and content.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x4 | UInt32 | Unknow (always 4095 ?) |
+| 0x14 | 0xC | UInt32[3] | Reserved ? (always null ?)|
+
 ### PCAP
+
+The purpose of this chunk is currently unknown. It seems to always have the same size and content.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x80 | UInt32[32] | Unknow (always the same values ?) |
 
 ### PRAM
 
