@@ -65,7 +65,7 @@ N.B.: This chunk is in Big Endian.
 | 0x6 | 0x1 | UInt8 | [Texture format](https://github.com/LR-Research-Team/Datalog/wiki/TRB#texture-format) |
 | 0x7 | 0x1 | UInt8 | Mipmap Count |
 | 0x8 | 0x1 | UInt8 | Unknown (srgb flag or something ?) |
-| 0x9 | 0x1 | UInt8 | Boolean, 1 if cubemap |
+| 0x9 | 0x1 | UInt8 | [Texture type](https://github.com/LR-Research-Team/Datalog/wiki/TRB#texture-format) |
 | 0xA | 0x2 | UInt16 | Width |
 | 0xC | 0x2 | UInt16 | Height |
 | 0xE | 0x2 | UInt16 | Depth |
@@ -81,6 +81,14 @@ N.B.: This chunk is in Big Endian.
 | 0x18 | DXT1 | 
 | 0x19 | DXT3 | 
 | 0x1A | DXT5 |
+
+#### Texture Type
+
+| Value | Type |
+| --- | --- | 
+| 0x0 | "Classic" | 
+| 0x1 | Cubemap | 
+| 0x2 | "Stacked" ? | 
 
 #### Mipmap Specs
 
