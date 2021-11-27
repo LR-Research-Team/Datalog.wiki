@@ -116,6 +116,20 @@ This struct defines the necessary information to extract the texture data from t
 
 ### SEDBSKL
 
+This section is used to define the model's skeleton.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
+| 0x30 | 0x4 | UInt32 | Subsections count |
+| 0x34 | 0x4 | UInt32 | Name table offset |
+| 0x38 | 0x4 | UInt32 | Names count |
+| 0x3C | 0x4 | UInt32 | FourCC. Always 0x736B6C (skl) |
+| 0x40 | Subsections count * 0x10 | [SKL Subsection Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SKL-subsection-header)[Subsections count] | Subsections' headers |
+
+#### SKL subsection header
+
+
 --------------------------------
 
 ### SEDBelb
