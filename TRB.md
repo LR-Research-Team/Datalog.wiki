@@ -126,9 +126,58 @@ This section is used to define the model's skeleton.
 | 0x38 | 0x4 | UInt32 | Names count |
 | 0x3C | 0x4 | UInt32 | FourCC. Always 0x736B6C (skl) |
 | 0x40 | Subsections count * 0x10 | [SKL Subsection Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SKL-subsection-header)[Subsections count] | Subsections' headers |
+| Variable | Variable | [SKL Subsections](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SKL-subsection) | The actual subsections|
+| Name table offset | Variable | Stringz[names count] | Name table, with the joint names, type names, subsection names etc|
 
-#### SKL subsection header
 
+#### SKL Subsection Header
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32 | Subsection name index (index in the name table, gives the purpose of the subsection) |
+| 0x4 | 0x4 | UInt32 | Subsection start offset (relative to the end of the subsection headers) |
+| 0x8 | 0x4 | UInt32 | Subsection end offset (relative to the end of the subsection headers) |
+| 0xC | 0x4 | UInt32 | Unknown (always 1?) |
+
+#### SKL Subsection
+
+The subsections seen so far are the following:
+
+##### Hierarchy data subsection
+
+This subsection has the necessary information to construct the skeleton (parenting, position, rotation etc). The number of joint entries is equal to the subsection size divided by 0xB0 (size of the joint structure). The joint structure is defined the following way:
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32| Name index (index in the name table) |
+| 0x4 | 0x4 | UInt32| Type index (index in the name table)|
+| 0x8 | 0x4 | UInt32| Unknown index (index in the name table, probably reserved)|
+| 0xC | 0x4 | Int32| Always -1, probably padding |
+| 0x10 | 0xC | Float32[3]| Joint location, in local space (i.e. relative to the parent joint) |
+| 0x1C | 0x10 | Float32[4]| Joint rotation, in local space (i.e. relative to the parent joint). As a quaternion.|
+| 0x2C | 0xC | Float32[3]| Joint scale, in local space (i.e. relative to the parent joint). Always (1,1,1) it seems.|
+| 0x38 | 0x4 | Int32 | Parent index (index in the joint hierarchy)|
+| 0x3C | 0x4 | Int32 | Child 1 index (index in the joint hierarchy)|
+| 0x40 | 0x4 | Int32 | Child 2 index (index in the joint hierarchy)|
+| 0x44 | 0x4 | UInt32 | Joint hash or joint index (For FF XIII)|
+| 0x48 | 0x4 | UInt32 | Bitfield (assumption) of unknown purpose. Seen values: 0x2 (very common), 0x12 (XIII), 0x22 (LR garbs)|
+| 0x4C | 0x4 | UInt32 | Group ID, referenced by animation files.|
+
+N.B. The child indices do not seem to be used within the game other than determining the load order of the bones.  Bones that are not 
+listed in a “child” index are not created but the specific order of the child index does not seem to matter.  i.e. if each bone utilizes a single child index pointing to the next bone (0 -> 1, 1 -> 2, etc.) for the whole list, then it all still loads and works fine.  The only restriction is that a bone listed as a “parent” MUST be created before the parent index is used.  A parent or child index of -1 is not used.
+
+For the group ID, the purpose seems to vary between the games: In XIII the joint groups seemed to be fairly well defined as
+
+0 = Main
+1 = Accessory/Clothing/Hair
+2 = Body
+3 = Head
+
+Whereas in XIII-2/LR it seems to split the skeleton into "limbs".
+
+##### KineDriver subsection
+
+Research needed.
 
 --------------------------------
 
@@ -261,7 +310,7 @@ A sampler data entry has the following structure:
 | 0x2 | 0x3 | UInt8 | String section size |
 | 0x3 | 0x4 | UInt8 | Unknown|
 | 0x4 | 0x1C | UInt32[7]| Unknown|
-| 0x20 | Variable | String[Variable]| String section (parsing logic tbd)|
+| 0x20 | Variable | Stringz[Variable]| String section (parsing logic tbd)|
 
 
 --------------------------------
