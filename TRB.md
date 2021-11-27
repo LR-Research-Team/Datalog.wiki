@@ -210,6 +210,22 @@ The purpose of this chunk is currently unknown. It seems to always have the same
 
 ### PRAM
 
+This chunk contains the shader parameter values and the samplers' data.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x2 | UInt16 | Unknown|
+| 0x12 | 0x2 | UInt16 | Unknown|
+| 0x14 | 0x4 | UInt32 | Unknown|
+| 0x18 | 0x4 | UInt32 | Parameter count|
+| 0x1C | 0x4 | UInt32 | The offset of a table containing the parameters' data offsets (relative to the chunk header's end)|
+| 0x20 | 0x4 | UInt32 | The offset of a table containing the parameter names' offsets (relative to the chunk header's end)|
+| 0x24 | 0x4 | UInt32 | Sampler count|
+| 0x24 | 0x4 | UInt32 | The offset of a table containing the samplers' data offsets (relative to the chunk header's end)|
+| 0x24 | 0x4 | UInt32 | The offset of a table containing the samplers' names' offsets (relative to the chunk header's end)|
+
+
 --------------------------------
 
 ## Chunk Containers
