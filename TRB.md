@@ -224,6 +224,30 @@ This chunk contains the shader parameter values and the samplers' data.
 | 0x24 | 0x4 | UInt32 | Sampler count|
 | 0x24 | 0x4 | UInt32 | The offset of a table containing the samplers' data offsets (relative to the chunk header's end)|
 | 0x24 | 0x4 | UInt32 | The offset of a table containing the samplers' names' offsets (relative to the chunk header's end)|
+| Parameter data offset table offset | parameter count x 0x4 | UInt32[parameter count] | Parameter data offset table|
+| Parameter name offset table offset | parameter count x 0x4 | UInt32[parameter count] | Parameter names offset table|
+| Sampler data offset table offset | sampler count x 0x4 | UInt32[sampler count] | Sampler data offset table|
+| Sampler name offset table offset | sampler count x 0x4 | UInt32[sampler count] | Sampler names offset table|
+
+A parameter data entry has the following structure:
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x2 | UInt16 | Boolean, 1 if it's a pixel shader parameter, 0 otherwise. |
+| 0x2 | 0x4 | UInt16 | Data size, scalar if one, vec2/3/4 otherwise. |
+| 0x4 | 0xC | UInt32[3]| Reserved, always null.|
+| 0x10 | 0x10 | Float[4]| Data, always 4 floats (extra components zeroed out if needed)|
+
+A sampler data entry has the following structure:
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x1 | UInt8 | Unknown (always 2 ?)|
+| 0x1 | 0x2 | UInt8 | Unknown|
+| 0x2 | 0x3 | UInt8 | String section size |
+| 0x3 | 0x4 | UInt8 | Unknown|
+| 0x4 | 0x1C | UInt32[7]| Unknown|
+| 0x20 | Variable | String[Variable]| String section (parsing logic tbd)|
 
 
 --------------------------------
