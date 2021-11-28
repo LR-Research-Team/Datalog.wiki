@@ -112,6 +112,13 @@ This struct defines the necessary information to extract the texture data from t
 
 ### SEDBwrb
 
+This section is used to define the geometry data (attributes, skinning information, submeshes etc).
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
+| 0x30 | Variable | [SHD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#WRB) | WRB Chunk |
+
 --------------------------------
 
 ### SEDBSKL
@@ -334,9 +341,18 @@ This is the main chunk container for the shader section.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | Variable | [FILE[9]](https://github.com/LR-Research-Team/Datalog/wiki/TRB#FILE) | FILE Chunks |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | Variable | [FILE[Count depending on the game]](https://github.com/LR-Research-Team/Datalog/wiki/TRB#FILE) | FILE Chunks |
 | Variable | 0x20 | [VCAP](https://github.com/LR-Research-Team/Datalog/wiki/TRB#VCAP) | VCAP Chunk |
 | Variable | 0x90 | [PCAP](https://github.com/LR-Research-Team/Datalog/wiki/TRB#PCAP) | PCAP Chunk |
 | Variable | Variable | [PRAM](https://github.com/LR-Research-Team/Datalog/wiki/TRB#PRAM) | PRAM Chunk |
+
+### WRB
+
+This is the main chunk container for the geometry section.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
 
 --------------------------------
