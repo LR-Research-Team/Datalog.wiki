@@ -131,7 +131,7 @@ This section is used to define the model's skeleton.
 | 0x30 | 0x4 | UInt32 | Subsections count |
 | 0x34 | 0x4 | UInt32 | Name table offset |
 | 0x38 | 0x4 | UInt32 | Names count |
-| 0x3C | 0x4 | UInt32 | FourCC. Always 0x736B6C (skl) |
+| 0x3C | 0x4 | UInt32 | FourCC. Always 0x736B6C (skl in LE) |
 | 0x40 | Subsections count * 0x10 | [SKL Subsection Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SKL-subsection-header)[Subsections count] | Subsections' headers |
 | Variable | Variable | [SKL Subsections](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SKL-subsection) | The actual subsections|
 | Name table offset | Variable | Stringz[names count] | Name table, with the joint names, type names, subsection names etc|
@@ -320,6 +320,12 @@ A sampler data entry has the following structure:
 | 0x4 | 0x1C | UInt32[7]| Unknown|
 | 0x20 | Variable | Stringz[Variable]| String section (parsing logic tbd)|
 
+### LTCD Header Chunk
+
+The LTCD Header chunk, it's always empty so probably unused by the game.
+
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | UInt32[4] | Reserved, always null.|
 
 --------------------------------
 
@@ -349,10 +355,26 @@ This is the main chunk container for the shader section.
 
 ### WRB
 
-This is the main chunk container for the geometry section.
+This is the main chunk container for the geometry section. Its underlying chunk containers are all in Big Endian.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | Variable | [MDLC](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDLC) | MDLC Chunk Container |
+| Variable | 0x40 | [LTCD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#LTCD) | LTCD Chunk Container |
+| Variable | Variable | [MICT](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MICT) | MICT Chunk Container |
+
+### MDLC
+
+### LTCD
+
+This chunk container only has a header chunk. Its purpose is currently unknown, considering its size it's probably unused.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | 0x10 | [LTCD Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ltcd-header-chunk) | LTCD Header Chunk |
+
+### MICT
 
 --------------------------------
