@@ -324,6 +324,8 @@ A sampler data entry has the following structure:
 
 The LTCD Header chunk, it's always empty so probably unused by the game.
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | UInt32[4] | Reserved, always null.|
 
