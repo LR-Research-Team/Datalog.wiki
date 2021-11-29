@@ -400,8 +400,22 @@ This chunk stores a null terminated string.
 | 0x1C | 0x2 | UInt16 | -1 if data found in another trb, offset in imgb otherwise if there is some (ps3)|
 | 0x1E | 0x1 | UByte | 1 if data in imgb, 0 if not |
 | 0x1F | 0x1 | UByte | Padding |
-| 0x20 | Attribute Count x 0x10 | Attribute Info[Attribute count] | Attribute properties to parse the buffer |
-| 0x20 + Attribute Count x 0x10 | Entry Count * Stride | Variable | Buffer |
+| 0x20 | Attribute Count x 0x10 | [Attribute Info](https://github.com/LR-Research-Team/Datalog/wiki/TRB#attribute-info)[Attribute count] | Attribute properties to parse the buffer |
+| 0x20 + Attribute Count x 0x10 | Entry Count x Stride | Variable | Buffer |
+
+#### Attribute Info
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32 | Offset (in the buffer) |
+| 0x4 | 0x4 | UInt32 | [Data type](https://github.com/LR-Research-Team/Datalog/wiki/TRB#data-type)|
+| 0x8 | 0x4 | UInt32 | Count |
+| 0xC | 0x2 | UInt16 | [Semantic](https://github.com/LR-Research-Team/Datalog/wiki/TRB#semantic) |
+| 0xE | 0x2 | UInt16 | Padding |
+
+#### Data type
+
+#### Semantic
 
 ### RSID
 
