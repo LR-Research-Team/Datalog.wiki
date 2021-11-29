@@ -329,6 +329,51 @@ This chunk stores a 16 char string. As its name suggests it's used to store a na
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | Char[16] | The name stored in this chunk.|
 
+### STR
+
+This chunk stores a 16 char string. 
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | Char[16] | The string stored in this chunk.|
+
+### RSID
+
+This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | UInt32[4] | Always null ?|
+
+### RSTP
+
+This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | UInt32[4] | Always null ?|
+
+### PRID
+
+This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | UInt32[4] | Always null ?|
+
+### PRTP
+
+This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | UInt32[4] | Always null ?|
+
 ### LTCD Header
 
 Always empty so probably unused by the game.
