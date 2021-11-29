@@ -415,7 +415,32 @@ This chunk stores a null terminated string.
 
 #### Data type
 
+| Value | Data type |
+| --- | --- | 
+| 0x0 | UInt16 | 
+| 0x1 | Float32 | 
+| 0x2 | Float16 | 
+| 0x3 | UByte | 
+| 0x4 | Int16 | 
+| 0x6 | Byte | 
+
 #### Semantic
+
+
+| Value | Semantic |
+| --- | --- | 
+| 0x0 | Position | 
+| 0x2 | Normal | 
+| 0x3 | Color | 
+| 0x4 | Binormal | 
+| 0x8 | UV1 | 
+| 0x9 | UV2 |
+| 0xA | UV3 |
+| 0xB | UV4 |
+| 0xD | Tangent |
+| 0xE | Bone weight |
+| 0xF | Bone index |
+| 0xFF | Index |
 
 ### RSID
 
