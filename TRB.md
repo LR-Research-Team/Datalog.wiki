@@ -320,23 +320,60 @@ A sampler data entry has the following structure:
 | 0x4 | 0x1C | UInt32[7]| Unknown|
 | 0x20 | Variable | Stringz[Variable]| String section (parsing logic tbd)|
 
-### NAME
-
-This chunk stores a 16 char string. As its name suggests it's used to store a name.
+### MDLC Header
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | Char[16] | The name stored in this chunk.|
+| 0x10 | 0x10 | Char[16] | Fixed size string|
+| 0x20 | 0x24 | UInt32 | Unknown|
+| 0x24 | 0x28 | UInt32 | MDL count|
+| 0x28 | 0x2C | UInt32 | Unknown (bitfield, byte field ? Seems to always be 0x3000000|
+| 0x2C | 0x30 | UInt32 | Reserved (always null ?)|
+
+### MDL Header
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | Char[16] | Fixed size string, duplicate of the one in the NAME chunk above with a 16 char limit.|
+| 0x20 | 0x24 | UInt32 | Unknown|
+| 0x24 | 0x28 | UInt32 | MESH count|
+| 0x28 | 0x2C | UInt32 | Unknown (bitfield, byte field ? Seems to always be 0x3000000|
+| 0x2C | 0x30 | UInt32 | Reserved (always null ?)|
+
+### MESH Header
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x1 | UByte | Unknown count|
+| 0x11 | 0x1 | UByte | PGRP Chunk Count|
+| 0x12 | 0x1 | UByte | STMS Chunk Count|
+| 0x13 | 0x1 | UByte | ENVD Chunk Count|
+| 0x14 | 0x4 | UInt32 | Unknown|
+| 0x18 | 0x4 | UInt32 | Vertex count|
+| 0x1C | 0x4 | UInt32 | Face count|
+| 0x20 | 0x4 | UInt32 | Reserved (always null ?)|
+
+
+### NAME
+
+This chunk stores a string. As its name suggests it's used to store a name.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | Stringz | The name stored in this chunk.|
 
 ### STR
 
-This chunk stores a 16 char string. 
+This chunk stores a null terminated string. 
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | Char[16] | The string stored in this chunk.|
+| 0x10 | 0x10 | Stringz | The string stored in this chunk.|
 
 ### RSID
 
