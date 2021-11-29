@@ -117,7 +117,7 @@ This section is used to define the geometry data (attributes, skinning informati
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
-| 0x30 | Variable | [SHD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#WRB) | WRB Chunk |
+| 0x30 | Variable | [WRB](https://github.com/LR-Research-Team/Datalog/wiki/TRB#WRB) | WRB Chunk |
 
 --------------------------------
 
@@ -320,14 +320,34 @@ A sampler data entry has the following structure:
 | 0x4 | 0x1C | UInt32[7]| Unknown|
 | 0x20 | Variable | Stringz[Variable]| String section (parsing logic tbd)|
 
-### LTCD Header Chunk
+### NAME
 
-The LTCD Header chunk, it's always empty so probably unused by the game.
+This chunk stores a 16 char string. As its name suggests it's used to store a name.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | Char[16] | The name stored in this chunk.|
+
+### LTCD Header
+
+Always empty so probably unused by the game.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | UInt32[4] | Reserved, always null.|
+
+
+### MINS Header
+
+Purpose currently unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x30 | UInt32[12] | Unknown data|
+
 
 --------------------------------
 
@@ -375,8 +395,25 @@ This chunk container only has a header chunk. Its purpose is currently unknown, 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
-| 0x20 | 0x10 | [LTCD Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ltcd-header-chunk) | LTCD Header Chunk |
+| 0x20 | 0x10 | [LTCD Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ltcd-header) | LTCD Header Chunk |
 
 ### MICT
+
+This chunk container only has a single embedded chunk container. Its purpose is currently unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | Variable ? | [MINS Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MINS) | MINS Chunk Container|
+
+### MINS
+
+Purpose currently unknown
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | 0x40 | [MINS Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-header) | MINS Header Chunk |
+| 0x60 | 0x20 | [NAME Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-name) | NAME Chunk |
 
 --------------------------------
