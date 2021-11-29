@@ -110,6 +110,18 @@ This struct defines the necessary information to extract the texture data from t
 
 --------------------------------
 
+### SEDBmsst
+
+This section is used to define the necessary semantics in case of data spread into several TRBs. The attribute definition is similar to the ones in the STMS chunk. See m253/583 on ps3/win32 for examples.
+
+--------------------------------
+
+### SEDBdepb
+
+This section is used to reference another trb file with the missing data to build the model, only used when the data is spread into several TRBs. See m253/583 for examples.
+
+--------------------------------
+
 ### SEDBwrb
 
 This section is used to define the geometry data (attributes, skinning information, submeshes etc).
@@ -352,9 +364,9 @@ A sampler data entry has the following structure:
 | 0x12 | 0x1 | UByte | STMS Chunk Count|
 | 0x13 | 0x1 | UByte | ENVD Chunk Count|
 | 0x14 | 0x4 | UInt32 | Unknown|
-| 0x18 | 0x4 | UInt32 | Vertex count|
-| 0x1C | 0x4 | UInt32 | Face count|
-| 0x20 | 0x4 | UInt32 | Reserved (always null ?)|
+| 0x18 | 0x2 | UInt16 | Vertex count|
+| 0x1A | 0x2 | UInt16 | Face count|
+| 0x1C | 0x4 | UInt32 | Reserved (always null ?)|
 
 
 ### NAME
@@ -374,6 +386,22 @@ This chunk stores a null terminated string.
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | Stringz | The string stored in this chunk.|
+
+### STMS
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x2 | UInt16 | -1 if data found in another trb, 0 otherwise (see ps3 m583 TRB, paired with m253)|
+| 0x12 | 0x2 | UInt16 | Attribute count |
+| 0x14 | 0x4 | UInt32 | Entry count |
+| 0x18 | 0x2 | UInt16 | MDL (6 bits) / MESH (5 bits) / STMS (5 bits) id |
+| 0x1A | 0x2 | UInt16 | Stride |
+| 0x1C | 0x2 | UInt16 | -1 if data found in another trb, offset in imgb otherwise if there is some (ps3)|
+| 0x1E | 0x1 | UByte | 1 if data in imgb, 0 if not |
+| 0x1F | 0x1 | UByte | Padding |
+| 0x20 | Attribute Count x 0x10 | Attribute Info[Attribute count] | Attribute properties to parse the buffer |
+| 0x20 + Attribute Count x 0x10 | Entry Count * Stride | Variable | Buffer |
 
 ### RSID
 
