@@ -413,6 +413,8 @@ This chunk stores a null terminated string.
 | 0xC | 0x2 | UInt16 | [Semantic](https://github.com/LR-Research-Team/Datalog/wiki/TRB#semantic) |
 | 0xE | 0x2 | UInt16 | Padding |
 
+N.B.: For the bone indices, these are not the absolute indices as defined in the SEDBSKL section. Instead, a bone map is made using the ENVD chunks and the indices refer to the bones defined in the latter.
+
 #### Data type
 
 | Value | Data type |
