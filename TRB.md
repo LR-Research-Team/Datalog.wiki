@@ -503,14 +503,12 @@ This chunk contains some bounding box like information used to determine the sca
 | 0x28 | 0x8 | UInt32[2] | Reserved, always null ? |
 
 The dequantization is done in the vertex shader, using the following routine :
-
-`scale = BBoxMax - BBoxMin;
-
+```
+scale = BBoxMax - BBoxMin;
 scale *= 0.5;
-
 bias = BBoxMax - posScale;
-
-position = position/32767 * scale + bias`
+position = position/32767 * scale + bias
+```
 
 ### LTCD Header
 
