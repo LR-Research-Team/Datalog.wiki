@@ -480,6 +480,35 @@ This chunk seems to always have the same size and the same (null) data. Its purp
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | UInt32[4] | Always null ?|
 
+### AABB 
+
+This chunk contains some bounding box info.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0xC | Float32[3] | Bounding box minimum coordinates|
+| 0x1C | 0xC | Float32[3] | Bounding box maximum coordinates|
+| 0x28 | 0x8 | UInt32[2] | Reserved, always null ? |
+
+### COMP
+
+This chunk contains some bounding box like information used to determine the scale/bias, which are then used to dequantize the submeshes' position data.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0xC | Float32[3] | Bounding box minimum coordinates|
+| 0x1C | 0xC | Float32[3] | Bounding box maximum coordinates|
+| 0x28 | 0x8 | UInt32[2] | Reserved, always null ? |
+
+The dequantization is done in the vertex shader, using the following routine :
+
+`scale = BBoxMax - BBoxMin;
+scale *= 0.5;
+bias = BBoxMax - posScale;
+position = position/32767 * scale + bias`
+
 ### LTCD Header
 
 Always empty so probably unused by the game.
@@ -576,6 +605,15 @@ This chunk container defines a submesh. It has the vertex buffers necessary to c
 | Variable | Variable | [STMS](https://github.com/LR-Research-Team/Datalog/wiki/TRB#STMS)[Variable count] | STMS Chunks (count given in the MESH Header chunk)|
 | Variable | Variable | [ENVD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ENVD)[Variable count] | ENVD Chunks (count given in the MESH Header chunk)|
 | Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The submesh's bounding box info (needs confirmation) |
+
+### AABB Container
+
+This chunk container only has a single chunk, used to define some bounding box information.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | 0x30 | [AABB Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB) | AABB Chunk |
 
 ### LTCD
 
