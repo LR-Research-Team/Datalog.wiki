@@ -548,6 +548,17 @@ bias = BBoxMax - posScale;
 position = position/32767 * scale + bias
 ```
 
+### PESH
+
+Purpose currently unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x28 | UInt32[10] | Unknown data|
+| 0x38 | 0x10 | Char[16] | Not always alpha-numeric, sometimes has a <SOH> 1st character |
+| 0x48 | 0x8 | UInt32[2] | Unknown data|
+
 ### LTCD Header
 
 Always empty so probably unused by the game.
@@ -604,6 +615,7 @@ This is the main chunk container for the geometry section. Its underlying chunk 
 | 0x20 | Variable | [MDLC](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDLC) | MDLC Chunk Container |
 | Variable | 0x40 | [LTCD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#LTCD) | LTCD Chunk Container |
 | Variable | Variable | [MICT](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MICT) | MICT Chunk Container |
+| Variable | 0x70 | [PESR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#PESR) | PESR Chunk Container (not always present)|
 
 ### MDLC
 
@@ -683,5 +695,12 @@ Purpose currently unknown
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
 | 0x20 | 0x40 | [MINS Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-header) | MINS Header Chunk |
 | 0x60 | Variable | [NAME Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-name) | NAME Chunk |
+
+### PESR
+
+Purpose currently unknown
+
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | 0x50 | [PESH Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#PESH) | PESH Chunk |
 
 --------------------------------
