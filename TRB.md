@@ -539,6 +539,44 @@ This is the main chunk container for the geometry section. Its underlying chunk 
 
 ### MDLC
 
+This chunk container has the "main" model geometry information embedded. It's the biggest one of the 3 containers defined in the SEDBwrb section.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | 0x30 | [MDLC Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mdlc-header) | MDLC Header Chunk |
+| 0x50 | Variable | [MDL Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDL)[Variable count] | MDL Chunk Containers (count given in the MDLC Header chunk)|
+
+### MDL
+
+This chunk container defines a mesh and its underlying submeshes, defined in "MESH" chunks.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | Variable | [Name Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#name) | The MDL name |
+| Variable | 0x30 | [MDL Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mdl-header) | MDL Header Chunk |
+| Variable | Variable | [MESH Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MESH)[Variable count] | MESH Chunk Containers (count given in the MDLC Header chunk)|
+| Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The mesh's bounding box info (needs confirmation) |
+| Variable | 0x30 | [COMP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#COMP) | The mesh's scale/bias information, used to dequantize the positions |
+
+### MESH
+
+This chunk container defines a submesh. It has the vertex buffers necessary to construct the geometry.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
+| 0x20 | 0x20 | [MESH Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MESH-header) | MESH Header Chunk |
+| 0x40 | Variable | [STR Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#str) | This chunk defines the shader used for this submesh, giving its name.|
+| Variable | 0x20 | [RSID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#rsid) | Unknown purpose, unused ?|
+| Variable | 0x20 | [RSTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#rstp) | Unknown purpose, unused ?|
+| Variable | 0x20 | [PRID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prid) | Unknown purpose, unused ?|
+| Variable | 0x20 | [PRTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prtp) | Unknown purpose, unused ?|
+| Variable | Variable | [STMS](https://github.com/LR-Research-Team/Datalog/wiki/TRB#STMS)[Variable count] | STMS Chunks (count given in the MESH Header chunk)|
+| Variable | Variable | [ENVD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ENVD)[Variable count] | ENVD Chunks (count given in the MESH Header chunk)|
+| Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The submesh's bounding box info (needs confirmation) |
+
 ### LTCD
 
 This chunk container only has a header chunk. Its purpose is currently unknown, considering its size it's probably unused.
