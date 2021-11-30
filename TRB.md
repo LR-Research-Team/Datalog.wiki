@@ -443,6 +443,24 @@ N.B.: For the bone indices, these are not the absolute indices as defined in the
 | 0xF | Bone index |
 | 0xFF | Index |
 
+### MPR
+
+Purpose currently unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | UInt32[4] | Unknown data|
+
+### MDR
+
+Purpose currently unknown.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | UInt32[4] | Unknown data|
+
 ### ENVD
 
 This chunk defines which vertices are affected by a given bone (referenced by its name) and by how much (weight). It is redundant since this info is already given by the STMS buffer, however the game uses the ENVD order as a bone map. 
@@ -624,6 +642,8 @@ This chunk container defines a submesh. It has the vertex buffers necessary to c
 | Variable | 0x20 | [PRID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prid) | Unknown purpose, unused ?|
 | Variable | 0x20 | [PRTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prtp) | Unknown purpose, unused ?|
 | Variable | Variable | [STMS](https://github.com/LR-Research-Team/Datalog/wiki/TRB#STMS)[Variable count] | STMS Chunks (count given in the MESH Header chunk)|
+| Variable | 0x20 | [MPR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MPR)[Variable count] | MPR Chunks (not always present)|
+| Variable | 0x20 | [MDR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDR)[Variable count] | MDR Chunks (not always present)|
 | Variable | Variable | [ENVD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ENVD)[Variable count] | ENVD Chunks (count given in the MESH Header chunk)|
 | Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The submesh's bounding box info (needs confirmation) |
 
