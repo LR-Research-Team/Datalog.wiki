@@ -368,7 +368,6 @@ A sampler data entry has the following structure:
 | 0x1A | 0x2 | UInt16 | Face count|
 | 0x1C | 0x4 | UInt32 | Reserved (always null ?)|
 
-
 ### NAME
 
 This chunk stores a string. As its name suggests it's used to store a name.
@@ -443,6 +442,27 @@ N.B.: For the bone indices, these are not the absolute indices as defined in the
 | 0xE | Bone weight |
 | 0xF | Bone index |
 | 0xFF | Index |
+
+### ENVD
+
+This chunk defines which vertices are affected by a given bone (referenced by its name) and by how much (weight). It is redundant since this info is already given by the STMS buffer, however the game uses the ENVD order as a bone map. 
+
+For example if the first ENVD of a MESH chunk container references the bone "larm", then a 0 bone index in the STMS buffer will refer to "larm", whereas the 0 index in the skeleton would normally refer to the bone "trans". Therefore, when combined together, the ENVD chunks form a bone map, defining a skeleton subset that deforms the submesh.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x2 | UInt16 | Bone name offset (relative to the end of the chunk header)|
+| 0x12 | 0x2 | UInt16 | Vertex indices count |
+| 0x14 | 0x4 | UInt32 | Vertex indices offset (relative to the end of the chunk header)|
+| 0x18 | 0x2 | UInt16 | Weights offset (relative to the end of the chunk header)|
+| 0x1A | 0x2 | UInt16 | Weight count (should match the vertex count) |
+| 0x12 | 0x2 | UInt16 | Vertex indices offset duplicate|
+| 0x14 | 0x2 | UInt16 | Weights offset duplicate|
+| 0x14 | 0x2 | UInt16 | Padding|
+| Bone name offset | Variable | String | Bone name |
+| Vertex indices offset | Vertex indices count x 0x2 | UInt16[Vertex indices count] | The indices of the vertices deformed by the bone |
+| Weights offset | Weight count | UByte[Weight count] | The weight influence of the bone on the vertex, as a normalized UByte (value/255) |
 
 ### RSID
 
