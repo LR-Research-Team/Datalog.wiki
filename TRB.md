@@ -505,8 +505,11 @@ This chunk contains some bounding box like information used to determine the sca
 The dequantization is done in the vertex shader, using the following routine :
 
 `scale = BBoxMax - BBoxMin;
+
 scale *= 0.5;
+
 bias = BBoxMax - posScale;
+
 position = position/32767 * scale + bias`
 
 ### LTCD Header
