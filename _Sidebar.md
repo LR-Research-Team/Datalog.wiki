@@ -17,6 +17,7 @@
    <summary>Model/Texture Formats</summary>
 
    * [TRB](https://github.com/LR-Research-Team/Datalog/wiki/TRB)
+   * [IMGB](https://github.com/LR-Research-Team/Datalog/wiki/IMGB)
    </details>
 
 * Guides
