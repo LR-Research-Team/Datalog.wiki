@@ -700,6 +700,8 @@ Purpose currently unknown
 
 Purpose currently unknown
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
 | 0x20 | 0x50 | [PESH Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#PESH) | PESH Chunk |
 
