@@ -553,7 +553,7 @@ This chunk container only has a single embedded chunk container. Its purpose is 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
-| 0x20 | Variable | [MINS Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MINS)[Variable count] | MINS Chunk Containers, their numbers is always equal to the number of MDL in the MDLC Chunk Container.|
+| 0x20 | Variable | [MINS Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MINS)[Variable count] | MINS Chunk Containers, which count is always equal to the number of MDL in the MDLC Chunk Container.|
 
 ### MINS
 
