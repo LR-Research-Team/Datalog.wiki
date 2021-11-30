@@ -1,6 +1,6 @@
-This file contains packed texture data of various possible formats. It can also contain UV/color data, as seen on the ps3 game.
+These files contain packed texture/image data of various possible formats. They can also have UV/color data, as seen in the ps3 versions of the games.
 
-It is always paired with another file which gives the offsets and specs of the different textures/images embedded :
+They are always paired with another file, which gives the offsets and specs of the embedded textures/images:
 
 | Paired file | Information location |
 | --- | --- | 
