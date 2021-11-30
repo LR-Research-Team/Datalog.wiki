@@ -642,8 +642,8 @@ This chunk container defines a submesh. It has the vertex buffers necessary to c
 | Variable | 0x20 | [PRID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prid) | Unknown purpose, unused ?|
 | Variable | 0x20 | [PRTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prtp) | Unknown purpose, unused ?|
 | Variable | Variable | [STMS](https://github.com/LR-Research-Team/Datalog/wiki/TRB#STMS)[Variable count] | STMS Chunks (count given in the MESH Header chunk)|
-| Variable | 0x20 | [MPR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MPR)[Variable count] | MPR Chunks (not always present)|
-| Variable | 0x20 | [MDR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDR)[Variable count] | MDR Chunks (not always present)|
+| Variable | 0x20 | [MPR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MPR)[Variable count] | MPR Chunks (not always present, count given in the MESH Header chunk)|
+| Variable | 0x20 | [MDR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDR)[Variable count] | MDR Chunks (not always present, count given in the MESH Header chunk)|
 | Variable | Variable | [ENVD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ENVD)[Variable count] | ENVD Chunks (count given in the MESH Header chunk)|
 | Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The submesh's bounding box info (needs confirmation) |
 
