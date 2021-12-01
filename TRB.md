@@ -340,7 +340,7 @@ A sampler data entry has the following structure:
 | 0x10 | 0x10 | Char[16] | Fixed size string|
 | 0x20 | 0x24 | UInt32 | Unknown|
 | 0x24 | 0x28 | UInt32 | MDL count|
-| 0x28 | 0x2C | UInt32 | Unknown (bitfield, byte field ? Seems to always be 0x3000000|
+| 0x28 | 0x2C | UInt32 | Unknown (bitfield, byte field ? Seen values : 0x1000000 in XIII, 0x3000000 in other games)|
 | 0x2C | 0x30 | UInt32 | Reserved (always null ?)|
 
 ### MDL Header
@@ -351,7 +351,7 @@ A sampler data entry has the following structure:
 | 0x10 | 0x10 | Char[16] | Fixed size string, duplicate of the one in the NAME chunk above with a 16 char limit.|
 | 0x20 | 0x24 | UInt32 | Unknown|
 | 0x24 | 0x28 | UInt32 | MESH count|
-| 0x28 | 0x2C | UInt32 | Unknown (bitfield, byte field ? Seems to always be 0x3000000|
+| 0x28 | 0x2C | UInt32 | Unknown (bitfield, byte field ? Different values, possibly be four byte fields with the 3rd and 4th bytes always being 0.  1st and 2nd can have different values. (more so in the environment trb))|
 | 0x2C | 0x30 | UInt32 | Reserved (always null ?)|
 
 ### MESH Header
@@ -363,7 +363,7 @@ A sampler data entry has the following structure:
 | 0x11 | 0x1 | UByte | PGRP Chunk Count|
 | 0x12 | 0x1 | UByte | STMS Chunk Count|
 | 0x13 | 0x1 | UByte | ENVD Chunk Count|
-| 0x14 | 0x4 | UInt32 | Unknown|
+| 0x14 | 0x4 | UInt32 | Shader index as loaded in memory ?|
 | 0x18 | 0x2 | UInt16 | Vertex count|
 | 0x1A | 0x2 | UInt16 | Face count|
 | 0x1C | 0x4 | UInt32 | Reserved (always null ?)|
@@ -375,7 +375,7 @@ This chunk stores a string. As its name suggests it's used to store a name.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | Stringz | The name stored in this chunk.|
+| 0x10 | Variable | Stringz | The name stored in this chunk, either 0x10 or 0x20 padded|
 
 ### STR
 
