@@ -443,6 +443,8 @@ N.B.: For the bone indices, these are not the absolute indices as defined in the
 | 0xF | Bone index |
 | 0xFF | Index |
 
+N.B: Color : while this can be used to color shade the model somewhat, it's used more for shadowing areas of the model independently.  For example, Hope's wrists as they come out of his gloves are darkened by using this.  4 byte values, in RGBx.  255 being full brightness/color and lower values darkening the specific color. The game always keeps the last value at 255., which is most likely the alpha channel.
+
 ### MPR
 
 Purpose currently unknown.
