@@ -15,19 +15,20 @@ If you don't need to loop the audio, simply click "confirm", a .SCD file will be
 ***
 
 **## Step 3.** looping your audio
+For this part you will need a good audio editing software. I recommend using Audacity.
+- Open your .OGG file in the software of your choice, set find the place (the second) you want your loop point to be at, in the track display. Now, music in Final Fantasy XIII series is a bit tricky, so seconds themselves won't be enough to determine your loop points.
+- You need to find a way to see the samples. Audacity shows a big seconds counter at the bottom of the window, which can be switched to show samples by clicking the dropbox next to it and selecting "samples". It will show you the number which you need to copy and paste into Nova Chrysalia, into the box Loop Start (Sample), or Loop End (Sample), without any commas. If you did everything correctly, then as soon as the song gets to the Loop End you set, it will cut to the Loop Start you set.
 
-This is the most difficult part, since it requires a bit of math and a fair deal of try and error on your part. Simply adding seconds won't work, as the .SCD files use samples to determine the loop points. No worries though, I will guide you through it.
-
-- First you need to determine where you want your loop to start and where you want it to end. You can open your file in any audio player or editor (but I highly recommend Audacity), to play and pause the audio as you like to find the exact second you want your loop to start at, and the second you want your loop to end at.
-- You will also need to know the Audio Sample Rate of the .OGG file. On windows you can right click on your file, open properties window and under the Details tab you will find your sample rate in kHz.
-
-*However if you are using Audacity, it will tell you the audio's sample rate more precisely. Simply open the file in Audacity and you will see the samples displayed left of the audio waves in Hz.
-
-- Next you need to multiply the second you want your loop point to be by the sample rates of the audio.
-- e.g. Let's say my file has a sample rate of 44100 Hz and I want the loop point to be at 1 minute and 20 seconds, that is at 80th second. So I need to multiply 80 x 44100. I will get 3528000 and this is the number I need to put into Nova Chrysalia, into the box Loop Start (Sample), or Loop End (Sample), if it is your end point. If you did everything correctly, then as soon as the song gets to the Loop End you set, it will cut to the Loop Start you set.
-- Nova Chrysalia will make your loop points as best as it can, but if you are not happy with the result, you can offset the calculated loop when before converting the file.
+- Nova Chrysalia will place your loop points as best as it can, but if you are not happy with the result, you can offset the calculated loop before converting the file.
 - If you don't want the audio to loop, then you can leave the loop points at 0.
 - When you have everything set as you want, click "Confirm" and Nova Chrysalia will generate an .SCD file for you, next to your .OGG file.
+
+> **The math behind it **(info. for programmers):
+> 
+> If anyone would be interested in how to calculate the audio track samples from scratch.
+> - Multiply the number of seconds by the number of the track's sample rate.
+> - e.g. Let's say my file has a sample rate of 44100 Hz and I want the loop point to be at 1 minute and 20 seconds, that is at 80th second. So I need to multiply 80 x 44100. I will get 3528000 and this is the number I need to put into Nova Chrysalia, into the box Loop Start (Sample), or Loop End (Sample), if it is your end point. If you did everything correctly, then as soon as the song gets to the Loop End you set, it will cut to the Loop Start you set.
+
 
 ***
 
