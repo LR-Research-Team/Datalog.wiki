@@ -1,4 +1,4 @@
-This guide will show you the basic steps for importing and looping your own music into FFXIII games, using the Nova Chrysalia tool.
+This guide will show you the basic steps for looping and importing your own music into Final Fantasy XIII games using the Nova Chrysalia tool.
 
 **# Step 1.** encoding your audio file
 - First, the audio you are going to import needs to be in the .OGG format with stream encoded using NCVE. If you try to work with .mp3 file or even .OGG file not encoded as described, you will get an error and Nova Chrysalia will abort the process. To get an audio file in the required format, you simply need to run the VorbisEncode.exe that you can find in the same folder as NovaChrysalia.exe.
