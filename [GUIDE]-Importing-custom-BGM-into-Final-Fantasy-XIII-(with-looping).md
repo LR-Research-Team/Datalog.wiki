@@ -26,7 +26,7 @@ For this part you will need a good audio editing software. I recommend using Aud
 > *The math behind it * (info. for programmers):
 > 
 > If anyone would be interested in how to calculate the audio track samples from scratch.
-> - Multiply the number of seconds by the number of the track's sample rate.
+> - Multiply the number of seconds by the number of the track's sample rate in Hz.
 > - e.g. Let's say my file has a sample rate of 44100 Hz and I want the loop point to be at 1 minute and 20 seconds, that is at 80th second. So I need to multiply 80 x 44100. I will get 3528000 and this is the number I need to put into Nova Chrysalia, into the Loop Start (Sample) box, or Loop End (Sample) box.
 
 ***
