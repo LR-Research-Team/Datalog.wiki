@@ -23,12 +23,11 @@ For this part you will need a good audio editing software. I recommend using Aud
 - If you don't want the audio to loop, then you can leave the loop points at 0.
 - When you have everything set as you want, click "Confirm" and Nova Chrysalia will generate an .SCD file for you, next to your .OGG file.
 
-> **The math behind it **(info. for programmers):
+> *The math behind it * (info. for programmers):
 > 
 > If anyone would be interested in how to calculate the audio track samples from scratch.
 > - Multiply the number of seconds by the number of the track's sample rate.
-> - e.g. Let's say my file has a sample rate of 44100 Hz and I want the loop point to be at 1 minute and 20 seconds, that is at 80th second. So I need to multiply 80 x 44100. I will get 3528000 and this is the number I need to put into Nova Chrysalia, into the box Loop Start (Sample), or Loop End (Sample), if it is your end point. If you did everything correctly, then as soon as the song gets to the Loop End you set, it will cut to the Loop Start you set.
-
+> - e.g. Let's say my file has a sample rate of 44100 Hz and I want the loop point to be at 1 minute and 20 seconds, that is at 80th second. So I need to multiply 80 x 44100. I will get 3528000 and this is the number I need to put into Nova Chrysalia, into the Loop Start (Sample) box, or Loop End (Sample) box.
 
 ***
 
