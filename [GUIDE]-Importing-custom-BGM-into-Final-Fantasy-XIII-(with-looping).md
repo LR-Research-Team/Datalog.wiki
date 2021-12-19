@@ -15,6 +15,7 @@ If you don't need to loop the audio, simply click "confirm", a .SCD file will be
 ***
 
 **## Step 3.** looping your audio
+
 For this part you will need a good audio editing software. I recommend using Audacity.
 - Open your .OGG file in the software of your choice, set find the place (the second) you want your loop point to be at, in the track display. Now, music in Final Fantasy XIII series is a bit tricky, so seconds themselves won't be enough to determine your loop points.
 - You need to find a way to see the samples. Audacity shows a big seconds counter at the bottom of the window, which can be switched to show samples by clicking the dropbox next to it and selecting "samples". It will show you the number which you need to copy and paste into Nova Chrysalia, into the box Loop Start (Sample), or Loop End (Sample), without any commas. If you did everything correctly, then as soon as the song gets to the Loop End you set, it will cut to the Loop Start you set.
