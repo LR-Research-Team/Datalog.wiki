@@ -21,5 +21,7 @@
    </details>
 
 * Guides
+   * [Importing custom BGM](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Importing-custom-BGM-into-Final-Fantasy-XIII-(with-looping))
+
 * Resources  
 * Miscellaneous
