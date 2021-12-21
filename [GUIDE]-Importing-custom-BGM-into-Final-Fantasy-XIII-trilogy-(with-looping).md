@@ -29,5 +29,6 @@ For anyone would be interested in how to calculate the audio track samples from 
 - Now there are more ways to do this, but the easiest and safest is to use Nova Chrysalia of course. Under the "Game Launcher" tab, see the 4th column. There on the bottom you can see two buttons: "Unpack Game Data (EN Audio)" and "Unpack Game Data (JP Audio)". Select one, depending on which audio version you want to import your music to, and wait till the process is done. It can take some time.
 - Once the process is finished navigate to "Your Steam Installation Path \Steam\steamapps\common\FINAL FANTASY XIII\white_data\sound\pack\8000". In here you can see all the games background music.
 - Here you need to locate the music track you want to replace, give your .SCD file the exact same name and... well, replace it.
+-That's it. You can listen to your custom music ingame now.
 
 N.B.To identify which audio you are replacing, you can simply use Nova Chrysalia's mod tools to "Convert SCD File" to .OGG or use foobar with the vgmstream plugin.
