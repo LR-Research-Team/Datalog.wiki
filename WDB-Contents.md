@@ -92,7 +92,7 @@ FFXIII does not define the database name in the WDB.
 | BattleCamArtsSequence | alba_data\db\resident\bt_camarts_seq.wdb | |
 | *No Name* | alba_data\db\resident\bt_chainbonus.wdb | |
 | BattleCharaProp | alba_data\db\resident\bt_chara_prop.wdb | |
-| BattleCharaSpec | alba_data\db\resident\bt_chara_spec.wdb | Unused and/or the btscene/pack WDBs Take Priority |
+| BattleCharaSpec | alba_data\db\resident\bt_chara_spec.wdb | Unused and/or the btscene\pack WDBs Take Priority |
 | BattleConstants | alba_data\db\resident\bt_constants.wdb | |
 | *No Name* | alba_data\db\resident\bt_dammottbl.wdb | |
 | *No Name* | alba_data\db\resident\bt_magic.wdb | |
