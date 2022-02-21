@@ -55,4 +55,4 @@ If in case the Unpacking process completes too quickly then you probably have th
 
 9. If the game opens properly, then you have been successful with setting up this mod manager. yay! good job.
 
-10. You can now proceed to the next installation of Nova mods section.
+10. You can now proceed to the next section which will cover Installation of mods made for Nova.
