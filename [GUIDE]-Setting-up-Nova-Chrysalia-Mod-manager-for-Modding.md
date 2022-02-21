@@ -51,9 +51,7 @@ Click on the Yes option in the prompt that appears and the Unpacking process wil
 If in case the Unpacking process completes too quickly then you probably have the ASIA/JP region version of the game that only ships with Japanese audio files. if this is the case, then Click on the **Unpack Game data (JP audio)** option and wait for the Unpacking process to be done.
 
 
-8. We shall now do a test run. 
-
-In the first row, set the dot to the one you have the game files unpacked or the one you want to launch now for a test run. after setting the dot to your respective game, click on the **Launch Game** option below and see if the game opens properly. 
+8. We shall now do a test run. In the first row, set the dot to the one you have the game files unpacked or the one you want to launch now for a test run. after setting the dot to your respective game, click on the **Launch Game** option below and see if the game opens properly. 
 
 9. If the game opens properly, then you have been successful with setting up this mod manager. yay! good job.
 
