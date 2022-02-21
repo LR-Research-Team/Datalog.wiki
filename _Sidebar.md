@@ -22,7 +22,7 @@
    </details>
 
 * Guides
-   * [Setting up Nova Chrysalia Mod manager](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Setting-up-Nova-Chrysalia-Mod-manager-for-Modding)
+   * [Setting up the Nova Chrysalia Mod manager](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Setting-up-Nova-Chrysalia-Mod-manager-for-Modding)
    * [Importing custom BGM](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Importing-custom-BGM-into-Final-Fantasy-XIII-trilogy-(with-looping))
 
 * Resources  
