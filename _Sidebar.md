@@ -1,13 +1,25 @@
 * [Home](https://github.com/LR-Research-Team/Datalog/wiki)
 * File Formats  
-   * Database Formats
+   <details>
+   <summary>Animation Formats</summary>
+   </details>
 
-     * [WDB Contents](https://github.com/LR-Research-Team/Datalog/wiki/WDB-Contents)
+   <details>
+   <summary>Database Formats</summary>
 
-   * Model/Texture Formats
+   * [WDB Contents](https://github.com/LR-Research-Team/Datalog/wiki/WDB-Contents)
+   </details> 
 
-     * [TRB](https://github.com/LR-Research-Team/Datalog/wiki/TRB)
-     * [IMGB](https://github.com/LR-Research-Team/Datalog/wiki/IMGB)
+   <details>
+   <summary>Map Formats</summary>
+   </details>
+
+   <details>
+   <summary>Model/Texture Formats</summary>
+
+   * [TRB](https://github.com/LR-Research-Team/Datalog/wiki/TRB)
+   * [IMGB](https://github.com/LR-Research-Team/Datalog/wiki/IMGB)
+   </details>
 
 * Guides
    * [Importing custom BGM](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Importing-custom-BGM-into-Final-Fantasy-XIII-trilogy-(with-looping))
