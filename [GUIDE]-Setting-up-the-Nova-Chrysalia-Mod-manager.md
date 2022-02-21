@@ -54,5 +54,3 @@ If the unpacking process completes too quickly then you probably have the ASIA/J
 8. We shall now do a test run. In the first row, set the dot to the one you have the game files unpacked or the one you want to launch now for a test run. After setting the dot to your respective game, click on the **Launch Game** option below and see if the game opens properly. 
 
 9. If the game opens properly, then you have been successful with setting up this mod manager. yay! good job.
-
-10. You can now proceed to the next section which will cover Installation of mods made for Nova.
