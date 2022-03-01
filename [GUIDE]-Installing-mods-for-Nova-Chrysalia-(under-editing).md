@@ -38,6 +38,8 @@ Now some of the mods won't have the short name of the respective game in their f
 ***
 Unpacked game file mods
 
+The actual game files are stored in the BIN files inside which the game looks and loads its required files
+
 Nova Chrysalia has a function that allows you to run any of the games from the FFXIII trilogy in a Unpacked Filesystem state. this Filesystem mode eliminates the need to patch in mod files into the BIN archives that have limitations which makes modding these games messier and somewhat difficult to manage mods when you have a lot of them installed. 
 
 Unpacked filesystem paired with Nova Chrysalia's ModPack Manager function, makes managing multiple mods a lot easier. 
