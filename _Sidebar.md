@@ -23,6 +23,7 @@
 
 * Guides
    * [Setting up the Nova Chrysalia Mod manager](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Setting-up-the-Nova-Chrysalia-Mod-manager)
+   * [Filesystem modes and Installing mods for Nova Chrysalia](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Filesystem-modes-and-Installing-mods-for-Nova-Chrysalia)
    * [Importing custom BGM](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Importing-custom-BGM-into-Final-Fantasy-XIII-trilogy-(with-looping))
 
 * Resources  
