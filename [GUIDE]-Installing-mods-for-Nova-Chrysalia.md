@@ -1,23 +1,3 @@
-# About Packed and Unpacked Filesystem modes
-
-## Packed mode
-The actual game's data files are stored in the BIN files present in the game's respective data folder. the game loads these files inside these BIN files during runtime and we call this Filesystem as **Packed mode**. 
-
-This is the default filesystem for these games and to install a mod for this filesystem, you will have to patch in your modified files into the BIN file with the help of few patching tools. the patching has to be done carefully or you risk corrupting the BIN file, making it unload able by the game and that in turn causes the game to crash. 
-
-There is also a 2gb maximum file size limit for these BIN files and you would have to ensure that your modded files don't end up increasing the size of the BIN file even a byte more than 2gb. if the size increases and goes over that limit, then the BIN file is corrupted and the game will be unable to load your modified file and will crash.
-
-Uninstalling a single mod would end up removing all of your installed mods which would end up requiring you to re install all of the mods that you had installed before.
-
-A lot of mods made for these game's were made with the Packed filesystem mode in mind and this was the case until Nova Chrysalia came along. 
-
-## Unpacked mode
-
-Nova Chrysalia has a function that allows you to run any of the games from the FFXIII trilogy in a Unpacked filesystem mode. 
-
-This Filesystem mode eliminates the need to patch in mod files into the BIN files and makes the game load these mod files without patching them into the BIN files. this paired with Nova's _ModPack Manager_ feature, makes managing multiple mods a lot more easier. 
-
-
 # Types of Nova mods
 There are mainly two types of Mods that are made to work with Nova Chrysalia's Unpacked filesystem mode function. 
 * Mod files that are packed in a .ncmp file format which has to be installed through Nova and
