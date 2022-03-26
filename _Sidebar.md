@@ -26,5 +26,6 @@
    * [Installing mods for Nova Chrysalia](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Installing-mods-for-Nova-Chrysalia)
    * [Importing custom BGM](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Importing-custom-BGM-into-Final-Fantasy-XIII-trilogy-(with-looping))
 
-* Resources  
+* Resources
+   * [File info docs](https://github.com/LR-Research-Team/Datalog/wiki/File-info-docs)  
 * Miscellaneous
