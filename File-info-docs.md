@@ -17,4 +17,4 @@ FINAL FANTASY XIII-2:
 <br>
 
 LIGHTNING RETURNS FINAL FANTASY XIII:
-<br>https://docs.google.com/spreadsheets/d/1TjhHkr88YLIl7FMBpqkHCi2F-msNGxgj24omvtZytss/edit#gid=1304094241
+<br>https://docs.google.com/spreadsheets/d/1OHAQZfid4Szt_qzWpJdZGJgz_jzi12oSeJa6wH9Z204/edit#gid=1210542033
