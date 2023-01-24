@@ -77,7 +77,8 @@ N.B.: This chunk is in Big Endian.
 
 | Value | Format |
 | --- | --- | 
-| 0x3 | R8G8B8A8 | 
+| 0x3 | R8G8B8A8 (Can have Mips)|
+| 0x4 | R8G8B8A8 (No Mips)| 
 | 0x18 | DXT1 | 
 | 0x19 | DXT3 | 
 | 0x1A | DXT5 |
