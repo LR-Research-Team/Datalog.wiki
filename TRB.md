@@ -487,39 +487,39 @@ For example if the first ENVD of a MESH chunk container references the bone "lar
 
 ### RSID
 
-This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+Resource ID?  References a resource located in another file.  Typically seen in the environment files referencing a shader.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | UInt32[4] | Always null ?|
+| 0x10 | 0x10 | String | Resource Name|
 
 ### RSTP
 
-This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+Resource Type?  Type of resource identified in RSID.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | UInt32[4] | Always null ?|
+| 0x10 | 0x10 | String | Resource Type|
 
 ### PRID
 
-This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+Filename of remote resource
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | UInt32[4] | Always null ?|
+| 0x10 | 0x10 | String | Filename|
 
 ### PRTP
 
-This chunk seems to always have the same size and the same (null) data. Its purpose is unknown.
+Filename type (or extension) of remote resource
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | UInt32[4] | Always null ?|
+| 0x10 | 0x10 | String | Filename Extension|
 
 ### AABB 
 
