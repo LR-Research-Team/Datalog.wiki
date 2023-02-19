@@ -140,6 +140,16 @@ This section is used to define the necessary semantics in case of data spread in
 | 0x14 | 0x04 | Uint32 | Length |
 | 0x18 | 0x08 | String | Data type |
 
+#### MSST Data
+
+Data as defined by the STMS Header.  Matches the data format in the calling trb file.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x00 | 0x10 | [STMS Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#stms-header) | Buffer Data Definition |
+| 0x10 | [STMS Header]Attribute Count x 0x10 | [Attribute Info](https://github.com/LR-Research-Team/Datalog/wiki/TRB#attribute-info)[Attribute count] | Attribute properties to parse the buffer |
+| 0x10 + [STMS Header]Attribute Count x 0x10 | [STMS Header]Entry Count x [STMS Header]Stride | Variable | Buffer |
+
 --------------------------------
 
 ### SEDBdepb
@@ -418,7 +428,7 @@ This chunk stores a null terminated string.
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | [STMS Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#stms-header) | Buffer Data Definition |
 | 0x20 | [STMS Header]Attribute Count x 0x10 | [Attribute Info](https://github.com/LR-Research-Team/Datalog/wiki/TRB#attribute-info)[Attribute count] | Attribute properties to parse the buffer |
-| 0x20 + [STMS Header]Attribute Count x 0x10 | [STMS Header]Entry Count x [STMS Header]Stride | Variable | Buffer |
+| 0x20 + [STMS Header]Attribute Count x 0x10 | [STMS Header]Entry Count x [STMS Header]Stride | Variable | Buffer - May not be present if trb data is found in another file. See [SEDBmsst](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SEDBmsst)|
 
 #### STMS Header
 
