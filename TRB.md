@@ -471,7 +471,7 @@ N.B: Color : while this can be used to color shade the model somewhat, it's used
 
 ### MPR
 
-Purpose currently unknown.
+Purpose currently unknown. (PS3)
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
@@ -480,7 +480,7 @@ Purpose currently unknown.
 
 ### MDR
 
-Purpose currently unknown.
+Purpose currently unknown. (PS3)
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
