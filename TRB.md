@@ -664,10 +664,10 @@ This chunk container defines a submesh. It has the vertex buffers necessary to c
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
 | 0x20 | 0x20 | [MESH Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MESH-header) | MESH Header Chunk |
 | 0x40 | Variable | [STR Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#str) | This chunk defines the shader used for this submesh, giving its name.|
-| Variable | 0x20 | [RSID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#rsid) | Unknown purpose, unused ?|
-| Variable | 0x20 | [RSTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#rstp) | Unknown purpose, unused ?|
-| Variable | 0x20 | [PRID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prid) | Unknown purpose, unused ?|
-| Variable | 0x20 | [PRTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prtp) | Unknown purpose, unused ?|
+| Variable | 0x20 | [RSID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#rsid) | External Resource Name |
+| Variable | 0x20 | [RSTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#rstp) | External Resource Type (e.g. sdrb)|
+| Variable | 0x20 | [PRID Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prid) | External Resource File Location |
+| Variable | 0x20 | [PRTP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#prtp) | External Resource File Type (e.g. trb)|
 | Variable | Variable | [STMS](https://github.com/LR-Research-Team/Datalog/wiki/TRB#STMS)[Variable count] | STMS Chunks (count given in the MESH Header chunk)|
 | Variable | 0x20 | [MPR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MPR)[Variable count] | MPR Chunks (not always present, count given in the MESH Header chunk)|
 | Variable | 0x20 | [MDR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDR)[Variable count] | MDR Chunks (not always present, count given in the MESH Header chunk)|
