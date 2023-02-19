@@ -33,8 +33,6 @@ This section is used to define and encapsulate all the other ones. It contains i
 
 #### Subsection Definition
 
-Each subsection definition is 0x10 in length and their numbers are equal to the subsection count read above :
-
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32| Subsection index, increments 1 by 1 |
