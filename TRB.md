@@ -116,6 +116,30 @@ This struct defines the necessary information to extract the texture data from t
 
 This section is used to define the necessary semantics in case of data spread into several TRBs. The attribute definition is similar to the ones in the STMS chunk. See m253/583 on ps3/win32 for examples.
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
+| 0x30 | Variable | [WPDContainer](https://github.com/LR-Research-Team/Datalog/wiki/TRB#wpd-container) | Beginning of a WPD Container |
+
+#### WPD Container
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32| FourCC |
+| 0x4 | 0x4 | UInt32| Record count |
+| 0x8 | 0x8 | UInt32[2] | Reserved, always null |
+| 0x10 | 0x20 | [WPDRecord](https://github.com/LR-Research-Team/Datalog/wiki/TRB#WPD-Record)[Entry count] | WPD record definitions |
+| 0x10 + 0x20 x [Record count] | Variable | Binary | Data as per record definition| 
+
+#### WPD Record
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | String | Name |
+| 0x10 | 0x04 | UInt32 | Byte offset from end of the record definition |
+| 0x14 | 0x04 | Uint32 | Length |
+| 0x18 | 0x08 | String | Data type |
+
 --------------------------------
 
 ### SEDBdepb
@@ -149,7 +173,6 @@ This section is used to define the model's skeleton.
 | 0x40 | Subsections count * 0x10 | [SKL Subsection Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SKL-subsection-header)[Subsections count] | Subsections' headers |
 | Variable | Variable | [SKL Subsections](https://github.com/LR-Research-Team/Datalog/wiki/TRB#SKL-subsection) | The actual subsections|
 | Name table offset | Variable | Stringz[names count] | Name table, with the joint names, type names, subsection names etc|
-
 
 #### SKL Subsection Header
 
@@ -429,7 +452,6 @@ N.B.: For the bone indices, these are not the absolute indices as defined in the
 
 #### Semantic
 
-
 | Value | Semantic |
 | --- | --- | 
 | 0x0 | Position | 
@@ -551,7 +573,6 @@ scale *= 0.5;
 bias = BBoxMax - posScale;
 position = position/32767 * scale + bias
 ```
-
 ### PESH
 
 Purpose currently unknown.
@@ -572,7 +593,6 @@ Always empty so probably unused by the game.
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | UInt32[4] | Reserved, always null.|
 
-
 ### MINS Header
 
 Purpose currently unknown.
@@ -583,7 +603,6 @@ Purpose currently unknown.
 | 0x10 | 0x04 | Int32 | Associated Skeleton Joint Index/Hash |
 | 0x14 | 0x04 | UInt32 | Associated MDL # |
 | 0x18 | 0x28 | UInt32[10] | Unknown data|
-
 
 --------------------------------
 
