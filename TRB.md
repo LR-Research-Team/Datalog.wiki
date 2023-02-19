@@ -697,7 +697,7 @@ Purpose currently unknown
 | --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
 | 0x20 | 0x40 | [MINS Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-header) | MINS Header Chunk |
-| 0x60 | Variable | [NAME Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-name) | NAME Chunk |
+| 0x60 | Variable | [NAME Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-name) | Associated Skeleton Bone Name |
 
 ### PESR
 
