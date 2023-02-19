@@ -544,20 +544,11 @@ File type (or extension) of remote resource
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
 | 0x10 | 0x10 | String | File Extension|
 
-### AABB 
+### AABB / COMP
 
-This chunk contains some bounding box info.
-
-| Offset | Size | Type | Description |
-| --- | --- | --- | --- |
-| 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0xC | Float32[3] | Bounding box minimum coordinates|
-| 0x1C | 0xC | Float32[3] | Bounding box maximum coordinates|
-| 0x28 | 0x8 | UInt32[2] | Reserved, always null ? |
-
-### COMP
-
-This chunk contains some bounding box like information used to determine the scale/bias, which are then used to dequantize the submeshes' position data.
+This chunk contains some bounding box info.  AABB chunks are used for identifying viewable meshes in-game while
+COMP chunks use some bounding box like information used to determine the scale/bias, which is then used to
+dequantize the submeshes' position data.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
@@ -662,8 +653,7 @@ This chunk container defines a mesh and its underlying submeshes, defined in "ME
 | 0x20 | Variable | [Name Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#name) | The MDL name |
 | Variable | 0x30 | [MDL Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mdl-header) | MDL Header Chunk |
 | Variable | Variable | [MESH Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MESH)[Variable count] | MESH Chunk Containers (count given in the MDLC Header chunk)|
-| Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The mesh's bounding box info (needs confirmation) |
-| Variable | 0x30 | [COMP Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#COMP) | The mesh's scale/bias information, used to dequantize the positions |
+| Variable | 0x80 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The MDL's bounding box and scale/bias info |
 
 ### MESH
 
@@ -682,16 +672,16 @@ This chunk container defines a submesh. It has the vertex buffers necessary to c
 | Variable | 0x20 | [MPR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MPR)[Variable count] | MPR Chunks (not always present, count given in the MESH Header chunk)|
 | Variable | 0x20 | [MDR](https://github.com/LR-Research-Team/Datalog/wiki/TRB#MDR)[Variable count] | MDR Chunks (not always present, count given in the MESH Header chunk)|
 | Variable | Variable | [ENVD](https://github.com/LR-Research-Team/Datalog/wiki/TRB#ENVD)[Variable count] | ENVD Chunks (count given in the MESH Header chunk)|
-| Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The submesh's bounding box info (needs confirmation) |
+| Variable | 0x50 | [AABB Chunk Container](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-container) | The mesh's bounding box info |
 
 ### AABB Container
 
-This chunk container only has a single chunk, used to define some bounding box information.
+This chunk container is used to define bounding box information (Mesh & MDL) and scale/bias information (MDL only).
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
-| 0x20 | 0x30 | [AABB Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB) | AABB Chunk |
+| 0x20 | 0x30 | [AABB Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-/-Comp)[Variable count] | AABB Chunk |
 
 ### LTCD
 
