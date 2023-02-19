@@ -579,7 +579,9 @@ Purpose currently unknown.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x30 | UInt32[12] | Unknown data|
+| 0x10 | 0x04 | Int32 | Associated Skeleton Bone # |
+| 0x14 | 0x04 | UInt32 | Associated MDL # |
+| 0x18 | 0x28 | UInt32[10] | Unknown data|
 
 
 --------------------------------
