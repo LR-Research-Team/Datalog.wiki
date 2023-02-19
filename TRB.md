@@ -533,7 +533,7 @@ Filename of remote resource
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x10 | String | Filename|
+| 0x10 | 0x10 | String | Source File|
 
 ### PRTP
 
