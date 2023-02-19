@@ -416,6 +416,14 @@ This chunk stores a null terminated string.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
+| 0x10 | 0x10 | [STMS Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#stms-header) | Buffer Data Definition |
+| 0x20 | Attribute Count x 0x10 | [Attribute Info](https://github.com/LR-Research-Team/Datalog/wiki/TRB#attribute-info)[Attribute count] | Attribute properties to parse the buffer |
+| 0x20 + Attribute Count x 0x10 | [STMS Header]Entry Count x [STMS Header]Stride | Variable | Buffer |
+
+#### STMS Header
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | 0x10 | 0x2 | UInt16 | -1 if data found in another trb, 0 otherwise (see ps3 m583 TRB, paired with m253)|
 | 0x12 | 0x2 | UInt16 | Attribute count |
 | 0x14 | 0x4 | UInt32 | Entry count |
@@ -424,8 +432,6 @@ This chunk stores a null terminated string.
 | 0x1C | 0x2 | UInt16 | -1 if data found in another trb, offset in imgb otherwise if there is some (ps3)|
 | 0x1E | 0x1 | UByte | 1 if data in imgb, 0 if not |
 | 0x1F | 0x1 | UByte | Padding |
-| 0x20 | Attribute Count x 0x10 | [Attribute Info](https://github.com/LR-Research-Team/Datalog/wiki/TRB#attribute-info)[Attribute count] | Attribute properties to parse the buffer |
-| 0x20 + Attribute Count x 0x10 | Entry Count x Stride | Variable | Buffer |
 
 #### Attribute Info
 
