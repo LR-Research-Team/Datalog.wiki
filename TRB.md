@@ -579,7 +579,7 @@ Purpose currently unknown.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | [Chunk Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-header) | Chunk Header |
-| 0x10 | 0x04 | Int32 | Associated Skeleton Bone # |
+| 0x10 | 0x04 | Int32 | Associated Skeleton Joint Index/Hash |
 | 0x14 | 0x04 | UInt32 | Associated MDL # |
 | 0x18 | 0x28 | UInt32[10] | Unknown data|
 
@@ -699,7 +699,7 @@ Purpose currently unknown
 | --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
 | 0x20 | 0x40 | [MINS Header Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-header) | MINS Header Chunk |
-| 0x60 | Variable | [NAME Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-name) | Associated Skeleton Bone Name |
+| 0x60 | Variable | [NAME Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#mins-name) | Associated Skeleton Joint Name |
 
 ### PESR
 
