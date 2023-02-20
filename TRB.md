@@ -29,7 +29,7 @@ This section is used to define and encapsulate all the other ones. It contains i
 | 0x34 | 0x4 | UInt32| File paths offset, relative to the beginning of the first subsection |
 | 0x38 | 0x4 | UInt32| Subsection count |
 | 0x3C | 0x4 | UInt32| FourCC. Always 0x627274 (brt, "trb" in LE) |
-| 0x40 | 0x10 x [Subsection count] | [Subsection Definition](https://github.com/LR-Research-Team/Datalog/wiki/TRB#Subsection-Definition)[Subsection count] | Subsection offsets and lengths |
+| 0x40 | 0x10 x Subsection count | [Subsection Definition](https://github.com/LR-Research-Team/Datalog/wiki/TRB#Subsection-Definition)[Subsection count] | Subsection offsets and lengths |
 
 #### Subsection Definition
 
@@ -129,7 +129,7 @@ This section is used to define the necessary semantics in case of data spread in
 | 0x4 | 0x4 | UInt32| Record count |
 | 0x8 | 0x8 | UInt32[2] | Reserved, always null |
 | 0x10 | 0x20 | [WPDRecord](https://github.com/LR-Research-Team/Datalog/wiki/TRB#WPD-Record)[Entry count] | WPD record definitions |
-| 0x10 + 0x20 x [Record count] | Variable | Binary | Data as per record definition| 
+| 0x10 + 0x20 x Record count | Variable | Binary | Data as per record definition| 
 
 #### WPD Record
 
@@ -162,8 +162,8 @@ This section is used to reference another trb file with the missing data to buil
 | 0x30 | 0x2 | UInt16 | Section count |
 | 0x32 | 0x2 | Uint16 | Model count (Typ. 2) |
 | 0x34 | 0x4 | Uint16[2] | Reserved, always null | 
-| 0x38 | 0x28 x [Section count]| [Remote Section](https://github.com/LR-Research-Team/Datalog/wiki/TRB#remote-section)[Section count] | Section data|
-| 0x38 + 0x28 x [Section count] | 0x20 | [Model Reference](https://github.com/LR-Research-Team/Datalog/wiki/TRB#model-reference)[Model count] | Linked model names |
+| 0x38 | 0x28 x Section count| [Remote Section](https://github.com/LR-Research-Team/Datalog/wiki/TRB#remote-section)[Section count] | Section data|
+| 0x38 + 0x28 x Section count| 0x20 | [Model Reference](https://github.com/LR-Research-Team/Datalog/wiki/TRB#model-reference)[Model count] | Linked model names |
 
 #### Section Data
 
