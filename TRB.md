@@ -154,7 +154,31 @@ Data as defined by the STMS Header.  Matches the data format in the calling trb 
 
 ### SEDBdepb
 
-This section is used to reference another trb file with the missing data to build the model, only used when the data is spread into several TRBs. See m253/583 for examples.
+This section is used to reference another trb file with the missing data to build the model, only used when the data is spread into several TRBs.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
+| 0x30 | 0x2 | UInt16 | Section count |
+| 0x32 | 0x2 | Uint16 | Model count (Typ. 2) |
+| 0x34 | 0x28 | [Remote Section](https://github.com/LR-Research-Team/Datalog/wiki/TRB#remote-section)[Section count] | Section data|
+| 0x34 + 0x28 x [Section count] | 0x20 | [Model Reference](https://github.com/LR-Research-Team/Datalog/wiki/TRB#model-reference)[Model count] | Linked model names |
+
+#### Section Data
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | String | Remote file name|
+| 0x10 | 0x4 | String | Remote section type |
+| 0x14 | 0x10 | String | Remote model (c_xxxx)|
+| 0x24 | 0x4 | String | Remote model type |
+
+#### Model Reference
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x10 | String | This model name|
+| 0x10 | 0x10 | String | Remote model name|
 
 --------------------------------
 
