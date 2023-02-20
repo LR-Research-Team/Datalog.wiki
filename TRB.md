@@ -29,7 +29,7 @@ This section is used to define and encapsulate all the other ones. It contains i
 | 0x34 | 0x4 | UInt32| File paths offset, relative to the beginning of the first subsection |
 | 0x38 | 0x4 | UInt32| Subsection count |
 | 0x3C | 0x4 | UInt32| FourCC. Always 0x627274 (brt, "trb" in LE) |
-| 0x40 | 0x10 | [Subsection Definition](https://github.com/LR-Research-Team/Datalog/wiki/TRB#Subsection-Definition)[Subsection count] | Subsection offsets and lengths |
+| 0x40 | 0x10 x [Subsection count] | [Subsection Definition](https://github.com/LR-Research-Team/Datalog/wiki/TRB#Subsection-Definition)[Subsection count] | Subsection offsets and lengths |
 
 #### Subsection Definition
 
