@@ -161,8 +161,9 @@ This section is used to reference another trb file with the missing data to buil
 | 0x0 | 0x30 | [SectionHeader](https://github.com/LR-Research-Team/Datalog/wiki/TRB#section-header)| The header of this section |
 | 0x30 | 0x2 | UInt16 | Section count |
 | 0x32 | 0x2 | Uint16 | Model count (Typ. 2) |
-| 0x34 | 0x28 | [Remote Section](https://github.com/LR-Research-Team/Datalog/wiki/TRB#remote-section)[Section count] | Section data|
-| 0x34 + 0x28 x [Section count] | 0x20 | [Model Reference](https://github.com/LR-Research-Team/Datalog/wiki/TRB#model-reference)[Model count] | Linked model names |
+| 0x34 | 0x4 | Uint16[2] | Reserved, always null | 
+| 0x38 | 0x28 x [Section count]| [Remote Section](https://github.com/LR-Research-Team/Datalog/wiki/TRB#remote-section)[Section count] | Section data|
+| 0x38 + 0x28 x [Section count] | 0x20 | [Model Reference](https://github.com/LR-Research-Team/Datalog/wiki/TRB#model-reference)[Model count] | Linked model names |
 
 #### Section Data
 
