@@ -544,7 +544,7 @@ For example if the first ENVD of a MESH chunk container references the bone "lar
 | 0x1A | 0x2 | UInt16 | Weight count (should match the vertex count) |
 | 0x12 | 0x2 | UInt16 | Vertex indices offset duplicate|
 | 0x14 | 0x2 | UInt16 | Weights offset duplicate|
-| 0x14 | 0x2 | UInt16 | Padding|
+| 0x16 | 0x2 | UInt16 | Padding|
 | Bone name offset | Variable | String | Bone name |
 | Vertex indices offset | Vertex indices count x 0x2 | UInt16[Vertex indices count] | The indices of the vertices deformed by the bone |
 | Weights offset | Weight count | UByte[Weight count] | The weight influence of the bone on the vertex, as a normalized UByte (value/255) |
