@@ -35,4 +35,3 @@
 
 * Resources
    * [File info docs](https://github.com/LR-Research-Team/Datalog/wiki/File-info-docs)  
-* Miscellaneous
