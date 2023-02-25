@@ -10,7 +10,7 @@ These are the main archive files that contain all of the game's data and always 
 | 0x4 | 0x4 | UInt32 | Chunk data start offset |
 | 0x8 | 0x4 | UInt32 | Total number of files |
 
-#### File Code section
+#### File Info section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | | | | |
