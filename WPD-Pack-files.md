@@ -4,7 +4,7 @@ The WPD pack files (not to be confused with the WDB string), is like a mini arch
 # Section Header
 
 #### WPD Container
-
+N.B.: This chunk is in Big Endian.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32| FourCC |
