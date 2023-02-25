@@ -3,13 +3,18 @@ The WPD pack files (not to be confused with the WDB files), is like a mini archi
 
 # Section Header
 
-#### WPD Container
-N.B.: This chunk is in Big Endian.
+N.B.: The below sections are all in Big Endian.
+
+#### WPD Header
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32| FourCC |
 | 0x4 | 0x4 | UInt32| Record count |
 | 0x8 | 0x8 | UInt32[2] | Reserved, always null |
+
+#### WPD File / Record info
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | 0x10 | 0x10 | String | File Name, null bytes are padded if length is less than 0x10 |
 | 0x20 | 0x4 | UInt32 | Data start offset | 
 | 0x24 | 0x4 | UInt32 | Data size | 
