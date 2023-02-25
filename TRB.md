@@ -128,7 +128,7 @@ This section is used to define the necessary semantics in case of data spread in
 | 0x0 | 0x4 | UInt32| FourCC |
 | 0x4 | 0x4 | UInt32| Record count |
 | 0x8 | 0x8 | UInt32[2] | Reserved, always null |
-| 0x10 | 0x20 | [WPDRecord](https://github.com/LR-Research-Team/Datalog/wiki/TRB#WPD-Record)[Entry count] | WPD record definitions |
+| 0x10 | 0x20 | [WPDRecord](https://github.com/LR-Research-Team/Datalog/wiki/TRB#WPD-Record)[Record count] | WPD record definitions |
 | 0x10 + 0x20 x Record count | Variable | Binary | Data as per record definition| 
 
 #### WPD Record
