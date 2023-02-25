@@ -3,7 +3,7 @@ These are the main archive files that contain all of the game's data and always 
 
 # Final Fantasy XIII
 
-#### Header section
+#### Filelist Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | Chunk Info start Offset |
