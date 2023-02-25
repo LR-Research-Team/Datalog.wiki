@@ -4,7 +4,7 @@
    <summary>Archive Formats</summary>
 
    * [White Image BIN files](https://github.com/LR-Research-Team/Datalog/wiki/White-Image)
-   * [WPD & WDB Pack files](https://github.com/LR-Research-Team/Datalog/wiki/WPD-and-WDB-Pack-files)
+   * [WPD Pack files](https://github.com/LR-Research-Team/Datalog/wiki/WPD-Pack-files)
    </details>
 
    <details>
