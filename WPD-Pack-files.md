@@ -1,4 +1,5 @@
-Format description area
+The WPD pack files (not to be confused with the WDB string), is like a mini archive that can hold a lot of files inside it. they come in .wpd, .bin, .xgr, .xfv, .xwb, and .xwp extensions.
+<br><br>Sometimes these files can also have a paired .imgb file which can contain header less DDS texture data for all txbh files (SEDBtxb chunk only data) that are packed inside this archive file.
 
 # Section Header
 
