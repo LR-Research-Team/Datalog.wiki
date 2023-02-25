@@ -16,7 +16,7 @@ N.B.: The below sections are all in Big Endian.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x10 | 0x10 | String | File / Record Name, null bytes are added if length is less than 0x10 |
-| 0x20 | 0x4 | UInt32 | Data start offset | 
-| 0x24 | 0x4 | UInt32 | Data size | 
+| 0x20 | 0x4 | UInt32 | File / Record 's Data start offset | 
+| 0x24 | 0x4 | UInt32 | File/ Record Data size | 
 | 0x28 | 0x4 | String | File Extension |
 | 0x2C | 0x4 | UInt32 | Reserved, always null |
