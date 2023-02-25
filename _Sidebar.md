@@ -3,8 +3,8 @@
    <details>
    <summary>Archive Formats</summary>
 
-   * [White Image](https://github.com/LR-Research-Team/Datalog/wiki/White-Image)
-   * [WPD Pack](https://github.com/LR-Research-Team/Datalog/wiki/WPD-Pack)
+   * [White Image BIN files](https://github.com/LR-Research-Team/Datalog/wiki/White-Image)
+   * [WPD/WDB Pack files](https://github.com/LR-Research-Team/Datalog/wiki/WPD-Pack)
    </details>
 
    <details>
