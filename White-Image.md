@@ -12,6 +12,8 @@ These are the main archive files that contain all of the game's data and always 
 | | | | |
 | | | | |
 
+A chunk is a collection of file path strings.
+
 # Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII
 
 The filelist files of XIII-2 and Lightning Returns are encrypted and due to that, the required offsets are slightly rearranged.
