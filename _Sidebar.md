@@ -3,6 +3,7 @@
    <details>
    <summary>Archive Formats</summary>
 
+   * [White Image](https://github.com/LR-Research-Team/Datalog/wiki/White-Image)
    * [WPD Pack](https://github.com/LR-Research-Team/Datalog/wiki/WPD-Pack)
    </details>
 
