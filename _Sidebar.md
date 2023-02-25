@@ -2,6 +2,7 @@
 * File Formats  
    <details>
    <summary>Archive Formats</summary>
+
    * [WPD Pack](https://github.com/LR-Research-Team/Datalog/wiki/WPD-Pack)
    </details>
 
