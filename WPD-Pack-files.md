@@ -5,14 +5,14 @@ The WPD pack files (not to be confused with the WDB files), is like a mini archi
 
 N.B.: The below sections are all in Big Endian.
 
-#### WPD Header
+#### WPD Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32| FourCC |
 | 0x4 | 0x4 | UInt32| Record count |
 | 0x8 | 0x8 | UInt32[2] | Reserved, always null |
 
-#### WPD File / Record info
+#### WPD File / Record info section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x10 | 0x10 | String | File / Record Name, null bytes are added if length is less than 0x10 |
