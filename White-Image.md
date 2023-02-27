@@ -13,9 +13,9 @@ These are the main archive files that contain all of the game's data and always 
 #### File Info section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
-| | | | |
+| 0x0 | 0x4 | UInt32 | The File Code |
+| 0x4 | 0x2 | UInt16 | Chunk number in which the file's path string is stored |
+| 0x6 | 0x2 | UInt16 | Position of the file path string in the chunk |
 
 #### Chunk Info section
 | Offset | Size | Type | Description |
@@ -27,10 +27,27 @@ These are the main archive files that contain all of the game's data and always 
 A chunk is a collection of file path strings and they are all compressed with zlib compression. once you decompress the data i.e a single chunk, you will then see clear strings using which you can extract the said file from the white image archive file.
 
 #### Chunk Data section
+Here is how a single decompressed file path string looks like:
+```
+64:1000:2f5:mot/pc/sk_c005_va/t1.white.win32.bin
+```
+The : is used to separate the data into multiple parts and all of the numerical values at the first three parts would have to be converted from hexadecimal to decimal
+| Value | Info | Description |
+| --- | --- | --- |
+| 0x64 | File Position in the white image BIN file | Convert 0x64 to decimal and multiply the converted value with 2048 | 
+| 0x1000 | Uncompressed file size | Convert 0x1000 to decimal |
+| 0x2F5 | Compressed file size | Convert 0x2F5 to decimal |
 
-
+If the uncompressed value and the compressed value is similar, then the file is not compressed.
 
 
 # Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII
 
-The filelist files of XIII-2 and Lightning Returns are encrypted and due to that, the header section is slightly rearranged.
+The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards.
+
+#### Filelist Header section
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x20 | 0x4 | UInt32 | Chunk Info start Offset |
+| 0x4 | 0x4 | UInt32 | Chunk data start offset |
+| 0x8 | 0x4 | UInt32 | Total number of files |
