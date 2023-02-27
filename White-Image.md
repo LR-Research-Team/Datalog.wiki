@@ -31,7 +31,7 @@ Here is how a single decompressed file path string looks like:
 ```
 64:1000:2f5:mot/pc/sk_c005_va/t1.white.win32.bin
 ```
-The : is used to separate the data into multiple parts and all of the numerical values at the first three parts would have to be converted from hexadecimal to decimal
+The ```:``` is used to separate the data into multiple parts and all of the numerical values at the first three parts would have to be converted from hexadecimal to decimal
 | Value | Info | Description |
 | --- | --- | --- |
 | 0x64 | File Position in the white image BIN file | Convert 0x64 to decimal and multiply the converted value with 2048 | 
