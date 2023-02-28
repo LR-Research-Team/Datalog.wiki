@@ -24,7 +24,7 @@ These are the main archive files that contain all of the game's data and always 
 | 0x4 | 0x4 | UInt32 | Chunk Compressed size |
 | 0x8 | 0x4 | UInt32 | Chunk position, relative from Chunk data start offset |
 
-A chunk is a collection of file path strings and they are all compressed with zlib compression. once you decompress the data i.e a single chunk, you will then see clear strings using which you can extract the said file from the white image archive file.<br><br>
+A chunk is a collection of file path strings and they are all compressed with zlib compression. once you decompress the data of a single chunk, you will then see clear strings using which you can extract the files from the white image archive file.<br><br>
 
 #### Chunk Data section
 Here is how a single decompressed file path string looks like:
