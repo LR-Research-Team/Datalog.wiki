@@ -10,7 +10,7 @@ These are the main archive files that contain all of the game's data and always 
 | 0x4 | 0x4 | UInt32 | Chunk data start offset |
 | 0x8 | 0x4 | UInt32 | Total number of files |
 
-#### File Info section
+#### File Entry section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | The File Code |
@@ -43,8 +43,9 @@ If the uncompressed value and the compressed value is similar, then the file is 
 
 # Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII
 
-The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards.
+The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards. there are some offset differences in the File Entry section as well.
 
+N.B: The filelist file has to be decrypted with the ffxiiicrypt tool first before reading the offsets.
 #### Filelist Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
