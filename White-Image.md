@@ -52,3 +52,10 @@ N.B: The filelist file has to be decrypted with the ffxiiicrypt tool first befor
 | 0x20 | 0x4 | UInt32 | Chunk Info start Offset |
 | 0x4 | 0x4 | UInt32 | Chunk data start offset |
 | 0x8 | 0x4 | UInt32 | Total number of files |
+
+#### File Entry section
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32 | The File Code |
+| 0x4 | 0x2 | UInt16 | Position of the file path string in the chunk ?? (not completely sure)|
+| 0x6 | 0x2 | UInt16 | Unknown |
