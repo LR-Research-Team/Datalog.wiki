@@ -60,4 +60,5 @@ N.B: The filelist file has to be decrypted with the ffxiiicrypt tool first befor
 | 0x4 | 0x2 | UInt16 | Position of the file path string in the chunk |
 | 0x6 | 0x2 | UInt16 | Unknown |
 
-The position value of the file path string in the chunk can sometimes be above 32767 which is greater than a Int16 range. this usually happens for the file path strings present in the second chunk onwards and the value would not reset to zero as its the start of a new chunk. for such values, you would have to start reading from 0 onwards. For example 32768 would be 0, 32819 would be 51 and so on.
+The position value of the file path string in the chunk can sometimes be above 32767 which is greater than a Int16 range. this usually happens for the file path strings present in the second chunk onwards and the value would not reset to zero as its the start of a new chunk. for such values, you would have to start reading from 0 onwards. 
+For example 32768 would be 0, 32819 would be 51 and so on.
