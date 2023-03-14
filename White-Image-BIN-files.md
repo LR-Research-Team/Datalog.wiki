@@ -44,7 +44,7 @@ If the uncompressed value and the compressed value is similar, then the file is 
 # Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII
 
 The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards. the main header and the chunk info sections are the same as seen in the first game with the only difference being in the File Entry section. 
-<br>The filelist file has to be decrypted with the ffxiiicrypt tool first before you begin reading the necessary offsets. do note that some of the filelist files aren't encrypted and you can determine this by checking if the encryption header is present on the filelist file.
+<br>The filelist file has to be decrypted with the ffxiiicrypt tool first before you begin reading the necessary offsets. do note that some of the filelist files aren't encrypted and you can determine this by checking if the encryption header is present in the filelist file.
 
 #### Filelist Encryption header
 | Offset | Size | Type | Description |
@@ -69,9 +69,11 @@ The filelist files of XIII-2 and Lightning Returns are encrypted and due to the 
 | 0x6 | 0x2 | UInt16 | Unknown |
 
 The position value of the file path string in the chunk can sometimes be above 32767 which is greater than a Int16 range. this usually happens for the file path strings present in the second chunk and the value would not reset to 0 as its the start of a new chunk. for such values, you would have to start reading from 0 onwards. 
-<br>For example 32768 would be 0, 32819 would be 51 and so on.
-<br>The value will again reset to 0 for all the string positions in the next chunk, then begin with the 32768 range onwards for the following chunk, and one again reset to 0 after that. as this isn't consistent, you can read the byte value and determine how to treat the value.
 
+For example 32768 would be 0, 32819 would be 51 and so on.
+
+The value will again reset to 0 for all the string positions in the next chunk, then begin with the 32768 range onwards for the following chunk, and one again reset to 0 after that. as this isn't consistent, you can read the byte value and determine how to treat the value.
+<br>
 #### Filelist Encryption Footer
 The following offsets are present at the end of the filelist file and is part of the encryption.
 | Offset | Size | Type | Description |
@@ -80,10 +82,11 @@ The following offsets are present at the end of the filelist file and is part of
 | 0x4 | 0x4 | UInt32 | Filelist checksum. use the ffxiiicrypt tool to calculate |
 
 If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header and footer sections as well as the checksum. the size of the filelist data has to be divisible by 8 and if its not divisible, then add some null bytes at the end to pad the size to the closest divisible by 8 value. 
-<br>For calculating the checksum with the ffxiiicrypt tool, you have to take the filelist data size with the padded bytes, the main 32 bytes encryption header and get the total of these values in a hexadecimal form. then provide them along with the decrypted filelist file as arguments to the ffxiiicrypt tool. 
 
-<br>For example lets say our filelist data size along with the 32bytes encryption header is 281088. the hexadecimal form of this number would be 44a00.
+For calculating the checksum with the ffxiiicrypt tool, you have to take the filelist data size with the padded bytes, the main 32 bytes encryption header and get the total of these values in a hexadecimal form. then provide them along with the decrypted filelist file as arguments to the ffxiiicrypt tool. 
+
+For example lets say our filelist data size along with the 32 bytes encryption header is 281088. the hexadecimal form of this number would be 44a00.
 ```
 ffxiiicrypt -c filelist.win32.bin 00044a00 write
 ```
-Three zeroes have to be provided with the hexadecimal value and with this argument, execute the ffxiiicrypt tool. this should write in the new checksum and after that encrypt the filelist file with the same tool with the encryption function. 
+Three zeroes have to be provided with the hexadecimal value and with this argument, run the ffxiiicrypt tool. this should write in the new checksum and after that, encrypt the filelist file with the ffxiiicrypt tool's encryption function. 
