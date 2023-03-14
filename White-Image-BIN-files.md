@@ -45,7 +45,7 @@ If the uncompressed value and the compressed value is similar, then the file is 
 
 The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards. the main header and the chunk info sections are the same as seen in the first game with the only difference being in the File Entry section. 
 
-<br>The filelist file has to be decrypted with the ffxiiicrypt tool first before you begin reading the necessary offsets. do note that some of the filelist files aren't encrypted and you can determine this by checking if the encryption header is present in the filelist file.
+The filelist file has to be decrypted with the ffxiiicrypt tool first before you begin reading the necessary offsets. do note that some of the filelist files aren't encrypted and you can determine this by checking if the encryption header is present in the filelist file.
 
 #### Filelist Encryption header
 | Offset | Size | Type | Description |
