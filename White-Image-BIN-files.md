@@ -17,6 +17,8 @@ These are the main archive files that contain all of the game's data and always 
 | 0x4 | 0x2 | UInt16 | Chunk number in which the file's path string is stored |
 | 0x6 | 0x2 | UInt16 | Position of the file path string in the chunk |
 
+The filecode contains information that determines how the game is supposed to parse the file. this code contains info that determine the file type, the file id or number, and its category or group.
+
 #### Chunk Info section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
