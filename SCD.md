@@ -59,7 +59,7 @@ N.B.: Most parts of the sub header is not properly reversed yet. only the basic 
 | 0x24 | 0xC | UInt32[3] | Reserved, always null |
 | 0x30 | 0x4 | UInt32 | Unknown, always 192 |
 | 0x34 | 0xC | UInt32[3] | Reserved, always null |
-| 0x40 | 0x4 | UInt32 | [Audio Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/_edit#audio-info-section) |
+| 0x40 | 0x4 | UInt32 | [Audio Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) |
 | 0x44 | 0xC | UInt32[3]| Reserved, always null |
 | 0x50 | 0x4 | UInt32 | Unknown sub chunk 1 offset |
 | 0x54| 0x4| UInt32[3]| Reserved, always null |
