@@ -42,22 +42,23 @@ Vorbis type streams have the audio header, while the ADPCM ones do not. you have
 <br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. these SCD files also have a XOR table by which you would have to decode the header.
 
 # Final Fantasy XIII
-N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction is given.
+N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction or insertion is given.
 ### Sub Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x4 | UInt32 | Unknown, always 65537 |
-| 0x4 | 0x2 | UInt16 | Unknown, always 1 |
+| 0x0 | 0x2 | UInt16 | Unknown |
+| 0x2 | 0x2 | UInt16 | Number of sound files |
+| 0x4 | 0x2 | UInt16 | Unknown |
 | 0x6 | 0x2 | UInt16 | Numbered sound folder id |
-| 0x8 | 0x4 | UInt32 | Unknown, always 96 |
-| 0xC | 0x4 | UInt32 | Unknown, always 112 |
-| 0x10 | 0x4 | UInt32 | Unknown, always 128 |
+| 0x8 | 0x4 | UInt32 | Unknown |
+| 0xC | 0x4 | UInt32 | Unknown |
+| 0x10 | 0x4 | UInt32 | Unknown |
 | 0x14 | 0x4 | UInt32 | Reserved, always null |
-| 0x18 | 0x4 | UInt32 | Unknown, always 144 |
-| 0x1C | 0x4 | UInt32 | Unknown, 0 on vorbis stream |
-| 0x20 | 0x4 | UInt32 | Unknown, always 160 |
+| 0x18 | 0x4 | UInt32 | Unknown |
+| 0x1C | 0x4 | UInt32 | Unknown |
+| 0x20 | 0x4 | UInt32 | Unknown |
 | 0x24 | 0xC | UInt32[3] | Reserved, always null |
-| 0x30 | 0x4 | UInt32 | Unknown, always 192 |
+| 0x30 | 0x4 | UInt32 | Unknown |
 | 0x34 | 0xC | UInt32[3] | Reserved, always null |
 | 0x40 | 0x4 | UInt32 | [Audio Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) |
 | 0x44 | 0xC | UInt32[3]| Reserved, always null |
@@ -65,11 +66,11 @@ N.B.: Most parts of the sub header is not properly reversed yet. only the basic 
 | 0x54| 0x4| UInt32[3]| Reserved, always null |
 | 0x60 | 0x4| UInt32 | Unknown sub chunk 2 offset |
 | 0x64 | 0x4 | UInt32[3] | Reserved, always null |
-| 0x70 | 0x2 | UInt16 | Unknown, 1025 on ADPCM stream & 257 on vorbis stream |
-| 0x72 | 0x2 | UInt16 | Unknown, always 384 |
-| 0x74 | 0x2 | UInt32 | Unknown, 0 on ADPCM stream & 33 on vorbis stream |
+| 0x70 | 0x2 | UInt16 | Unknown |
+| 0x72 | 0x2 | UInt16 | Unknown |
+| 0x74 | 0x2 | UInt32 | Unknown |
 | 0x78 | 0x4 | Float32 | SCD volume, volume of the file ingame |
-| 0x7C | 0x4 | UInt32 | SCD file number or id, part of the filecode |
+| 0x7C | 0x4 | UInt32 | SCD file number, part of the filecode |
 | 0x80| 0x4 | UInt64[2] | Reserved, always null |
 
 
