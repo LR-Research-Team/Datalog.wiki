@@ -25,7 +25,7 @@ The info section offset is given in the Sub header.
 | 0x0 | 0x4 | UInt32 | Audio stream size |
 | 0x4 | 0x4 | UInt32 | Number of Channels |
 | 0x8 | 0x4 | UInt32 | Sample Rate |
-| 0xC | 0x4 | UInt32 | Format flag, see [Flag info](https://github.com/LR-Research-Team/Datalog/wiki/SCD/_edit#flag-info) |
+| 0xC | 0x4 | UInt32 | Format flag, see [Flag info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#flag-info) |
 | 0x10 | 0x4 | UInt32 | Loop Start |
 | 0x14 | 0x4 | UInt32 | Loop End |
 | 0x18 | 0x4 | UInt32 | Decoder/MetaData/XOR table? chunk size |
