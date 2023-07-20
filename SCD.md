@@ -42,7 +42,7 @@ Vorbis type streams have the audio header, while the ADPCM ones do not. you have
 <br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. these SCD files also have a XOR table by which you would have to decode the header.
 
 # Final Fantasy XIII
-N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction or insertion is given.
+N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction / replacement is given.
 ### Sub Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
@@ -75,14 +75,14 @@ N.B.: Most parts of the sub header is not properly reversed yet. only the basic 
 
 
 # Final Fantasy XIII-2
-N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction is given.
+N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction / replacement is given.
 ### Sub Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 
 
 # Lightning Returns: Final Fantasy XIII
-N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction is given.
+N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction / replacement is given.
 ### Sub Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
