@@ -48,7 +48,7 @@ N.B.: Most parts of the sub header is not properly reversed yet. only the basic 
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | Unknown, always 65537 |
 | 0x4 | 0x2 | UInt16 | Unknown, always 1 |
-| 0x6 | 0x2 | UInt16 | Unknown, 0 on ADPCM stream & 8000 on vorbis stream |
+| 0x6 | 0x2 | UInt16 | Numbered sound folder id |
 | 0x8 | 0x4 | UInt32 | Unknown, always 96 |
 | 0xC | 0x4 | UInt32 | Unknown, always 112 |
 | 0x10 | 0x4 | UInt32 | Unknown, always 128 |
