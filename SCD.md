@@ -42,14 +42,14 @@ Depending on the number of sound streams, there should be 4 offsets for each sou
 
 
 ### Unk-A section
-
+The Unk-A section offset is given in the [Unk-A Chunk Table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unk-a-chunk-table).
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x8 | 0x4 | Float32 | SCD volume, volume of the file ingame |
 | 0x12 | 0x4 | UInt32 | SCD file number, part of the filecode (Vorbis type only) |
 
 ### Audio Info section
-The info section offset is given in the Sub header.
+The info section offset is given in the [Info Table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table).
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | Audio stream size |
