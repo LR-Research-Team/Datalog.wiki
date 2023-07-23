@@ -1,7 +1,7 @@
 **Warning:** Page is under construction
 <br><br>
 SCD is a sound container file format that is used in the trilogy for storing all of its audio files. the underlying audio stream can be of different formats like Vorbis, MP3, XMA, or ADPCM. the PC version SCDs all store the audio streams in Vorbis (for music) and ADPCM (for sfx and voiceovers). 
-<br><br>As the sub header structure varies in all the three games, it is written separately under the respective game's section.
+<br><br>As the sub header structure varies in all the three games, it is written separately under the respective game's section. the sub header begins from offset 0x30 onwards. 
 
 ## Common Offsets
 ### Header section
@@ -46,7 +46,7 @@ N.B.: Most parts of the sub header is not properly reversed yet. only the basic 
 ### Sub Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x2 | UInt16 | Unknown |
+| 0x0 | 0x2 | UInt16 | Unknown, |
 | 0x2 | 0x2 | UInt16 | Number of sound files |
 | 0x4 | 0x2 | UInt16 | Unknown |
 | 0x6 | 0x2 | UInt16 | Numbered sound folder id |
