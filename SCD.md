@@ -56,9 +56,9 @@ The info section offset is given in the [Info Table](https://github.com/LR-Resea
 | 0xC | 0x4 | UInt32 | Format flag, see [Flag info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#flag-info) |
 | 0x10 | 0x4 | UInt32 | Loop Start |
 | 0x14 | 0x4 | UInt32 | Loop End |
-| 0x18 | 0x4 | UInt32 | Decoder/MetaData/XOR table? chunk size |
+| 0x18 | 0x4 | UInt32 | Decoder/MetaData? chunk size |
 
-The Decoder/MetaData/XOR table? chunk begins 4 bytes after its size offset
+The Decoder/MetaData? chunk begins 4 bytes after its size offset
 
 ### Flag info
 An UInt32 value is used to indicate the format of the underlying audio stream that is stored inside the SCD file. 
@@ -67,4 +67,6 @@ An UInt32 value is used to indicate the format of the underlying audio stream th
 
 ### Audio stream info
 Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section)
-<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. these SCD files also have a XOR table by which you would have to decode the header.
+<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. you would have to use a XOR table by which you can decode the header.
+
+The XOR table and XOR decoding logic will be posted sometime this week.
