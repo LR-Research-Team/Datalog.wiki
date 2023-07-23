@@ -1,10 +1,9 @@
-**Warning:** Page is under construction
-<br><br>
+### **Warning:** Page is under construction
+
 SCD is a sound container file format that is used in the trilogy for storing all of its audio files. the underlying audio stream can be of different formats like Vorbis, MP3, XMA, or ADPCM. the PC version SCDs all store the audio streams in Vorbis (for music) and ADPCM (for sfx and voiceovers). 
 <br><br>As the sub header structure varies in all the three games, it is written separately under the respective game's section. the sub header begins from offset 0x30 onwards. 
 
-## Common Offsets
-### Header section
+### Main Header section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | FourCC. Always 0x53454442 (SEDB, "Section Data Binary") |
@@ -17,6 +16,38 @@ SCD is a sound container file format that is used in the trilogy for storing all
 | 0x1C | 0x8 | UInt64[2] | Reserved, always null |
 | 0x24 | 0x8 | UInt64[2] | Reserved, always null |
 | 0x2C | 0x4 | UInt32 | Reserved, always null |
+
+### Sub Header section
+N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction / replacement is given. offsets given here are all relative from the sub header start while the offsets given in the description rows are absolute.
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x2 | UInt16 | Number of Unk-A chunks |
+| 0x3 | 0x2 | UInt16 | Number of Unk-B chunks |
+| 0x4 | 0x2 | UInt16 | Number of sound streams |
+| 0x6 | 0x2 | UInt16 | Numbered sound folder id |
+| 0x8 | 0x4 | UInt32 | Unk-B Chunk Table start |
+| 0xC | 0x4 | UInt32 | [Info Table start](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table) |
+
+#### Unk-A Chunk Table
+This table begins from 0x50 (absolute) onwards and would contain 4 offsets for each Unk-A chunk in this file. music files (Vorbis type) will have just one Unk-A chunk which means one Unk-A chunk offset, while the non music files (ADPCM type) can have more than one Unk-A chunks. the secondary offsets will be null if there is only one Unk-A chunk.
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x50 | 0x4 | UInt32 | [Unk-A chunk Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unk-a-section) |
+
+#### Info Table
+Depending on the number of sound streams, there should be 4 offsets for each sound stream info in the file. music files (Vorbis type) will have just one stream which means one stream info offset, while the non music files (ADPCM type) can have more than one stream. the secondary offsets will be null if there is only one audio stream.
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x00 | 0x4 | UInt32 | [Audio Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) |
+<br>
+
+
+### Unk-A section
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x8 | 0x4 | Float32 | SCD volume, volume of the file ingame |
+| 0x12 | 0x4 | UInt32 | SCD file number, part of the filecode (Vorbis type only) |
 
 ### Audio Info section
 The info section offset is given in the Sub header.
@@ -32,57 +63,11 @@ The info section offset is given in the Sub header.
 
 The Decoder/MetaData/XOR table? chunk begins 4 bytes after its size offset
 
-#### Flag info
+### Flag info
 An UInt32 value is used to indicate the format of the underlying audio stream that is stored inside the SCD file. 
 <br>Value ``6`` would indicate Vorbis
 <br>Value ``12`` would indicate ADPCM
 
-#### Audio stream info
+### Audio stream info
 Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section)
 <br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. these SCD files also have a XOR table by which you would have to decode the header.
-
-# Final Fantasy XIII
-N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction / replacement is given.
-### Sub Header section
-| Offset | Size | Type | Description |
-| --- | --- | --- | --- |
-| 0x0 | 0x2 | UInt16 | Unknown, |
-| 0x2 | 0x2 | UInt16 | Number of sound files |
-| 0x4 | 0x2 | UInt16 | Unknown |
-| 0x6 | 0x2 | UInt16 | Numbered sound folder id |
-| 0x8 | 0x4 | UInt32 | Unknown |
-| 0xC | 0x4 | UInt32 | Unknown |
-| 0x10 | 0x4 | UInt32 | Unknown |
-| 0x14 | 0x4 | UInt32 | Reserved, always null |
-| 0x18 | 0x4 | UInt32 | Unknown |
-| 0x1C | 0x4 | UInt32 | Unknown |
-| 0x20 | 0x4 | UInt32 | Unknown |
-| 0x24 | 0xC | UInt32[3] | Reserved, always null |
-| 0x30 | 0x4 | UInt32 | Unknown |
-| 0x34 | 0xC | UInt32[3] | Reserved, always null |
-| 0x40 | 0x4 | UInt32 | [Audio Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) |
-| 0x44 | 0xC | UInt32[3]| Reserved, always null |
-| 0x50 | 0x4 | UInt32 | Unknown sub chunk 1 offset |
-| 0x54| 0x4| UInt32[3]| Reserved, always null |
-| 0x60 | 0x4| UInt32 | Unknown sub chunk 2 offset |
-| 0x64 | 0x4 | UInt32[3] | Reserved, always null |
-| 0x70 | 0x2 | UInt16 | Unknown |
-| 0x72 | 0x2 | UInt16 | Unknown |
-| 0x74 | 0x2 | UInt32 | Unknown |
-| 0x78 | 0x4 | Float32 | SCD volume, volume of the file ingame |
-| 0x7C | 0x4 | UInt32 | SCD file number, part of the filecode |
-| 0x80| 0x4 | UInt64[2] | Reserved, always null |
-
-
-# Final Fantasy XIII-2
-N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction / replacement is given.
-### Sub Header section
-| Offset | Size | Type | Description |
-| --- | --- | --- | --- |
-
-
-# Lightning Returns: Final Fantasy XIII
-N.B.: Most parts of the sub header is not properly reversed yet. only the basic info required for audio extraction / replacement is given.
-### Sub Header section
-| Offset | Size | Type | Description |
-| --- | --- | --- | --- |
