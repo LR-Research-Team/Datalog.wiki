@@ -12,6 +12,12 @@
    </details>
 
    <details>
+   <summary>Audio Format</summary>
+
+   * [SCD](https://github.com/LR-Research-Team/Datalog/wiki/SCD)
+   </details>
+
+   <details>
    <summary>Database Formats</summary>
 
    * [WDB Contents](https://github.com/LR-Research-Team/Datalog/wiki/WDB-Contents)
@@ -26,12 +32,6 @@
 
    * [TRB](https://github.com/LR-Research-Team/Datalog/wiki/TRB)
    * [IMGB](https://github.com/LR-Research-Team/Datalog/wiki/IMGB)
-   </details>
-
-   <details>
-   <summary>Audio Format</summary>
-
-   * [SCD](https://github.com/LR-Research-Team/Datalog/wiki/SCD)
    </details>
 
 * Guides
