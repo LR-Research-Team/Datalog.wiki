@@ -5,8 +5,8 @@ SCD is a sound container file format that is used in the trilogy for storing all
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | FourCC. Always 0x53454442 (SEDB, "Section Data Binary") |
 | 0x4 | 0x4 | UInt32 | Resource FourCC, always SSCF |
-| 0x8 | 0x4 | UInt32 | Unknown, always 3 |
-| 0xC | 0x2 | UInt16 | Unknown, (Version ?, always 1024) |
+| 0x8 | 0x4 | UInt32 | Unknown (Version ?, always 3) |
+| 0xC | 0x2 | UInt16 | Unknown, always 1024 |
 | 0xE | 0x2 | UInt16 | Unknown, always 48 |
 | 0x10 | 0x4 | UInt32 | File size |
 | 0x14 | 0x8 | UInt64[2] | Reserved, always null |
