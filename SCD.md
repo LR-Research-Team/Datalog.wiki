@@ -67,6 +67,6 @@ An UInt32 value is used to indicate the format of the underlying audio stream th
 
 ### Audio stream info
 Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section)
-<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. you would have to use a XOR table by which you can decode the header.
+<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. you would have to use a XOR table by which you can decode the header and the file.
 
 The XOR table and XOR decoding logic will be posted sometime this week.
