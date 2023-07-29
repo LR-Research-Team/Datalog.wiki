@@ -56,14 +56,28 @@ The info section offset is given in the [Info Table](https://github.com/LR-Resea
 | 0xC | 0x4 | UInt32 | Format flag, see [Flag info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#flag-info) |
 | 0x10 | 0x4 | UInt32 | Loop Start |
 | 0x14 | 0x4 | UInt32 | Loop End |
-| 0x18 | 0x4 | UInt32 | Decoder/MetaData? chunk size |
-
-The Decoder/MetaData? chunk begins 4 bytes after its size offset
+| 0x18 | 0x4 | UInt32 | Decoder/MetaData/XORtable chunk size |
 
 ### Flag info
 An UInt32 value is used to indicate the format of the underlying audio stream that is stored inside the SCD file. 
 <br>Value ``6`` would indicate Vorbis
 <br>Value ``12`` would indicate ADPCM
+
+### Decoder/MetaData/XOR Table 
+The Decoder/MetaData/XORtable chunk begins 4 bytes after its size offset in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section). this offset isn't required for any stream extraction from Final Fantasy XIII, but is required for Vorbis type stream extraction from Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII. 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x2 | UInt16 | Encryption flag, always 8194 |
+| 0x2 | 0x1 | UInt8 | UnXOR magic number |
+| 0x3 | 0x1 | UInt8 | Reserved, always null |
+| 0x4 | 0x4 | UInt32 | Unknown, sometimes null |
+| 0x8 | 0x4 | UInt32 | Unknown, sometimes null |
+| 0xC | 0x4 | UInt32 | Unknown, always 1036831949 |
+| 0x10 | 0x4 | UInt32 | Ogg page table size |
+| 0x14 | 0x4 | UInt32 | Vorbis Header size |
+| 0x18 | 0x8 | UInt32[2] | Reserved, always null |
+
+The data that immediately begins after the above offsets in the table are OggS page offsets, which lead to the start of an ``OggS`` page in the audio stream data. after these page offsets, the XOR'ed Vorbis header data begins and this will have to be UnXOR'ed with the UnXOR magic number. then the UnXOR'ed header data should be copied before the stream data into a new ``.ogg`` file. 
 
 ### Audio stream info
 Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section). 
@@ -72,7 +86,7 @@ Vorbis type streams have the audio header, while the ADPCM ones do not. you have
 * Vorbis streams from the game aren't serialized. if you are trying to replace an existing vorbis type SCD file, then ensure that your vorbis converter doesn't serialize the converted audio file. you can use the **_VorbisEncoder_** tool that comes with the **_NovaChrysalia_** Mod manager to convert your audio track to vorbis.
 * ADPCM streams from the game are block aligned to 44 and can support up to 256. if you are trying to replace an existing ADPCM type SCD file, then ensure that your ADPCM wav converter converts your audio file with a 256 block alignment or less. you also have to strip the WAV header from the file when adding it back into the SCD file.
 
-<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. you would have to use this XOR decoding logic to decode the header and the vorbis file.
+<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XOR'ed. you would have to use this XOR decoding logic to decode the header.
 <br><br>
 **XOR decoding logic:**
 <br>Will be posted soon
