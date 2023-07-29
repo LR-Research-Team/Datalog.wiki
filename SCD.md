@@ -20,7 +20,7 @@ N.B.: The sub header begins from offset 0x30 onwards. as most parts of the sub h
 | --- | --- | --- | --- |
 | 0x0 | 0x2 | UInt16 | Number of Unk-A chunks |
 | 0x3 | 0x2 | UInt16 | Number of Unk-B chunks |
-| 0x4 | 0x2 | UInt16 | Number of sound streams |
+| 0x4 | 0x2 | UInt16 | Number of sound stream info offsets |
 | 0x6 | 0x2 | UInt16 | Numbered sound folder id |
 | 0x8 | 0x4 | UInt32 | Unk-B Chunk Table start |
 | 0xC | 0x4 | UInt32 | [Info Table start](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table) |
@@ -32,7 +32,7 @@ This table begins from 0x50 (absolute) onwards and would contain 4 offsets for e
 | 0x50 | 0x4 | UInt32 | [Unk-A chunk Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unk-a-section) |
 
 #### Info Table
-Depending on the number of sound streams, there should be 4 offsets for each sound stream info in the file. music files (Vorbis type) will have just one stream which means one stream info offset, while the non music files (ADPCM type) can have more than one stream. the secondary offsets will be null if there is only one audio stream.
+Depending on the number of stream info offsets, there should be a UInt32 offset for each sound stream info in the file. music files (Vorbis type) will have just one stream which means one stream info offset, while the non music files (ADPCM type) can have more than one stream so more than one stream info offset. do note that there can be info offsets that lead to dummy data or offset that do not have a valid audio stream related info.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x00 | 0x4 | UInt32 | [Audio Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) |
@@ -66,7 +66,13 @@ An UInt32 value is used to indicate the format of the underlying audio stream th
 <br>Value ``12`` would indicate ADPCM
 
 ### Audio stream info
-Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section)
-<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. you would have to use a XOR table by which you can decode the header and the file.
+Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section). 
+<br><br>
+**Conversion Notes:**
+* Vorbis streams from the game aren't serialized. if you are trying to replace an existing vorbis type SCD file, then ensure that your vorbis converter doesn't serialize the converted audio file. you can use the **_VorbisEncoder_** tool that comes with the **_NovaChrysalia_** Mod manager to convert your audio track to vorbis.
+* ADPCM streams from the game are block aligned to 44 and can support up to 256. if you are trying to replace an existing ADPCM type SCD file, then ensure that your ADPCM wav converter converts your audio file with a 256 block alignment or less. you also have to strip the WAV header from the file when adding it back into the SCD file.
 
-The XOR table and XOR decoding logic will be posted sometime this week.
+<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XORd. you would have to use this XOR decoding logic to decode the header and the vorbis file.
+<br><br>
+**XOR decoding logic:**
+<br>Will be posted soon
