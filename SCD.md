@@ -56,14 +56,14 @@ The info section offset is given in the [Info Table](https://github.com/LR-Resea
 | 0xC | 0x4 | UInt32 | Format flag, see [Flag info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#flag-info) |
 | 0x10 | 0x4 | UInt32 | Loop Start |
 | 0x14 | 0x4 | UInt32 | Loop End |
-| 0x18 | 0x4 | UInt32 | [Decoder/MetaData/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD#decodermetadataxor-chunk) size |
+| 0x18 | 0x4 | UInt32 | [MetaData/Encoder/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD#metadataencoderxor-chunk) size |
 
 ### Flag info
 An UInt32 value is used to indicate the format of the underlying audio stream that is stored inside the SCD file. 
 <br>Value ``6`` would indicate Vorbis
 <br>Value ``12`` would indicate ADPCM
 
-### Decoder/MetaData/XOR chunk
+### MetaData/Encoder/XOR chunk
 This chunk begins 4 bytes after its size offset in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section). this offset isn't required for any stream extraction from Final Fantasy XIII, but is required for Vorbis type stream extraction from Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
@@ -80,10 +80,10 @@ This chunk begins 4 bytes after its size offset in the [Audio Info Section](http
 
 The rest of the data in this chunk are the ``OggS`` page offsets and the XOR'ed vorbis header. each page offset will lead to the start of an ``OggS`` page in the audio stream data while the XOR'ed vorbis header data has to be UnXOR'ed to get a valid vorbis header for the audio stream data. 
 
-You can get the relative start position of the XOR'ed header data from this Decoder/MetaData/XOR chunk with this formulae: 
+You can get the relative start position of the XOR'ed header data from this MetaData/Encoder/XOR chunk with this formulae: 
 <br>XOR'ed data start = Ogg page table size + 32 
 
-Refer to the UnXOR'ing logic present in the [Audio stream info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#audio-stream-info) section for UnXORing the header data.
+Refer to the UnXOR'ing logic present in the [Audio stream info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#audio-stream-info) section for UnXOR'ing the header data.
 
 
 ### Audio stream info
@@ -98,7 +98,7 @@ Vorbis type streams have the audio header, while the ADPCM ones do not. you have
 **UnXOR'ing logic:**
 <br>We will use the file "music_Academia.win32.scd" from Final Fantasy XIII-2 JP audio data as an example to explain the logic.
 
-* Lets take the UnXOR magic number from the [Decoder/MetaData/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD#decodermetadataxor-chunk) of this file. this number will be ``0x36``. 
+* Lets take the UnXOR magic number from the [MetaData/Encoder/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD#metadataencoderxor-chunk) of this file. this number will be ``0x36``. 
 * Go to the XOR'ed data start position in this file and take the first byte here which will be ``0x79``.
 * XOR ``0x79`` with the magic number ``0x36`` and we get ``0x4F``. this would be our first UnXOR'ed vorbis header byte.
 * Do the same for the rest of the bytes in the XOR'ed data and once you have completely UnXOR'ed the data, copy the UnXOR'ed bytes into a new empty file. 
