@@ -75,7 +75,7 @@ This chunk begins 4 bytes after its size offset in the [Audio Info Section](http
 | 0xC | 0x4 | UInt32 | Unknown, always 1036831949 |
 | 0x10 | 0x4 | UInt32 | Ogg page table size |
 | 0x14 | 0x4 | UInt32 | Vorbis Header size, also applies for the XOR'ed data |
-| 0x18 | 0x8 | UInt32[2] | Reserved, always null |
+| 0x18 | 0x8 | UInt32[2] | Unknown |
 
 The rest of the data in this chunk are the ``OggS`` page offsets and the XOR'ed vorbis header. each page offset will lead to the start of an ``OggS`` page in the audio stream data while the XOR'ed vorbis header data has to be UnXOR'ed to get a valid vorbis header for the audio stream data. 
 
