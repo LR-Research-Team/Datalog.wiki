@@ -56,15 +56,38 @@ The info section offset is given in the [Info Table](https://github.com/LR-Resea
 | 0xC | 0x4 | UInt32 | Format flag, see [Flag info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#flag-info) |
 | 0x10 | 0x4 | UInt32 | Loop Start |
 | 0x14 | 0x4 | UInt32 | Loop End |
-| 0x18 | 0x4 | UInt32 | [MetaData/Encoder/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD#metadataencoderxor-chunk) size |
+| 0x18 | 0x4 | UInt32 | [Partial Header/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#partial-headerxor-chunk) size |
 
 ### Flag info
 An UInt32 value is used to indicate the format of the underlying audio stream that is stored inside the SCD file. 
 <br>Value ``6`` would indicate Vorbis
 <br>Value ``12`` would indicate ADPCM
 
-### MetaData/Encoder/XOR chunk
-This chunk begins 4 bytes after its size offset in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section). this offset isn't required for any stream extraction from Final Fantasy XIII, but is required for Vorbis type stream extraction from Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII.
+### Partial Header/XOR chunk
+This chunk begins 4 bytes after its size offset in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) and varies according to the game and the type of audio stream. do note that only the Partial Header chunk for ADPCM type stream is given.
+* If this is a Vorbis type stream from Final Fantasy XIII, then this chunk would have to be considered as a Partial Header and is not required for audio extraction. 
+* If this is a Vorbis type stream from Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII, then this would be considered as a XOR chunk which is required for audio extraction. 
+* For ADPCM streams from the trilogy, you have to consider this chunk as a Partial Header and use it for audio extraction and replacement.
+
+**Partial Header chunk (ADPCM)**
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x0 | 0x2 | UInt16 | ADPCM format tag, always 2 |
+| 0x3 | 0x2 | UInt16 | Number of Channels, same as in Info section |
+| 0x4 | 0x4 | UInt32 | Sample Rate, same as in Info section |
+| 0x8 | 0x4 | UInt32 | Average bytes per sample |
+| 0xC | 0x2 | UInt16 | Block align |
+| 0xE | 0x2 | UInt16 | Bits per Sample, always 4 |
+| 0x10 | 0x2 | UInt16 | CbSize, always 32 |
+| 0x12 | 0x2 | UInt16 | Samples per block |
+| 0x14 | 0x2 | UInt16 | Number of entries in Coefficients, always 7 |
+| 0x16 | 0x1C | Char | Array of compression coefficients, always common |
+
+<br>**ADPCM Compression Coefficients:** 
+<br>These byte values are always common and each one should be parsed as an UInt16 and Int16 (signed) accordingly. if you are just extracting the audio file, then you can just copy paste all the 28 bytes of this array into your extracted audio file with a valid ADPCM header.
+
+
+<br>**XOR chunk (Vorbis only)**
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x2 | UInt16 | Encryption flag, always 8194 |
@@ -90,15 +113,15 @@ Refer to the UnXOR'ing logic present in the [Audio stream info](https://github.c
 Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section). 
 <br><br>
 **Conversion Notes:**
-* Vorbis streams from the game aren't serialized. if you are trying to replace an existing vorbis type SCD file, then ensure that your vorbis converter doesn't serialize the converted audio file. you can use the **_VorbisEncoder_** tool that comes with the **_NovaChrysalia_** Mod manager to convert your audio track to vorbis.
-* ADPCM streams from the game are block aligned to 44 and can support up to 256. if you are trying to replace an existing ADPCM type SCD file, then ensure that your ADPCM wav converter converts your audio file with a 256 block alignment or less. you also have to strip the WAV header from the file when adding it back into the SCD file.
+* Vorbis streams from the game aren't serialized. if you are trying to replace an existing vorbis type SCD file, then ensure that your vorbis converter doesn't serialize the converted audio file. you can use the **_VorbisEncoder_** tool that comes with the **_NovaChrysalia_** Mod manager to convert your audio track to vorbis. make sure to update the offsets in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) to reflect your new vorbis file.
+* If you are trying to replace an existing ADPCM type SCD file, then you have to strip the WAV header from your encoded file as well as update the number of channels, sample rate, average bytes per sample, block align, and the samples per block offsets in the [Partial Header/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#partial-headerxor-chunk). the values that you have to put in these offsets can all be found in your newly encoded ADPCM file's header.
 
-<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XOR'ed. you would have to use this following logic below to decrypt the header:
+<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XOR'ed. you would have to use this following logic below to decrypt the header.
 <br><br>
 **UnXOR'ing logic:**
 <br>We will use the file "music_Academia.win32.scd" from Final Fantasy XIII-2 JP audio data as an example to explain the logic.
 
-* Lets take the UnXOR magic number from the [MetaData/Encoder/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD#metadataencoderxor-chunk) of this file. this number will be ``0x36``. 
+* Lets take the UnXOR magic number from the [Partial Header/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#partial-headerxor-chunk) of this file. this number will be ``0x36``. 
 * Go to the XOR'ed data start position in this file and take the first byte here which will be ``0x79``.
 * XOR ``0x79`` with the magic number ``0x36`` and we get ``0x4F``. this would be our first UnXOR'ed vorbis header byte.
 * Do the same for the rest of the bytes in the XOR'ed data and once you have completely UnXOR'ed the data, copy the UnXOR'ed bytes into a new empty file. 
