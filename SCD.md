@@ -1,4 +1,6 @@
-SCD is a sound container file format that is used in the trilogy for storing all of its audio files. the underlying audio stream can be of different formats like Vorbis, MP3, XMA, or ADPCM. the PC version SCDs all store the audio streams in Vorbis (for music) and ADPCM (for sfx and voiceovers). 
+SCD is a sound container file format that is used in the trilogy for storing all of its audio files. the underlying audio stream can be of different formats like Vorbis, MP3, XMA, or ADPCM. this wiki mainly focuses on the PC version SCDs, which store the audio streams in Vorbis (for music) and ADPCM (for sfx and voiceovers). 
+
+<br>**Important:** The bytes have to be read in Little Endian for the PC version files and in Big Endian for the console version files. 
 
 ### Main Header section
 | Offset | Size | Type | Description |
@@ -14,7 +16,7 @@ SCD is a sound container file format that is used in the trilogy for storing all
 | 0x28 | 0x8 | UInt64 | Reserved, always null |
 
 ### Sub Header section
-N.B.: The sub header begins from offset 0x30 onwards. as most parts of the sub header is not properly reversed yet, only the basic info required for audio extraction / replacement is given. offsets given here are all relative from the sub header start while the offsets given in the description column are absolute.
+N.B.: The sub header begins from offset 0x30 onwards. as most parts of the sub header is not properly reversed yet, only the basic info required for audio extraction and replacement is given. offsets given in the **_Offset_** coloumns are all relative from the sub header start, while the offsets given in the **_Description_** columns are absolute.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x2 | UInt16 | Number of Unk-A chunks |
@@ -60,11 +62,13 @@ The info section offset is given in the [Info Table](https://github.com/LR-Resea
 ### Flag info
 An UInt32 value is used to indicate the format of the underlying audio stream that is stored inside the SCD file. 
 <br>Value ``6`` would indicate Vorbis
+<br>Value ``7`` would indicate Mpeg3
+<br>Value ``11`` would indicate XMA2
 <br>Value ``12`` would indicate ADPCM
 
 ### Partial Header/XOR chunk
 This chunk begins 4 bytes after its size offset in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) and varies according to the game and the type of audio stream. do note that only the Partial Header chunk for ADPCM type stream is given.
-* If this is a Vorbis type stream from Final Fantasy XIII, then this chunk would have to be considered as a Partial Header and is not required for audio extraction. 
+* If this is a Vorbis type stream from Final Fantasy XIII, then this chunk would have to be considered as a Partial Header and is not required for audio extraction and replacement.
 * If this is a Vorbis type stream from Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII, then this would be considered as a XOR chunk which is required for audio extraction. 
 * For ADPCM streams from the trilogy, you have to consider this chunk as a Partial Header and use it for audio extraction and replacement.
 
@@ -109,7 +113,7 @@ Refer to the UnXOR'ing logic present in the [Audio stream info](https://github.c
 
 
 ### Audio stream info
-Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section). 
+Vorbis type streams have the audio header, while the ADPCM ones do not. you have to manually generate a WAV ADPCM header with the necessary info given in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) and the [Partial Header/XOR Chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#partial-headerxor-chunk).
 <br><br>
 **Conversion Notes:**
 * Vorbis streams from the game aren't serialized. if you are trying to replace an existing vorbis type SCD file, then ensure that your vorbis converter doesn't serialize the converted audio file. you can use the **_VorbisEncoder_** tool that comes with the **_NovaChrysalia_** Mod manager to convert your audio track to vorbis. make sure to update the offsets in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) to reflect your new vorbis file.
