@@ -8,11 +8,10 @@ SCD is a sound container file format that is used in the trilogy for storing all
 | 0x8 | 0x4 | UInt32 | Unknown (Version ?, always 3) |
 | 0xC | 0x2 | UInt16 | Unknown, always 1024 |
 | 0xE | 0x2 | UInt16 | Unknown, always 48 |
-| 0x10 | 0x4 | UInt32 | File size |
-| 0x14 | 0x8 | UInt64[2] | Reserved, always null |
-| 0x1C | 0x8 | UInt64[2] | Reserved, always null |
-| 0x24 | 0x8 | UInt64[2] | Reserved, always null |
-| 0x2C | 0x4 | UInt32 | Reserved, always null |
+| 0x10 | 0x8 | UInt64 | File size |
+| 0x18 | 0x8 | UInt64 | Reserved, always null |
+| 0x20 | 0x8 | UInt64 | Reserved, always null |
+| 0x28 | 0x8 | UInt64 | Reserved, always null |
 
 ### Sub Header section
 N.B.: The sub header begins from offset 0x30 onwards. as most parts of the sub header is not properly reversed yet, only the basic info required for audio extraction / replacement is given. offsets given here are all relative from the sub header start while the offsets given in the description column are absolute.
@@ -44,7 +43,7 @@ The Unk-A section offset is given in the [Unk-A Chunk Table](https://github.com/
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x8 | 0x4 | Float32 | SCD volume, volume of the file ingame |
-| 0x12 | 0x4 | UInt32 | SCD file number, part of the filecode (Vorbis type only) |
+| 0x12 | 0x2 | UInt16 | SCD file number, part of the filecode (not on WPD archive SCDs) |
 
 ### Audio Info section
 The info section offset is given in the [Info Table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table).
