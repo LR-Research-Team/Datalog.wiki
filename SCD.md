@@ -1,6 +1,6 @@
 SCD is a sound container file format that is used in the trilogy for storing all of its audio files. the underlying audio stream can be of different formats like Vorbis, MP3, XMA, or ADPCM. this wiki mainly focuses on the PC version SCDs, which store the audio streams in Vorbis (for music) and ADPCM (for sfx and voiceovers). 
 
-<br>**Important:** The bytes have to be read in Little Endian for the PC version files and in Big Endian for the console version files. 
+<br>**Important:** The bytes have to be read in Little Endian for the PC version files and in Big Endian for the console version files. for audio replacement, you can take the offsets that are missing in this wiki from a valid SCD file and put them along with the offsets that are present in this wiki, into a new SCD file.
 
 ### Main Header section
 | Offset | Size | Type | Description |
