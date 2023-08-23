@@ -26,7 +26,7 @@ The filecode contains information that determines how the game is supposed to pa
 | 0x4 | 0x4 | UInt32 | Chunk Compressed size |
 | 0x8 | 0x4 | UInt32 | Chunk position, relative from Chunk data start offset |
 
-A chunk is a collection of file path strings and they are all compressed with zlib compression. once you decompress the data of a single chunk, you will then see clear strings using which you can extract the files from the white image archive file.<br><br>
+A chunk is a collection of file path strings that contain the filepath, file position, and the size of the file inside the white image archive file. each chunk is zlib compressed and you would have to decompress it to get the file path strings of that specific chunk.<br><br>
 
 #### Chunk Data section
 Here is how a single decompressed file path string looks like:
@@ -40,7 +40,7 @@ The ```:``` is used to separate the data into multiple parts and all of the nume
 | 0x1000 | Uncompressed file size | Convert 0x1000 to decimal |
 | 0x2F5 | Compressed file size | Convert 0x2F5 to decimal |
 
-Most of the files inside the white_img archive are compressed with zlib compression while few of the files aren't compressed. if the uncompressed and the compressed values given for a file's chunk data is similar, then that file is not compressed in the archive. 
+Most of the files inside the white_img archive are compressed with zlib compression while few of the files aren't compressed. if the uncompressed and the compressed values given in the string is similar, then that file is not compressed in the archive. 
 
 When rebuilding the archive, you have to ensure that the position at which you are placing a file is divisible by 2048. if the position isn't divisible, then add some null bytes till the next closest divisible by 2048 position value.
 
@@ -86,7 +86,7 @@ The following offsets are present at the end of the filelist file and is part of
 | 0x0 | 0x4 | UInt32 | Filelist data size. same as the encryption header but in LE |
 | 0x4 | 0x4 | UInt32 | Filelist checksum. use the ffxiiicrypt tool to calculate |
 
-If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header section, footer sections and the checksum. the size of the filelist data has to be divisible by 8 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 8 value. 
+If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header section, footer sections and the checksum. the size of the filelist data has to be divisible by 4 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 4 value. 
 
 For calculating the checksum with the ffxiiicrypt tool, you have to take the filelist data size with the padded bytes, the main 32 bytes encryption header and get the total of these values in a hexadecimal form. then provide them along with the decrypted filelist file as arguments to the ffxiiicrypt tool. 
 
