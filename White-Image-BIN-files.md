@@ -86,12 +86,14 @@ The following offsets are present at the end of the filelist file and is part of
 | 0x0 | 0x4 | UInt32 | Filelist data size. same as the encryption header but in LE |
 | 0x4 | 0x4 | UInt32 | Filelist checksum. use the ffxiiicrypt tool to calculate |
 
-If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header section, footer sections and the checksum. the size of the filelist data has to be divisible by 4 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 4 value. 
+If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header section, footer sections and the checksum. the size of the filelist data has to be divisible by 8 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 8 value. 
 
 For calculating the checksum with the ffxiiicrypt tool, you have to take the filelist data size with the padded bytes, the main 32 bytes encryption header and get the total of these values in a hexadecimal form. then provide them along with the decrypted filelist file as arguments to the ffxiiicrypt tool. 
 
-For example lets say our filelist data size along with the 32 bytes encryption header is 281088. the hexadecimal form of this number would be 44a00.
+For example lets say our filelist data size along with the 32 bytes encryption header is 281088. the hexadecimal conversion of this number would be 44a00. you would then run the ffxiiicrypt tool with these following arguments:
 ```
-ffxiiicrypt -c filelist.win32.bin 00044a00 write
+ffxiiicrypt -c "FilelistFilePath" 00044a00 write 
 ```
-Three zeroes have to be provided with the hexadecimal value and with this argument, run the ffxiiicrypt tool. this should write in the new checksum and after calculating the checksum, encrypt the filelist file with the ffxiiicrypt tool's encryption function. 
+The only thing that you have to change from the above arguments would be the `"FilelistFilePath"` (should be in quotes) and the `00044a00` hexadecimal value. this hexadecimal value of the filelist size has to be 8 digits and if its not eight digits, then pad some zeroes from the left to your value to make it eight digits.
+
+After writing the checksum, encrypt the filelist file with the ffxiiicrypt tool's encryption function.
