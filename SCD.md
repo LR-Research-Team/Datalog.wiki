@@ -128,4 +128,4 @@ Vorbis type streams have the audio header, while the ADPCM ones do not. you have
 * Go to the XOR'ed data start position in this file and take the first byte here which will be ``0x79``.
 * XOR ``0x79`` with the magic number ``0x36`` and we get ``0x4F``. this would be our first UnXOR'ed vorbis header byte.
 * Do the same for the rest of the bytes in the XOR'ed data and once you have completely UnXOR'ed the data, copy the UnXOR'ed bytes into a new empty file. 
-* Now copy the audio stream data after the UnXOR'ed bytes into this new file and save the file with a ``.ogg`` extension. this should now allow you to open/play the file in any media player that support the vorbis format.
+* Now copy the audio stream data after the UnXOR'ed bytes into this new file and save the file with a ``.ogg`` extension. this should now allow you to open/play the file in any media player that supports the vorbis audio format.
