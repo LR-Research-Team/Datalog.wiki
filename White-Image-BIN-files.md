@@ -39,6 +39,7 @@ The ```:``` is used to separate the data into multiple parts and all of the nume
 | 0x64 | File Position in the white image BIN file | Convert 0x64 to decimal and multiply the converted value with 2048 | 
 | 0x1000 | Uncompressed file size | Convert 0x1000 to decimal |
 | 0x2F5 | Compressed file size | Convert 0x2F5 to decimal |
+| mot/pc/sk_c005_va/t1.white.win32.bin | Virtual file path | The virtual file path string |
 
 Most of the files inside the white_img archive are compressed with zlib compression while few of the files aren't compressed. if the uncompressed and the compressed values given in the string is similar, then that file is not compressed in the archive. 
 
