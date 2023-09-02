@@ -26,7 +26,7 @@ The filecode contains information that determines how the game is supposed to pa
 | 0x4 | 0x4 | UInt32 | Chunk Compressed size |
 | 0x8 | 0x4 | UInt32 | Chunk position, relative from Chunk data start offset |
 
-A chunk is a collection of file path strings that contain the filepath, file position, and the size of the file inside the white image archive file. each chunk is zlib compressed and you would have to decompress it to get the file path strings of that specific chunk.<br><br>
+A chunk is a collection of file path strings that contain the filepath, file position, and the size of the file inside the white image archive file. each chunk is zlib compressed and you would have to decompress it to get readable file path strings.<br><br>
 
 #### Chunk Data section
 Here is how a single decompressed file path string looks like:
