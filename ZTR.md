@@ -34,7 +34,7 @@ This offset table begins after the dictionary chunk table and according to the l
 
 ### Dictionary Chunk
 
-This chunk has two sub chunks. a [Pages](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/pages) chunk and a [Compressed strings](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/compressed-strings) chunk
+This chunk has two sub chunks. a [Pages](https://github.com/LR-Research-Team/Datalog/wiki/ZTR#pages) chunk and a [Compressed strings](https://github.com/LR-Research-Team/Datalog/wiki/ZTR#compressed-strings) chunk
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
