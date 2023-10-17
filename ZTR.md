@@ -45,7 +45,7 @@ This chunk has two sub chunks. a [Pages](https://github.com/LR-Research-Team/Dat
 #### Pages
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x4 | UInt8 | Page Index |
+| 0x0 | 0x1 | UInt8 | Page Index |
 | 0x1 | 0x1 | UInt8 | First Item (Page index / string character) |
 | 0x2 | 0x1 | UInt8 | Second Item (Page index / string character) |
 
