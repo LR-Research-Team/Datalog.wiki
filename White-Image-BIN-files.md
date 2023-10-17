@@ -57,7 +57,7 @@ The filelist file has to be decrypted with the ffxiiicrypt tool first before you
 | --- | --- | --- | --- |
 | 0x0 | 0x10 | UInt32[4] | Encryption related bytes ?? |
 | 0x10 | 0x4 | UInt32 (BE) | Filelist data size |
-| 0x14 | 0x4 | UInt32 | Unknown. value is always 501232760 |
+| 0x14 | 0x4 | UInt32 | Encryption tag. value is always 501232760 |
 | 0x18 | 0x8 | UInt32[2] | Reserved, always null |
 
 #### Filelist Header section
@@ -72,13 +72,15 @@ The filelist file has to be decrypted with the ffxiiicrypt tool first before you
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | The File Code |
 | 0x4 | 0x2 | UInt16 | Position of the file path string in the chunk |
-| 0x6 | 0x2 | UInt16 | Unknown |
+| 0x6 | 0x1 | UInt8 | Chunk number in which the file's path string is stored |
+| 0x7 | 0x1 | UInt8 | Unknown |
 
-The position value of the file path string in the chunk can sometimes be above 32767 which is greater than a Int16 range. this usually happens for the file path strings present in the second chunk and the value would not reset to 0 as its the start of a new chunk. for such values, you would have to start reading from 0 onwards. 
+The position value of the file path string in the chunk can sometimes be above 32767 which is greater than a Int16 range. this usually happens for the file path strings present in the second chunk and the value would not reset to 0 as its the start of a new chunk. the chunk number offset would not change to the next chunk number and will remain the same value as the previous chunk value.
+ 
+Now for the position values, you would have to start reading from 0 onwards when you encounter a value that is 32767 or greater.
+For example 32768 would be 0, 32819 would be 51 and so on. you get the value 32819 by increasing 32768 with 51.
 
-For example 32768 would be 0, 32819 would be 51 and so on.
-
-The value will again reset to 0 for all the string positions in the next chunk, then begin with the 32768 range onwards for the following chunk, and once again reset to 0 after that. as this isn't consistent, you can read the byte value and determine how to treat the value.
+The position value will again reset to 0 for all the string positions in the next chunk, then begin with the 32768 range onwards for the following chunk and once again reset to 0 after that. whenever the position value has reset to 0, the chunk number also increases by 1. one way by which you can figure out how the value is to be used for getting the position is to read the position value and see if its 32767 or greater.
 <br>
 #### Filelist Encryption Footer
 The following offsets are present at the end of the filelist file and is part of the encryption.
