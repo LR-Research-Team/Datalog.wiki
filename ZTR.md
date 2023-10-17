@@ -19,7 +19,7 @@ N.B.: The below sections are all in Big Endian.
 This offset table begins from 0x14 (absolute) onwards and would contain 4 offsets for each dictionary chunk in the file. 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x50 | 0x4 | UInt32 | [Dictionary Chunk offset]() |
+| 0x50 | 0x4 | UInt32 | [Dictionary Chunk offset](https://github.com/LR-Research-Team/Datalog/wiki/ZTR#dictionary-chunk) |
 <br>
 
 
