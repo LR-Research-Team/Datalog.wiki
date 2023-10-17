@@ -35,7 +35,7 @@
    </details>
 
    <details>
-   <summary>Text Formats</summary>
+   <summary>Text Format</summary>
 
    * [ZTR](https://github.com/LR-Research-Team/Datalog/wiki/ZTR)
    </details>
