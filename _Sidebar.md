@@ -37,7 +37,7 @@
    <details>
    <summary>Text Formats</summary>
 
-   * [ZTR files]()
+   * [ZTR](https://github.com/LR-Research-Team/Datalog/wiki/ZTR)
    </details>
 
 * Guides
