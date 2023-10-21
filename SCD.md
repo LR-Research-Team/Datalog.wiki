@@ -23,7 +23,7 @@ N.B.: The sub header begins from offset 0x30 onwards. as some parts of the sub h
 | 0x3 | 0x2 | UInt16 | Number of Unk-B chunks |
 | 0x4 | 0x2 | UInt16 | Number of sound stream info offsets |
 | 0x6 | 0x2 | UInt16 | Numbered sound folder id |
-| 0x8 | 0x4 | UInt32 | Unk-B Chunk Table start |
+| 0x8 | 0x4 | UInt32 | [Unk-B Chunk Table start](https://github.com/LR-Research-Team/Datalog/wiki/SCD#unk-b-chunk-table) |
 | 0xC | 0x4 | UInt32 | [Info Table start](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table) |
 | 0x10 | 0x4 | UInt32 | Unk-C Chunk Table start |
 | 0x14 | 0x4 | UInt32 | Reserved, always null |
