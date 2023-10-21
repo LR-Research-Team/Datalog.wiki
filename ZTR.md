@@ -20,13 +20,13 @@ N.B.: The below sections are all in Big Endian.
 This offset table begins from 0x14 (absolute) onwards and would contain 4 offsets for each dictionary chunk in the file. 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x50 | 0x4 | UInt32 | [Dictionary Chunk offset](https://github.com/LR-Research-Team/Datalog/wiki/ZTR#dictionary-chunk) |
+| 0x50 | 0x4 | UInt32 | [Dictionary Chunk](https://github.com/LR-Research-Team/Datalog/wiki/ZTR#dictionary-chunk) offset |
 
-There should be minimum two chunk offsets given in this table in any ZTR file. one offset for the line-ids dictionary chunk and the other for the line dictionary chunk. do note that the line-ids dictionary and line dictionary are different chunk names and should not be confused with each other.
+There would be minimum two chunk offsets given in this table in any ZTR file. one offset for the line-ids dictionary chunk and the other for the line dictionary chunk.
 
-The first offset would always be 0 and can be considered to be pointing to the first line-ids dictionary chunk. in some ZTR files, the line-ids can be stored in more than one dictionary chunk and collectively these chunks for the line-ids have to be considered as one single line-ids dictionary chunk. 
+The first offset would always be 0 and can be considered to be pointing to the first line-ids dictionary chunk. in some ZTR files, the line-ids can be stored in more than one dictionary chunk and collectively these chunks for the line-ids have to be considered as only one line-ids dictionary chunk. let's say there are 8 chunks given in the ZTR offsets and among them one chunk has to be taken for 
 
-The maximum size each chunk supports is 4096 bytes and using this size and the decompressed line-ids size given in the header, you can compute how many chunks are used for storing the line-ids in a ZTR file. a null byte would be present to indicate the end of a line-id dictionary chunk. sometimes there would be more than one null byte for padding reasons and the next divisible by 2 position would be the start of the next chunk.
+The maximum size each dictionary chunk supports is 4096 bytes and using this size and the decompressed line-ids size given in the header, you can compute how many chunks are used in total for storing the line-ids in a ZTR file. the next line-ids dictionary chunk would begin right after the first one has ended.
 
 The remaining offsets after the first 0 offset, will have to be taken relatively from the start of the first line dictionary chunk. (the line id chunk or chunks is before this first chunk). lets say that the line-ids dictionary chunk ends at position 2000 and the second offset given in the table is 2500. seek 2500 bytes relatively from position 2000 and you will reach the start of the second line dictionary chunk. for the next line dictionary chunk offset, you have to go back to position 2000 and then seek according to the third offset given in the table.
 <br>
