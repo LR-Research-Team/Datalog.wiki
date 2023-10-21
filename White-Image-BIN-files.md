@@ -75,12 +75,11 @@ The filelist file has to be decrypted with the ffxiiicrypt tool first before you
 | 0x6 | 0x1 | UInt8 | Chunk number in which the file's path string is stored |
 | 0x7 | 0x1 | UInt8 | Unknown |
 
-The position value of the file path string in the chunk can sometimes be above 32767 which is greater than a Int16 range. this usually happens for the file path strings present in the second chunk and the value would not reset to 0 as its the start of a new chunk. the chunk number offset would not change to the next chunk number and will remain the same value as the previous chunk value.
- 
-Now for the position values, you would have to start reading from 0 onwards when you encounter a value that is 32767 or greater.
-For example 32768 would be 0, 32819 would be 51 and so on. you get the value 32819 by increasing 32768 with 51.
+The position value of the file path string in the odd number chunks, will start from 32768 onwards and resets to 0 after the odd number chunk. it again starts from 32768 for the next odd number chunk and again switches back to 0 after that chunk. 
 
-The position value will again reset to 0 for all the string positions in the next chunk, then begin with the 32768 range onwards for the following chunk and once again reset to 0 after that. whenever the position value has reset to 0, the chunk number also increases by 1. one way by which you can figure out how the value is to be used for getting the position is to read the position value and see if its 32767 or greater.
+You have to take the actual position value of the file path string in the chunk and add it to 32768. the resulting value will be the position value in this Entry section.
+
+For example 32768 would be position 0, 32819 would be position 51 and so on. (32768 + 51 = 32819).
 <br>
 #### Filelist Encryption Footer
 The following offsets are present at the end of the filelist file and is part of the encryption.
