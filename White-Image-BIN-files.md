@@ -48,7 +48,7 @@ When rebuilding the archive, you have to ensure that the position at which you a
 
 # Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII
 
-The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards. the main header and the chunk info sections are the same as seen in the first game with the only difference being in the File Entry section. 
+The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards. the main header and the chunk info sections contain the same info as the first game with the only difference being in the File Entry section. 
 
 The filelist file has to be decrypted with the ffxiiicrypt tool first before you begin reading the necessary offsets. do note that some of the filelist files aren't encrypted and you can determine this by checking if the encryption header is present in the filelist file.
 
@@ -67,6 +67,9 @@ The filelist file has to be decrypted with the ffxiiicrypt tool first before you
 | 0x4 | 0x4 | UInt32 | Chunk data start offset |
 | 0x8 | 0x4 | UInt32 | Total number of files |
 
+These offsets have to be taken relatively from position 0x20 onwards. (0x20 + Chunk Info start offset)
+
+<br>
 #### File Entry section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
@@ -79,7 +82,7 @@ The position value of the file path string in the odd number chunks, will start 
 
 You have to take the actual position value of the file path string in the chunk and add it to 32768. the resulting value will be the position value in this Entry section.
 
-For example 32768 would be position 0, 32819 would be position 51 and so on. (32768 + 51 = 32819).
+For example 32768 would be position 0, 32819 would be position 51 and so on. (32768 + 51 = 32819)
 <br>
 #### Filelist Encryption Footer
 The following offsets are present at the end of the filelist file and is part of the encryption.
