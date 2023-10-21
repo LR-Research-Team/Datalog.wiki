@@ -16,7 +16,7 @@ SCD is a sound container file format that is used in the trilogy for storing all
 | 0x28 | 0x8 | UInt64 | Reserved, always null |
 
 ### Sub Header section
-N.B.: The sub header begins from offset 0x30 onwards. as most parts of the sub header is not properly reversed yet, only the basic info required for audio extraction and replacement is given. offsets given in the **_Offset_** coloumns are all relative from the sub header start, while the offsets given in the **_Description_** columns are absolute.
+N.B.: The sub header begins from offset 0x30 onwards. as some parts of the sub header are not properly reversed, they are marked as unknown. offsets given in the **_Offset_** coloumns are all relative from the sub header start, while the offsets given in the **_Description_** columns are absolute.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x2 | UInt16 | Number of Unk-A chunks |
@@ -25,12 +25,22 @@ N.B.: The sub header begins from offset 0x30 onwards. as most parts of the sub h
 | 0x6 | 0x2 | UInt16 | Numbered sound folder id |
 | 0x8 | 0x4 | UInt32 | Unk-B Chunk Table start |
 | 0xC | 0x4 | UInt32 | [Info Table start](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table) |
+| 0x10 | 0x4 | UInt32 | Unknown |
+| 0x14 | 0x4 | UInt32 | Unknown |
+| 0x18 | 0x4 | UInt32 | Unknown |
+| 0x30 | 0x4 | UInt32 | Unknown |
 
 #### Unk-A Chunk Table
 This table begins from 0x50 (absolute) onwards and would contain 4 offsets for each Unk-A chunk in this file. music files (Vorbis type) will have just one Unk-A chunk which means one Unk-A chunk offset, while the non music files (ADPCM type) can have more than one Unk-A chunks. the secondary offsets will be null if there is only one Unk-A chunk.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x50 | 0x4 | UInt32 | [Unk-A chunk Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unk-a-section) |
+
+#### Unk-B Chunk Table
+This table begins after the Unk-A Chunk Table and would contain 4 offsets for each Unk-B chunk in this file.
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x00 | 0x4 | UInt32 | Unk-B chunk Offset |
 
 #### Info Table
 Depending on the number of stream info offsets, there should be a UInt32 offset for each sound stream info in the file. music files (Vorbis type) will have just one stream which means one stream info offset, while the non music files (ADPCM type) can have more than one stream so more than one stream info offset. do note that there can be info offsets that lead to dummy data or offset that do not have a valid audio stream related info.
@@ -44,6 +54,8 @@ Depending on the number of stream info offsets, there should be a UInt32 offset 
 The Unk-A section offset is given in the [Unk-A Chunk Table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unk-a-chunk-table).
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
+| 0x0 | 0x4 | UInt32 | Unknown |
+| 0x4 | 0x4 | UInt32 | Unknown |
 | 0x8 | 0x4 | Float32 | SCD volume, volume of the file ingame |
 | 0x12 | 0x2 | UInt16 | SCD file number, part of the filecode (not on WPD archive SCDs) |
 
