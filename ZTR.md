@@ -1,7 +1,11 @@
-(Page under construction)
+(Warning: Page is under construction)
 
+ZTR is the text format used by the trilogy for storing all of its text data. each text or line has a corresponding text-id or line-id using which the game is able to display a text or line ingame. 
 
-<br><br>
+The string characters are stored in a custom compression algorithm which makes use of chunks that are called dictionaries. along with common readable string characters, there are also special string characters that determine how the line is supposed to look when rendered ingame.
+
+This page refers to the text and the ids as lines and line-ids respectively.
+<br>
 
 N.B.: The below sections are all in Big Endian.
 
