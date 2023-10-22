@@ -1,6 +1,6 @@
 ZTR (probably abbreviated as Zone Text Resource) is the text format used by the trilogy for storing all of its text data. each text or line has a corresponding text-id or line-id using which the game is able to display a text or line ingame. 
 
-The string characters are stored in a compressed form which makes use of chunks that can be considered a dictionary. some of the string characters also denote special string characters that determine how a line is supposed to look when rendered ingame.
+The string characters are stored in a compressed form which makes use of chunks that can be considered a dictionary. some of the string characters also denote special symbols or character combinations, that determine how a line is supposed to look when rendered ingame.
 
 This page will refer to the text and the ids as lines and line-ids respectively.
 <br>
@@ -28,7 +28,7 @@ The first offset would always be 0 and can be considered to be pointing to the f
 
 The maximum size each dictionary chunk supports is 4096 bytes and using this size and the decompressed line-ids size in the [header](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#header-section), you can compute how many chunks are used in total for storing the line-ids in the ZTR file. the next line-ids dictionary chunk would begin right after the first one's [Compressed strings section](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#compressed-strings) has ended.
 
-The remaining offsets after the first 0 offset, will have to be taken relatively from the start of the first line dictionary chunk. (the line id chunk or chunks is located before this first chunk). lets say that the line-ids dictionary chunk ends at position 2000 and the second offset given in the table is 2500. by seeking 2500 bytes relatively from position 2000, you will reach the start of the second line dictionary chunk. now for the next line dictionary chunk offset, you have to go back to position 2000 and then seek according to the third offset given in the table.
+The remaining offsets after the first 0 offset, will have to be taken relatively from the start of the first line dictionary chunk. (the line id chunk or chunks is located before this first chunk). lets say that the line-ids dictionary chunk ends at position 2000 and the second offset given in the table is ``2500``. by seeking 2500 bytes relatively from position 2000, you will reach the start of the second line dictionary chunk. now for the next line dictionary chunk offset, you have to go back to position 2000 and then seek according to the third offset given in the table.
 <br>
 
 
@@ -38,7 +38,9 @@ This offset table begins after the dictionary chunk table and according to the l
 | --- | --- | --- | --- |
 | 0x0 | 0x1 | UInt8 | Dictionary Chunk number |
 | 0x1 | 0x1 | UInt8 | Index in the dictionary chunk (not always used) |
-| 0x2 | 0x2 | UInt16 | Line's start position in the Compressed strings section |
+| 0x2 | 0x2 | UInt16 | Line's relative start position in the Compressed strings section |
+
+Sometimes, the last few parts of a line in the chunk would also be in the next chunk too. so a single line in the chunk can begin in the current chunk and end in the next chunk.
 <br>
 
 ### Dictionary Chunk
