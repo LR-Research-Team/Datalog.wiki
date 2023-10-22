@@ -121,7 +121,7 @@ The rest of the data in this chunk are the ``OggS`` page offsets and the XOR'ed 
 You can get the relative start position of the XOR'ed header data from this MetaData/Encoder/XOR chunk with this formulae: 
 <br>XOR'ed data start = Ogg page table size + 32 
 
-Refer to the UnXOR'ing logic present in the [Audio stream info](https://github.com/LR-Research-Team/Datalog/wiki/SCD#audio-stream-info) section for UnXOR'ing the header data.
+Refer to the [UnXOR'ing logic](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unxoring-logic) for UnXOR'ing the header data.
 
 
 ### Audio stream info
@@ -130,11 +130,12 @@ Vorbis type streams have the audio header, while the ADPCM ones do not. you have
 **Conversion Notes:**
 * Vorbis streams from the game aren't serialized. if you are trying to replace an existing vorbis type SCD file, then ensure that your vorbis converter doesn't serialize the converted audio file. you can use the **_VorbisEncoder_** tool that comes with the **_NovaChrysalia_** Mod manager to convert your audio track to vorbis. make sure to update the offsets in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) to reflect your new vorbis file.
 * If you are trying to replace an existing ADPCM type SCD file, then you have to strip the WAV header from your encoded file as well as update the number of channels, sample rate, average bytes per sample, block align, and the samples per block offsets in the [Partial Header/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#partial-headerxor-chunk). the values that you have to put in these offsets can all be found in your newly encoded ADPCM file's header.
+<br>
 
-<br>Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XOR'ed. you would have to use this following logic below to decrypt the header.
+#### UnXOR'ing logic
+Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII have its Vorbis type stream's header XOR'ed. you would have to use this following logic below to decrypt the header.
 <br><br>
-**UnXOR'ing logic:**
-<br>We will use the file "music_Academia.win32.scd" from Final Fantasy XIII-2 JP audio data as an example to explain the logic.
+We will use the file "music_Academia.win32.scd" from Final Fantasy XIII-2 JP audio data as an example to explain the logic.
 
 * Lets take the UnXOR magic number from the [Partial Header/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#partial-headerxor-chunk) of this file. this number will be ``0x36``. 
 * Go to the XOR'ed data start position in this file and take the first byte here which will be ``0x79``.
