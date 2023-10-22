@@ -68,8 +68,8 @@ The filelist file has to be decrypted with the ffxiiicrypt tool first before you
 | 0x8 | 0x4 | UInt32 | Total number of files |
 
 These offsets have to be taken relatively from position 0x20 onwards. (0x20 + Chunk Info start offset)
-
 <br>
+
 #### File Entry section
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
