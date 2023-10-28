@@ -9,6 +9,9 @@
 
    <details>
    <summary>Animation Formats</summary>
+
+   * MCB
+   * MTB
    </details>
 
    <details>
