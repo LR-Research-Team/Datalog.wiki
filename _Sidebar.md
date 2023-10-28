@@ -40,6 +40,12 @@
    * [ZTR](https://github.com/LR-Research-Team/Datalog/wiki/ZTR)
    </details>
 
+   <details>
+   <summary>Script Format</summary>
+
+   * CLB
+   </details>
+
 * Guides
    * [Setting up the Nova Chrysalia Mod manager](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Setting-up-the-Nova-Chrysalia-Mod-manager)
    * [Installing mods for Nova Chrysalia](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Installing-mods-for-Nova-Chrysalia)
