@@ -27,7 +27,9 @@
    </details> 
 
    <details>
-   <summary>Map Formats</summary>
+   <summary>Map Format</summary>
+
+   * LYB
    </details>
 
    <details>
