@@ -37,10 +37,10 @@ This offset table begins after the dictionary chunk table and according to the l
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x1 | UInt8 | Dictionary Chunk number |
-| 0x1 | 0x1 | UInt8 | Index in the dictionary chunk (not always used) |
+| 0x1 | 0x1 | UInt8 | Start position skip count (not always used) |
 | 0x2 | 0x2 | UInt16 | Line's relative start position in the Compressed strings section |
 
-Sometimes, the last few parts of a line in the chunk would also be in the next chunk too. so a single line in the chunk can begin in the current chunk and end in the next chunk.
+If the skip count offset is not 0, then you have to take that value and add that with the relative start position value.
 <br>
 
 ### Dictionary Chunk
