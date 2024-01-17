@@ -28,7 +28,7 @@ The first offset would always be ``0`` and can be considered to be pointing to t
 
 The maximum amount of strings that a single dictionary chunk can hold is 4096 bytes and by using this size and the decompressed line-ids size in the [header](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#header-section), you can compute how many chunks are used in total for storing the line-ids in the ZTR file. do note that the 4096 bytes is the amount of string data that is present in the Dictionary Chunk and its trailing [Compressed strings section](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#compressed-strings). the next line-ids dictionary chunk would begin right after the first one's Compressed strings section has ended. 
 
-The remaining offsets after the first 0 offset, will have to be taken relatively from the start of the first line dictionary chunk. (the line id chunk or chunks is located before this first chunk). lets say that the line-ids dictionary chunk ends at position 2000 and the second offset given in the table is ``2500``. by seeking 2500 bytes relatively from position 2000, you will reach the start of the second line dictionary chunk. now for the next line dictionary chunk offset, you have to go back to position 2000 and then seek according to the third offset given in the table.
+The remaining offsets after the first 0 offset, will have to be taken relatively from the start of the first line dictionary chunk. (the line id chunk or chunks is located before this first chunk). lets say that the line-ids dictionary chunk ends at position 2428 and the second offset given in the table is ``2452``. by seeking 2452 bytes relatively from position 2428, you will reach the start of the second line dictionary chunk. now for the next line dictionary chunk offset, you have to go back to position 2428 and then seek according to the third offset value given in the table.
 <br>
 
 
@@ -60,17 +60,17 @@ This chunk has two sub chunks. a [Pages](https://github.com/LR-Research-Team/Dat
 | 0x1 | 0x1 | UInt8 | First item (Page index / string character) |
 | 0x2 | 0x1 | UInt8 | Second item (Page index / string character) |
 
-The index value of the next page can sometimes skip one or two numbers. for instance after 7, the next page's index would be 9.
+The value 8 is not used as a Page Index value and so after value 7, the next page's index value would be 9.
 
 The First and Second item values have to be taken either as a page index number or as a string character. 
-If the first and second items are matching with another page's index value, then the item's value has to be taken as a pointer to that another page and use the first and second item values there as the string characters. the pointed page can further point to a previous page as well, so you have to somewhat rebuild the pages in memory when extracting the text data. 
+If the first and second items are matching with another page's index value, then the item's value has to be taken as a pointer to that another page and use the first and second item values from there as the string characters. the pointed page can further point to a previous page as well, so you have to somewhat rebuild the pages in memory when extracting the text data. 
 
 For more information, refer to the [Decompression logic](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#decompression-logic).
 <br>
 
 #### Compressed strings
 This section contains decompressed string characters and pointers to a page index. if the string character value matches with a page index value, 
-then you have to go to that page in the dictionary and get the string values present there. an null byte string character would indicate the end of the chunk.
+then you have to go to that page in the dictionary and get the string values present there.
 
 #### Decompression logic
 Let's say that a byte value in the [Compressed strings section](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#compressed-strings) is ``4`` and there are 10 pages in the dictionary chunk above. each page has a index from 0 to 10. so you have to consider the value 4 as a pointer to the page with index 4 in the dictionary. 
