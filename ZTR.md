@@ -60,7 +60,7 @@ This chunk has two sub chunks. a [Pages](https://github.com/LR-Research-Team/Dat
 | 0x1 | 0x1 | UInt8 | First item (Page index / string character) |
 | 0x2 | 0x1 | UInt8 | Second item (Page index / string character) |
 
-The value 8 is not used as a Page Index value and so after value 7, the next page's index value would be 9.
+The index value of the next page can sometimes skip one or two numbers. for instance after 7, the next page's index would be 9.
 
 The First and Second item values have to be taken either as a page index number or as a string character. 
 If the first and second items are matching with another page's index value, then the item's value has to be taken as a pointer to that another page and use the first and second item values from there as the string characters. the pointed page can further point to a previous page as well, so you have to somewhat rebuild the pages in memory when extracting the text data. 
