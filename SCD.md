@@ -19,39 +19,39 @@ SCD is a sound container file format that is used in the trilogy for storing all
 N.B.: The sub header begins from offset 0x30 onwards. as some parts of the sub header are not properly reversed, they are marked as unknown. offsets given in the **_Offset_** coloumns are all relative from the sub header start, while the offsets given in the **_Description_** columns are absolute.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x2 | UInt16 | Number of Unk-A chunks |
-| 0x3 | 0x2 | UInt16 | Number of Unk-B chunks |
-| 0x4 | 0x2 | UInt16 | Number of sound stream info offsets |
+| 0x0 | 0x2 | UInt16 | Number of 'A' chunks |
+| 0x3 | 0x2 | UInt16 | Number of 'B' chunks |
+| 0x4 | 0x2 | UInt16 | Number of 'Stream-info' chunks |
 | 0x6 | 0x2 | UInt16 | Numbered sound folder id |
-| 0x8 | 0x4 | UInt32 | [Unk-B Chunk Table start](https://github.com/LR-Research-Team/Datalog/wiki/SCD#unk-b-chunk-table) |
-| 0xC | 0x4 | UInt32 | [Info Table start](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table) |
-| 0x10 | 0x4 | UInt32 | Unk-C Chunk Table start |
+| 0x8 | 0x4 | UInt32 | [Chunk-B table offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD#unk-b-chunk-table) |
+| 0xC | 0x4 | UInt32 | [Stream-info table offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info-table) |
+| 0x10 | 0x4 | UInt32 | Chunk-C table offset |
 | 0x14 | 0x4 | UInt32 | Reserved, always null |
-| 0x18 | 0x4 | UInt32 | Unknown |
-| 0x30 | 0x4 | UInt32 | Unknown |
+| 0x18 | 0x4 | UInt32 | Chunk-D table offset |
+| 0x30 | 0x4 | UInt32 | SCD File number, sometimes present when there are multiple streams |
 
-#### Unk-A Chunk Table
-This table begins from 0x50 (absolute) onwards and would contain 4 offsets for each Unk-A chunk in this file. music files (Vorbis type) will have just one Unk-A chunk which means one Unk-A chunk offset, while the non music files (ADPCM type) can have more than one Unk-A chunks. the secondary offsets will be null if there is only one Unk-A chunk.
+#### Chunk-A table
+This table begins from 0x50 (absolute) onwards and would contain 4 offsets for each Chunk-A chunk in this file. music files (Vorbis type) will have just one Chunk-A chunk which means one Chunk-A chunk offset, while the non music files (ADPCM type) can have more than one Chunk-A chunks. the secondary offsets will be null if there is only one Chunk-A chunk.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x50 | 0x4 | UInt32 | [Unk-A chunk Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unk-a-section) |
+| 0x50 | 0x4 | UInt32 | [Chunk-A chunk Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-a) |
 
-#### Unk-B Chunk Table
-This table begins after the Unk-A Chunk Table and would contain 4 offsets for each Unk-B chunk in this file.
+#### Chunk-B table
+This table begins after the Chunk-A table and would contain 4 offsets for each Chunk-B chunk in this file.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x00 | 0x4 | UInt32 | Unk-B chunk Offset |
+| 0x00 | 0x4 | UInt32 | Chunk-B chunk Offset |
 
-#### Info Table
+#### Stream Info table
 Depending on the number of stream info offsets, there should be a UInt32 offset for each sound stream info in the file. music files (Vorbis type) will have just one stream which means one stream info offset, while the non music files (ADPCM type) can have more than one stream so more than one stream info offset. do note that there can be info offsets that lead to dummy data or offset that do not have a valid audio stream related info.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x00 | 0x4 | UInt32 | [Audio Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) |
+| 0x00 | 0x4 | UInt32 | [Stream Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info) |
 <br>
 
 
-### Unk-A section
-The Unk-A section offset is given in the [Unk-A Chunk Table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#unk-a-chunk-table).
+### Chunk-A
+The Unk-A section offset is given in the [Chunk-A table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-a-table).
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | Unknown |
@@ -59,8 +59,8 @@ The Unk-A section offset is given in the [Unk-A Chunk Table](https://github.com/
 | 0x8 | 0x4 | Float32 | SCD volume, volume of the file ingame |
 | 0x12 | 0x2 | UInt16 | SCD file number, part of the filecode (not on WPD archive SCDs) |
 
-### Audio Info section
-The info section offset is given in the [Info Table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#info-table).
+### Stream Info
+The info section offset is given in the [Stream Info table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info-table).
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | Audio stream size |
