@@ -50,12 +50,12 @@ When rebuilding the archive, you have to ensure that the position at which you a
 
 The filelist files of XIII-2 and Lightning Returns are encrypted and due to the presence of the encryption's header, the filelist header section and the rest of the important data starts from position 0x20 onwards. the main header and the chunk info sections contain the same info as the first game with the only difference being in the File Entry section. 
 
-The filelist file has to be decrypted with the ffxiiicrypt tool first before you begin reading the necessary offsets. do note that some of the filelist files aren't encrypted and you can determine this by checking if the encryption header is present in the filelist file.
+The filelist file has to be decrypted with the [WhiteCryptTool](https://github.com/Surihix/WhiteCryptTool) first before you begin reading the necessary offsets. do note that some of the filelist files aren't encrypted and you can determine this by checking if the below encryption header is present in the filelist file.
 
 #### Filelist Encryption header
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x10 | UInt32[4] | Encryption related bytes ?? |
+| 0x0 | 0x10 | UInt32[4] | Encryption Seed |
 | 0x10 | 0x4 | UInt32 (BE) | Filelist data size |
 | 0x14 | 0x4 | UInt32 | Encryption tag. value is always 501232760 |
 | 0x18 | 0x8 | UInt32[2] | Reserved, always null |
@@ -76,7 +76,7 @@ These offsets have to be taken relatively from position 0x20 onwards. (0x20 + Ch
 | 0x0 | 0x4 | UInt32 | The File Code |
 | 0x4 | 0x2 | UInt16 | Position of the file path string in the chunk |
 | 0x6 | 0x1 | UInt8 | Chunk number in which the file's path string is stored |
-| 0x7 | 0x1 | UInt8 | Unknown |
+| 0x7 | 0x1 | UInt8 | File type or root folder value |
 
 The position value of the file path string in the odd number chunks, will start from 32768 onwards and resets to 0 after the odd number chunk. it again starts from 32768 for the next odd number chunk and again switches back to 0 after that chunk. 
 
@@ -89,16 +89,8 @@ The following offsets are present at the end of the filelist file and is part of
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | Filelist data size. same as the encryption header but in LE |
-| 0x4 | 0x4 | UInt32 | Filelist checksum. use the ffxiiicrypt tool to calculate |
+| 0x4 | 0x4 | UInt32 | Filelist checksum |
 
-If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header section, footer sections and the checksum. the size of the filelist data has to be divisible by 8 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 8 value. 
+If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header, and footer sections. the size of the filelist data has to be divisible by 8 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 8 value. 
 
-For calculating the checksum with the ffxiiicrypt tool, you have to take the filelist data size with the padded bytes, the main 32 bytes encryption header and get the total of these values in a hexadecimal form. then provide them along with the decrypted filelist file as arguments to the ffxiiicrypt tool. 
-
-For example lets say our filelist data size along with the 32 bytes encryption header is 281088. the hexadecimal conversion of this number would be 44a00. you would then run the ffxiiicrypt tool with these following arguments:
-```
-ffxiiicrypt -c "FilelistFilePath" 00044a00 write 
-```
-The only thing that you have to change from the above arguments would be the `"FilelistFilePath"` (should be in quotes) and the `00044a00` hexadecimal value. this hexadecimal value of the filelist size has to be 8 digits and if its not eight digits, then pad some zeroes from the left to your value to make it eight digits.
-
-After writing the checksum, encrypt the filelist file with the ffxiiicrypt tool's encryption function.
+After you are done building the filelist, encrypt the file with WhiteCryptTool's encryption function. this will also calculate the checksum of the filelist before it encrypting it.
