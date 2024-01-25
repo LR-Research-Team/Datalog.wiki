@@ -23,7 +23,7 @@ N.B.: The sub header begins from offset 0x30 onwards. as some parts of the sub h
 | 0x3 | 0x2 | UInt16 | Number of 'B' chunks |
 | 0x4 | 0x2 | UInt16 | Number of 'Stream-info' chunks |
 | 0x6 | 0x2 | UInt16 | Numbered sound folder id |
-| 0x8 | 0x4 | UInt32 | [Chunk-B table offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD#unk-b-chunk-table) |
+| 0x8 | 0x4 | UInt32 | [Chunk-B table offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-b-table) |
 | 0xC | 0x4 | UInt32 | [Stream-info table offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info-table) |
 | 0x10 | 0x4 | UInt32 | Chunk-C table offset |
 | 0x14 | 0x4 | UInt32 | Reserved, always null |
@@ -51,7 +51,7 @@ Depending on the number of stream info offsets, there should be a UInt32 offset 
 
 
 ### Chunk-A
-The Unk-A section offset is given in the [Chunk-A table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-a-table).
+The Chunk-A offset is given in the [Chunk-A table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-a-table).
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | Unknown |
@@ -79,7 +79,7 @@ An UInt32 value is used to indicate the format of the underlying audio stream th
 <br>Value ``12`` would indicate ADPCM
 
 ### Partial Header/XOR chunk
-This chunk begins 4 bytes after its size offset in the [Audio Info Section](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#audio-info-section) and varies according to the game and the type of audio stream. do note that only the Partial Header chunk for ADPCM type stream is given.
+This chunk begins 4 bytes after its size offset in the [Stream Info](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info) and varies according to the game and the type of audio stream. do note that only the Partial Header chunk for ADPCM type stream is given.
 * If this is a Vorbis type stream from Final Fantasy XIII, then this chunk would have to be considered as a Partial Header and is not required for audio extraction and replacement.
 * If this is a Vorbis type stream from Final Fantasy XIII-2 and Lightning Returns: Final Fantasy XIII, then this would be considered as a XOR chunk which is required for audio extraction. 
 * For ADPCM streams from the trilogy, you have to consider this chunk as a Partial Header and use it for audio extraction and replacement.
