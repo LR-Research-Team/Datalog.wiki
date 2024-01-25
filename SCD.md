@@ -34,19 +34,25 @@ N.B.: The sub header begins from offset 0x30 onwards. as some parts of the sub h
 This table begins from 0x50 (absolute) onwards and would contain 4 offsets for each Chunk-A chunk in this file. music files (Vorbis type) will have just one Chunk-A chunk which means one Chunk-A chunk offset, while the non music files (ADPCM type) can have more than one Chunk-A chunks. the secondary offsets will be null if there is only one Chunk-A chunk.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x50 | 0x4 | UInt32 | [Chunk-A chunk Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-a) |
+| 0x50 | 0x4 | UInt32 | [Chunk-A chunk offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-a) |
 
 #### Chunk-B table
 This table begins after the Chunk-A table and would contain 4 offsets for each Chunk-B chunk in this file.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x00 | 0x4 | UInt32 | Chunk-B chunk Offset |
+| 0x00 | 0x4 | UInt32 | [Chunk-B chunk offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-b) |
 
 #### Stream Info table
 Depending on the number of stream info offsets, there should be a UInt32 offset for each sound stream info in the file. music files (Vorbis type) will have just one stream which means one stream info offset, while the non music files (ADPCM type) can have more than one stream so more than one stream info offset. do note that there can be info offsets that lead to dummy data or offset that do not have a valid audio stream related info.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x00 | 0x4 | UInt32 | [Stream Info Offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info) |
+| 0x00 | 0x4 | UInt32 | [Stream Info offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info) |
+
+#### Chunk-C table
+This table begins after the Stream Info table and would contain 4 offsets for each Chunk-C chunk in this file. as of now there is no way to determine how many of these chunks are present in a SCD file.
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| 0x00 | 0x4 | UInt32 | [Chunk-C chunk offset](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-c) |
 <br>
 
 
@@ -54,10 +60,17 @@ Depending on the number of stream info offsets, there should be a UInt32 offset 
 The Chunk-A offset is given in the [Chunk-A table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-a-table).
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x4 | UInt32 | Unknown |
-| 0x4 | 0x4 | UInt32 | Unknown |
+| 0x0 | 0x3 | char[3] | Unknown |
+| 0x4 | 0x1 | UInt8 | Switching tracks flag, see [Switching tracks flag info]() |
 | 0x8 | 0x4 | Float32 | SCD volume, volume of the file ingame |
-| 0x12 | 0x2 | UInt16 | SCD file number, part of the filecode (not on WPD archive SCDs) |
+| 0x12 | 0x2 | UInt16 | SCD file number, part of the filecode |
+
+The file number is sometimes not present if there are multiple streams in the SCD file.
+
+### Chunk-B
+The Chunk-B offset is given in the [Chunk-B table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-b-table). as of now this chunk is not properly reversed.
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 
 ### Stream Info
 The info section offset is given in the [Stream Info table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#stream-info-table).
@@ -71,8 +84,18 @@ The info section offset is given in the [Stream Info table](https://github.com/L
 | 0x14 | 0x4 | UInt32 | Loop End |
 | 0x18 | 0x4 | UInt32 | [Partial Header/XOR chunk](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#partial-headerxor-chunk) size |
 
+### Chunk-C
+The Chunk-C offset is given in the [Chunk-C table](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#chunk-c-table). as of now this chunk is not properly reversed.
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+
+## Switching tracks flag
+An UInt8 value is used to determine whether the SCD file switches to play the secondary track from the top and bottom channels, when enemies appear onscreen. 
+<br>Value ``1`` would indicate its a normal single track scd file
+<br>Value ``11`` would indicate its a switching tracks scd file
+
 ### Flag info
-An UInt32 value is used to indicate the format of the underlying audio stream that is stored inside the SCD file. 
+An UInt32 value is used to determine the format of the underlying audio stream that is stored inside the SCD file. 
 <br>Value ``6`` would indicate Vorbis
 <br>Value ``7`` would indicate Mpeg3
 <br>Value ``11`` would indicate XMA2
