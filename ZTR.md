@@ -37,10 +37,10 @@ This offset table begins after the dictionary chunk table and according to the l
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x1 | UInt8 | Dictionary Chunk number |
-| 0x1 | 0x1 | UInt8 | Start position skip count (not always used) |
+| 0x1 | 0x1 | UInt8 | Start position in page |
 | 0x2 | 0x2 | UInt16 | Line's relative start position in the Compressed strings section |
 
-If the skip count offset is not 0, then you have to take that value and add that with the relative start position value.
+Sometimes a line's starting string characters will begin in between a dictionary page. if the "Start position in page" value is lets say 2, then you have to take the characters from the dictionary page's second position onwards. as this is somewhat tricky to explain, its recommended to rebuild the dictionary pages in memory to make sense of this value. 
 <br>
 
 ### Dictionary Chunk
