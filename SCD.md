@@ -1,6 +1,6 @@
 SCD is a sound container file format that is used in the trilogy for storing all of its audio files. the underlying audio stream can be of different formats like Vorbis, MP3, XMA, or ADPCM. this wiki mainly focuses on the PC version SCDs, which store the audio streams in Vorbis (for music) and ADPCM (for sfx and voiceovers). 
 
-<br>**Important:** The bytes have to be read in Little Endian for the PC version files and in Big Endian for the console version files. for audio replacement, you can take the offsets that are missing in this wiki from a valid SCD file and put them along with the offsets that are present in this wiki, into a new SCD file.
+<br>**Important:** The bytes have to be read in Little Endian for the PC version files and in Big Endian for the console version files.
 
 ### Main Header section
 | Offset | Size | Type | Description |
@@ -61,7 +61,7 @@ The Chunk-A offset is given in the [Chunk-A table](https://github.com/LR-Researc
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x3 | char[3] | Unknown |
-| 0x4 | 0x1 | UInt8 | Switching tracks flag, see [Switching tracks flag info]() |
+| 0x4 | 0x1 | UInt8 | Switching tracks flag, see [Switching tracks flag info](https://github.com/LR-Research-Team/Datalog/wiki/SCD/#switching-tracks-flag) |
 | 0x8 | 0x4 | Float32 | SCD volume, volume of the file ingame |
 | 0x12 | 0x2 | UInt16 | SCD file number, part of the filecode |
 
@@ -89,7 +89,7 @@ The Chunk-C offset is given in the [Chunk-C table](https://github.com/LR-Researc
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 
-## Switching tracks flag
+### Switching tracks flag
 An UInt8 value is used to determine whether the SCD file switches to play the secondary track from the top and bottom channels, when enemies appear onscreen. 
 <br>Value ``1`` would indicate its a normal single track scd file
 <br>Value ``11`` would indicate its a switching tracks scd file
