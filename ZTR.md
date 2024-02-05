@@ -78,3 +78,73 @@ Let's say that a byte value in the [Compressed strings section](https://github.c
 Now in page 4 of the dictionary, the first item's value is 74 while the second item's value is 3. as there isn't a page with index 74, you have to take the string value associated with 74 which would be ``J``. the second item's value has to be considered as an index since there is a page with index 3. so go to page 3 and get both the first and second item values there which let's say are 111 and 121 respectively. as there aren't pages with index 111 and 121, you take the associated string values which would be ``o`` and ``y``. combine this together with the ``J`` value and you get the word ``Joy``.
 
 Sometimes both the first and second item values can point to a page index which in turn can point to another page index as well. you have to go to the indexes in the order by which they are pointed, and get the first and second item values there. if an item's value is pointing to an index, it will always point to a previous page from that item's page.
+
+## Symbols list
+### One byte symbols
+| Byte | Symbol Description |
+| --- | --- |
+| 0x00 | {End} | 
+| 0x01 | {Escape} |
+| 0x02 | {Italic} |
+| 0x03 | {Many} |
+| 0x04 | {Article} |
+| 0x05 | {ArticleMany} |
+
+### Two bytes symbols
+#### Colors
+| Bytes | Symbol Description |
+| --- | --- |
+| 0xF9, 0x40 | {Color PureWhite} |
+| 0xF9, 0x41 | {Color BlizzardBlue} |
+| 0xF9, 0x42 | {Color Gold} |
+| 0xF9, 0x43 | {Color Red} |
+| 0xF9, 0x44 | {Color Yellow} |
+| 0xF9, 0x45 | {Color Green} |
+| 0xF9, 0x46 | {Color Gray} |
+| 0xF9, 0x47 | {Color LightGold} |
+| 0xF9, 0x48 | {Color Rose} |
+| 0xF9, 0x49 | {Color Purple} |
+| 0xF9, 0x4A | {Color DarkYellow} |
+| 0xF9, 0x4B | {Color GrayWhite} |
+| 0xF9, 0x4C | {Color WhitePurple} |
+| 0xF9, 0x4D | {Color WhiteGreen} |
+| 0xF9, 0x4E | {Color Transparent} |
+| 0xF9, 0x4F | {Color DarkCyan} |
+| 0xF9, 0x50 | {Color OrangeViolet} |
+| 0xF9, 0x51 | {Color RoseWhite} |
+| 0xF9, 0x52 | {Color DarkOlive} |
+| 0xF9, 0x53 | {Color DarkGreen} |
+| 0xF9, 0x54 | {Color DarkGray} |
+| 0xF9, 0x55 | {Color DarkGold} |
+| 0xF9, 0x56 | {Color DarkRed} |
+| 0xF9, 0x57 | {Color DarkPurple} |
+| 0xF9, 0x58 | {Color DarkWhite} |
+| 0xF9, 0x59 | {Color SmokeDark}|
+| 0xF9, 0x5A | {Color 0x5A} |
+| 0xF9, 0x5B | {Color 0x5B} |
+| 0xF9, 0x5C | {Color 0x5C} |
+| 0xF9, 0x5D | {Color 0x5D} |
+| 0xF9, 0x5E | {Color 0x5E} |
+| 0xF9, 0x5F | {Color 0x5F} |
+
+#### Special character symbols 
+| Bytes | Character | Symbol Description |
+| --- | --- | --- |
+| 0x87, 0x40 | ① | {Sp Var87 40} |
+| 0x87, 0x41 | ② | {Sp Var87 41} |
+| 0x87, 0x42 | ③ | {Sp Var87 42} |
+| 0x87, 0x43 | ④ | {Sp Var87 43} |
+| 0x87, 0x44 | ⑤ | {Sp Var87 44} |
+| 0x87, 0x45 | ⑥ | {Sp Var87 45} |
+| 0x87, 0x46 | ⑦ | {Sp Var87 46} |
+| 0x87, 0x47 | ⑧ | {Sp Var87 47} |
+| 0x87, 0x48 | ⑨ | {Sp Var87 48} |
+| 0x87, 0x54 | Ⅰ | {Sp Var87 54} |
+| 0x87, 0x55 | Ⅱ | {Sp Var87 55} |
+| 0x87, 0x56 | Ⅲ | {Sp Var87 56} |
+| 0x87, 0x57 | Ⅳ | {Sp Var87 57} |
+| 0x87, 0x58 | Ⅴ | {Sp Var87 58} |
+| 0x87, 0x59 | Ⅵ | {Sp Var87 59} |
+| 0x87, 0x5A | Ⅶ | {Sp Var87 5A} |
+| 0x87, 0x5B | Ⅷ | {Sp Var87 5B} |
+| 0x87, 0x5C | Ⅸ | {Sp Var87 5C} |
