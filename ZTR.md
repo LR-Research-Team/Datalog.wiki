@@ -1,6 +1,6 @@
 ZTR (probably abbreviated as Zone Text Resource) is the text format used by the trilogy for storing all of its text data. each text or line has a corresponding text-id or line-id using which the game is able to display a text or line ingame. 
 
-The string characters are stored in a compressed form which makes use of chunks that can be considered a dictionary. some of the string characters also denote special symbols or character combinations, that determine how a line is supposed to look when rendered ingame.
+The string characters are stored in a compressed form which makes use of chunks that can be considered a dictionary. some of the string characters also denote special symbols or character combinations, that determine how a line is supposed to look when rendered ingame. see the [Encoding keys](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#encoding-keys-list) section in this page for better understanding this concept.
 
 This page will refer to the text and the ids as lines and line-ids respectively.
 <br>
@@ -79,8 +79,8 @@ Now in page 4 of the dictionary, the first item's value is 74 while the second i
 
 Sometimes both the first and second item values can point to a page index which in turn can point to another page index as well. you have to go to the indexes in the order by which they are pointed, and get the first and second item values there. if an item's value is pointing to an index, it will always point to a previous page from that item's page.
 
-## Symbols list
-### One byte symbols
+## Encoding Keys list
+### One byte keys
 | Byte | Symbol Description |
 | --- | --- |
 | 0x00 | {End} | 
@@ -90,7 +90,7 @@ Sometimes both the first and second item values can point to a page index which 
 | 0x04 | {Article} |
 | 0x05 | {ArticleMany} |
 
-### Two bytes symbols
+### Two bytes keys
 #### Colors
 | Bytes | Symbol Description |
 | --- | --- |
@@ -127,7 +127,7 @@ Sometimes both the first and second item values can point to a page index which 
 | 0xF9, 0x5E | {Color 0x5E} |
 | 0xF9, 0x5F | {Color 0x5F} |
 
-#### Special character symbols 
+#### Special character keys
 | Bytes | Character |
 | --- | --- | 
 | 0x87, 0x40 | ① | 
