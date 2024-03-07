@@ -80,4 +80,204 @@ Now in page 4 of the dictionary, the first item's value is 74 while the second i
 Sometimes both the first and second item values can point to a page index which in turn can point to another page index as well. you have to go to the indexes in the order by which they are pointed, and get the first and second item values there. if an item's value is pointing to an index, it will always point to a previous page from that item's page.
 
 ## Encoding Keys list
---- will be added shortly ---
+-- being updated --
+
+## Common
+
+### Single byte keys
+
+| Byte | Key |
+| --- | --- |
+| 0x00 | {End} |
+| 0x01 | {Escape} |
+| 0x02 | {Italic} |
+| 0x03 | {Many} |
+| 0x04 | {Article} |
+| 0x05 | {ArticleMany} |
+
+### Characters byte keys
+-- updating
+
+### Var byte keys
+-- updating
+
+### Unicode-characters byte keys
+-- updating
+
+### Shift-JIS character byte keys
+-- updating
+
+## XIII-1 
+
+### Color keys
+N.B.: The ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game.
+
+#### Group 1
+For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+
+| Bytes | Key |
+| --- | --- |
+| 0xF9, 0x32 | {Color Ex00} |
+| 0xF9, 0x33 | {Color Ex01} |
+| 0xF9, 0x34 | {Color Ex02} |
+| 0xF9, 0x35 | {Color Ex03} |
+| 0xF9, 0x36 | {Color Ex04} |
+| 0xF9, 0x37 | {Color Ex05} |
+| 0xF9, 0x38 | {Color Ex06} |
+| 0xF9, 0x39 | {Color Ex07} |
+| 0xF9, 0x3A | {Color Ex08} |
+| 0xF9, 0x3B | {Color Ex09} |
+| 0xF9, 0x3C | {Color Ex10} |
+| 0xF9, 0x3D | {Color Ex11} |
+| 0xF9, 0x3E | {Color Ex12} |
+| 0xF9, 0x3F | {Color Ex13} |
+| 0xF9, 0x40 | {Color White} |
+| 0xF9, 0x41 | {Color IceBlue} |
+| 0xF9, 0x42 | {Color Gold} |
+| 0xF9, 0x43 | {Color LightRed} |
+| 0xF9, 0x44 | {Color Yellow} |
+| 0xF9, 0x45 | {Color Green} |
+| 0xF9, 0x46 | {Color Gray} |
+| 0xF9, 0x47 | {Color LightGold} |
+| 0xF9, 0x48 | {Color Rose} |
+| 0xF9, 0x49 | {Color Purple} |
+| 0xF9, 0x4A | {Color DarkYellow} |
+| 0xF9, 0x4B | {Color Gray2} |
+| 0xF9, 0x4C | {Color Voilet} |
+| 0xF9, 0x4D | {Color LightGreen} |
+| 0xF9, 0x4F | {Color Ex14} |
+| 0xF9, 0x50 | {Color Ex15} |
+| 0xF9, 0x51 | {Color Ex16} |
+| 0xF9, 0x52 | {Color Ex17} |
+| 0xF9, 0x53 | {Color Ex18} |
+| 0xF9, 0x54 | {Color Ex19} |
+| 0xF9, 0x55 | {Color Ex20} |
+| 0xF9, 0x56 | {Color Ex21} |
+| 0xF9, 0x57 | {Color Ex22} |
+| 0xF9, 0x58 | {Color Ex23} |
+| 0xF9, 0x59 | {Color Ex24} |
+| 0xF9, 0x5A | {Color Ex25} |
+| 0xF9, 0x5B | {Color Ex26} |
+| 0xF9, 0x5E | {Color Ex27} |
+| 0xF9, 0x5F | {Color Ex28} |
+
+#### Group 2
+For Chinese (ch) ztr files.
+
+| Bytes | Key |
+| --- | --- |
+| 0xFE, 0x32 | {Color Ex00} |
+| 0xFE, 0x33 | {Color Ex01} |
+| 0xFE, 0x34 | {Color Ex02} |
+| 0xFE, 0x35 | {Color Ex03} |
+| 0xFE, 0x36 | {Color Ex04} |
+| 0xFE, 0x37 | {Color Ex05} |
+| 0xFE, 0x38 | {Color Ex06} |
+| 0xFE, 0x39 | {Color Ex07} |
+| 0xFE, 0x3A | {Color Ex08} |
+| 0xFE, 0x3B | {Color Ex09} |
+| 0xFE, 0x3C | {Color Ex10} |
+| 0xFE, 0x3D | {Color Ex11} |
+| 0xFE, 0x3E | {Color Ex12} |
+| 0xFE, 0x3F | {Color Ex13} |
+| 0xFE, 0x40 | {Color White} |
+| 0xFE, 0x41 | {Color IceBlue} |
+| 0xFE, 0x42 | {Color Gold} |
+| 0xFE, 0x43 | {Color LightRed} |
+| 0xFE, 0x44 | {Color Yellow} |
+| 0xFE, 0x45 | {Color Green} |
+| 0xFE, 0x46 | {Color Gray} |
+| 0xFE, 0x47 | {Color LightGold} |
+| 0xFE, 0x48 | {Color Rose} |
+| 0xFE, 0x49 | {Color Purple} |
+| 0xFE, 0x4A | {Color DarkYellow} |
+| 0xFE, 0x4B | {Color Gray2} |
+| 0xFE, 0x4C | {Color Voilet} |
+| 0xFE, 0x4D | {Color LightGreen} |
+| 0xFE, 0x4F | {Color Ex14} |
+| 0xFE, 0x50 | {Color Ex15} |
+| 0xFE, 0x51 | {Color Ex16} |
+| 0xFE, 0x52 | {Color Ex17} |
+| 0xFE, 0x53 | {Color Ex18} |
+| 0xFE, 0x54 | {Color Ex19} |
+| 0xFE, 0x55 | {Color Ex20} |
+| 0xFE, 0x56 | {Color Ex21} |
+| 0xFE, 0x57 | {Color Ex22} |
+| 0xFE, 0x58 | {Color Ex23} |
+| 0xFE, 0x59 | {Color Ex24} |
+| 0xFE, 0x5A | {Color Ex25} |
+| 0xFE, 0x5B | {Color Ex26} |
+| 0xFE, 0x5E | {Color Ex27} |
+| 0xFE, 0x5F | {Color Ex28} |
+
+#### Group 3
+For Korean (kr) ztr files.
+
+| Bytes | Key |
+| --- | --- |
+| 0xAC, 0x93 | {Color Ex00} |
+| 0xAC, 0x94 | {Color Ex01} |
+| 0xAC, 0x95 | {Color Ex02} |
+| 0xAC, 0x96 | {Color Ex03} |
+| 0xAC, 0x97 | {Color Ex04} |
+| 0xAC, 0x98 | {Color Ex05} |
+| 0xAC, 0x99 | {Color Ex06} |
+| 0xAC, 0x9A | {Color Ex07} |
+| 0xAC, 0x9B | {Color Ex08} |
+| 0xAC, 0x9C | {Color Ex09} |
+| 0xAC, 0x9D | {Color Ex10} |
+| 0xAC, 0x9E | {Color Ex11} |
+| 0xAC, 0x9F | {Color Ex12} |
+| 0xAC, 0xA0 | {Color Ex13} |
+| 0xAC, 0xA1 | {Color White} |
+| 0xAC, 0xA2 | {Color IceBlue} |
+| 0xAC, 0xA3 | {Color Gold} |
+| 0xAC, 0xA4 | {Color LightRed} |
+| 0xAC, 0xA5 | {Color Yellow} |
+| 0xAC, 0xA6 | {Color Green} |
+| 0xAC, 0xA7 | {Color Gray} |
+| 0xAC, 0xA8 | {Color LightGold} |
+| 0xAC, 0xA9 | {Color Rose} |
+| 0xAC, 0xAA | {Color Purple} |
+| 0xAC, 0xAB | {Color DarkYellow} |
+| 0xAC, 0xAC | {Color Gray2} |
+| 0xAC, 0xAD | {Color Voilet} |
+| 0xAC, 0xAE | {Color LightGreen} |
+| 0xAC, 0xB0 | {Color Ex14} |
+| 0xAC, 0xB1 | {Color Ex15} |
+| 0xAC, 0xB2 | {Color Ex16} |
+| 0xAC, 0xB3 | {Color Ex17} |
+| 0xAC, 0xB4 | {Color Ex18} |
+| 0xAC, 0xB5 | {Color Ex19} |
+| 0xAC, 0xB6 | {Color Ex20} |
+| 0xAC, 0xB7 | {Color Ex21} |
+| 0xAC, 0xB8 | {Color Ex22} |
+| 0xAC, 0xB9 | {Color Ex23} |
+| 0xAC, 0xBA | {Color Ex24} |
+| 0xAC, 0xBB | {Color Ex25} |
+| 0xAC, 0xBC | {Color Ex26} |
+| 0xAC, 0xBF | {Color Ex27} |
+| 0xAC, 0xC0 | {Color Ex28} |
+
+### Button prompt keys
+
+#### Group 1
+For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+
+| Bytes | Key |
+| --- | --- |
+
+
+#### Group 2
+For Chinese (ch) ztr files.
+
+| Bytes | Key |
+| --- | --- |
+
+
+#### Group 3
+For Korean (kr) ztr files.
+
+| Bytes | Key |
+| --- | --- |
+
