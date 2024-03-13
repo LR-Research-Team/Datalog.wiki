@@ -80,12 +80,19 @@ Now in page 4 of the dictionary, the first item's value is 74 while the second i
 Sometimes both the first and second item values can point to a page index which in turn can point to another page index as well. you have to go to the indexes in the order by which they are pointed, and get the first and second item values there. if an item's value is pointing to an index, it will always point to a previous page from that item's page.
 
 ## Encoding Keys list
--- being updated --
+
+The game uses shift-jis encoding for all latin alphabets based languages and Japanese, while big5 and euc-kr encodings are used for Chinese and Korean languages respectively. do note that not all characters from shift-jis, big5, and euc-kr are used in these games. you would have to refer to each game's font image files to check whether the character can be used by the game or not.
+
+Sometimes, the game also uses separate set of keys for Chinese and Korean languages. there will be a small important info given here before the beginning of a table.
+
+-- Newer keys will be added to the list once they are found --
+
 
 ## Common
 
 ### Single byte keys
-N.B.: These keys represent special conditions that are taken into account by the games when displaying them.
+These keys represent special conditions that are taken into account by the games when displaying them.
+
 | Byte | Key |
 | --- | --- |
 | 0x00 | {End} |
@@ -98,11 +105,11 @@ N.B.: These keys represent special conditions that are taken into account by the
 
 
 ### Characters byte keys
+These keys are used for representing special characters that are present only in latin encodings. as all the encodings supported by the games lacks these special characters, these keys are used for representing them thereby allowing the games to use them in all of its encodings.
 
 #### Group 1
-For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
-
-| Byte | Key |
+**Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+| Byte | Key / Char |
 | --- | --- |
 | 0x85, 0x40 | {€} |
 | 0x85, 0x42 | {‚} |
@@ -224,9 +231,8 @@ For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spa
 | 0x85, 0xDE | {ÿ} |
 
 #### Group 2
-For Chinese (ch) and Korean (kr) ztr files.
-
-| Byte | Key |
+**Important:** For Chinese (ch) and Korean (kr) ztr files.
+| Byte | Key / Char |
 | --- | --- |
 | 0x80, 0x40 | {€} |
 | 0x80, 0x42 | {‚} |
@@ -348,11 +354,45 @@ For Chinese (ch) and Korean (kr) ztr files.
 | 0x80, 0xDE | {ÿ} |
 
 
+### Similar character byte keys
+N.B.: These are duplicate keys that are used for representing special characters present in latin only encodings.
+| Byte | Key | Character |
+| --- | --- | --- |
+| 0x85, 0x80 | {SimChara85 80} | ¿ |
+| 0x85, 0xA0 | {SimChara85 A0} | Á |
+| 0x85, 0xA1 | {SimChara85 A1} | Â |
+| 0x85, 0xA2 | {SimChara85 A2} | Ã |
+| 0x85, 0xA3 | {SimChara85 A3} | Ä |
+| 0x85, 0xA4 | {SimChara85 A4} | Å |
+| 0x85, 0xA5 | {SimChara85 A5} | Æ |
+| 0x85, 0xA6 | {SimChara85 A6} | Ç |
+| 0x85, 0xA7 | {SimChara85 A7} | È |
+| 0x85, 0xA8 | {SimChara85 A8} | É |
+| 0x85, 0xA9 | {SimChara85 A9} | Ê |
+| 0x85, 0xAA | {SimChara85 AA} | Ë |
+| 0x85, 0xAB | {SimChara85 AB} | Ì |
+| 0x85, 0xAC | {SimChara85 AC} | Í |
+| 0x85, 0xAD | {SimChara85 AD} | Î |
+| 0x85, 0xAE | {SimChara85 AE} | Ï |
+| 0x85, 0xAF | {SimChara85 AF} | Ð |
+| 0x85, 0xB0 | {SimChara85 B0} | Ñ |
+| 0x85, 0xB1 | {SimChara85 B1} | Ò |
+| 0x85, 0xB2 | {SimChara85 B2} | Ó |
+| 0x85, 0xB3 | {SimChara85 B3} | Ô |
+| 0x85, 0xB4 | {SimChara85 B4} | Õ |
+| 0x85, 0xB5 | {SimChara85 B5} | Ö |
+| 0x85, 0xB7 | {SimChara85 B7} | Ø |
+| 0x85, 0xB8 | {SimChara85 B8} | Ù |
+| 0x85, 0xB9 | {SimChara85 B9} | Ú |
+| 0x85, 0xBA | {SimChara85 BA} | Û |
+| 0x85, 0xBB | {SimChara85 BB} | Ü |
+| 0x85, 0xBC | {SimChara85 BC} | Ý |
+
 ### Special byte keys
-N.B.: Just like the single byte keys, these keys also represent special conditions that are taken into account by the games when displaying them.
+Just like the [Single byte keys](https://github.com/LR-Research-Team/Datalog/wiki/ZTR/#single-byte-keys), these keys also represent special conditions that are taken into account by the games when displaying them.
 
 #### Group 1
-For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+**Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
 | Byte | Key |
 | --- | --- |
 | 0x40, 0x70 | {Text NewPage} |
@@ -367,7 +407,7 @@ For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spa
 | 0xF7, 0x41 | {Counter Type 2} |
 
 #### Group 2
-For Chinese (ch) ztr files.
+**Important:** For Chinese (ch) ztr files.
 | Byte | Key |
 | --- | --- |
 | 0x40, 0x70 | {Text NewPage} |
@@ -381,7 +421,7 @@ For Chinese (ch) ztr files.
 | 0xFD, 0x41 | {Counter Type 2} |
 
 #### Group 3
-For Korean (kr) ztr files.
+**Important:** For Korean (kr) ztr files.
 | Byte | Key |
 | --- | --- |
 | 0x40, 0x70 | {Text NewPage} |
@@ -434,10 +474,13 @@ N.B.: The purpose of these two byte keys are unknown.
 ## XIII-1 
 
 ### Color keys
+
+The color keys indicate the color with which a particular portion of text is displayed ingame.
+
 N.B.: The ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game.
 
 #### Group 1
-For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+**Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xF9, 0x32 | {Color Ex00} |
@@ -485,7 +528,7 @@ For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spa
 | 0xF9, 0x5F | {Color Ex28} |
 
 #### Group 2
-For Chinese (ch) ztr files.
+**Important:** For Chinese (ch) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xFE, 0x32 | {Color Ex00} |
@@ -533,7 +576,7 @@ For Chinese (ch) ztr files.
 | 0xFE, 0x5F | {Color Ex28} |
 
 #### Group 3
-For Korean (kr) ztr files.
+**Important:** For Korean (kr) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xAC, 0x93 | {Color Ex00} |
@@ -582,8 +625,10 @@ For Korean (kr) ztr files.
 
 ### Button prompt keys
 
+These keys are used for representing controller button icons.
+
 #### Group 1
-For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+**Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xF1, 0x40 | {Btn A} |
@@ -621,7 +666,7 @@ For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spa
 | 0xF1, 0x60 | {Btn DPad} |
 
 #### Group 2
-For Chinese (ch) ztr files.
+**Important:** For Chinese (ch) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xFA, 0x49 | {Btn A} | 
@@ -659,7 +704,7 @@ For Chinese (ch) ztr files.
 | 0xFA, 0x69 | {Btn DPad} |
 
 #### Group 3
-For Korean (kr) ztr files.
+**Important:** For Korean (kr) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xC9, 0xAA | {Btn A} | 
@@ -701,8 +746,10 @@ For Korean (kr) ztr files.
 
 ### Button prompt keys
 
+These keys are used for representing controller button icons.
+
 #### Group 1
-For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+**Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xF1, 0x40 | {Btn A} | 
@@ -740,7 +787,7 @@ For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spa
 | 0xF1, 0x60 | {Btn DPad} |
 
 #### Group 2
-For Chinese (ch) ztr files.
+**Important:** For Chinese (ch) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xFA, 0xA1 | {Btn A} | 
@@ -778,7 +825,7 @@ For Chinese (ch) ztr files.
 | 0xFA, 0xC1 | {Btn DPad} |
 
 #### Group 3
-For Korean (kr) ztr files.
+**Important:** For Korean (kr) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xC9, 0xD0 | {Btn A} | 
@@ -820,8 +867,12 @@ For Korean (kr) ztr files.
 
 ### Button prompt keys
 
+These keys are used for representing controller button icons.
+
+N.B.: Keys {Btn B_2} and (Btn A_2} are duplicates of keys {Btn B} and {Btn A} respectively
+
 #### Group 1
-For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+**Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xF1, 0x40 | {Btn A} | 
@@ -861,7 +912,7 @@ For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spa
 | 0xF1, 0x62 | {Btn A_2} |
 
 #### Group 2
-For Chinese (ch) ztr files.
+**Important:** For Chinese (ch) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xFA, 0xA1 | {Btn A} | 
@@ -901,7 +952,7 @@ For Chinese (ch) ztr files.
 | 0xFA, 0xC3 | {Btn A_2} |
 
 #### Group 3
-For Korean (kr) ztr files.
+**Important:** For Korean (kr) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xC9, 0xD0 | {Btn A} | 
@@ -945,8 +996,10 @@ For Korean (kr) ztr files.
 
 ### Color keys
 
+The color keys indicate the color with which a particular portion of text is displayed ingame.
+
 #### Group 1
-For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
+**Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xF9, 0x40 | {Color White} | 
@@ -982,7 +1035,7 @@ For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spa
 | 0xF9, 0x5E | {Color NavyBlue} | 
 
 #### Group 2
-For Chinese (ch) ztr files.
+**Important:** For Chinese (ch) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xFE, 0x40 | {Color White} | 
@@ -1018,7 +1071,7 @@ For Chinese (ch) ztr files.
 | 0xFE, 0x5E | {Color NavyBlue} | 
 
 #### Group 3
-For Korean (kr) ztr files.
+**Important:** For Korean (kr) ztr files.
 | Bytes | Key |
 | --- | --- |
 | 0xAC, 0xA1 | {Color White} | 
