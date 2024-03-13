@@ -475,9 +475,7 @@ N.B.: The purpose of these two byte keys are unknown.
 
 ### Color keys
 
-The color keys indicate the color with which a particular portion of text is displayed ingame.
-
-N.B.: The ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game.
+The color keys indicate the color with which a particular portion of text is displayed ingame. the ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game.
 
 #### Group 1
 **Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
@@ -867,9 +865,7 @@ These keys are used for representing controller button icons.
 
 ### Button prompt keys
 
-These keys are used for representing controller button icons.
-
-N.B.: Keys {Btn B_2} and (Btn A_2} are duplicates of keys {Btn B} and {Btn A} respectively
+These keys are used for representing controller button icons. Keys {Btn B_2} and (Btn A_2} are duplicates of keys {Btn B} and {Btn A} respectively.
 
 #### Group 1
 **Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
