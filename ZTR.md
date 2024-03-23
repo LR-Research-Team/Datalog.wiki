@@ -81,9 +81,7 @@ Sometimes both the first and second item values can point to a page index which 
 
 ## Encoding Keys list
 
-The game uses shift-jis encoding for all latin alphabets based languages and Japanese, while big5 and euc-kr encodings are used for Chinese and Korean languages respectively. do note that not all characters from shift-jis, big5, and euc-kr are used in these games. you would have to refer to each game's font image files to check whether the character can be used by the game or not.
-
-Sometimes, the game also uses separate set of keys for Chinese and Korean languages. there will be a small important info given here before the beginning of a table.
+The game uses shift-jis encoding for all latin alphabets based languages and Japanese, while big5 and euc-kr encodings are used for Chinese and Korean languages respectively. do note that not all characters from shift-jis, big5, and euc-kr are used in these games and so you would have to refer to each game's font image files to determine whether a character can be used by the game.
 
 -- Newer keys will be added to the list once they are found --
 
