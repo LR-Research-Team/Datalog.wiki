@@ -12,7 +12,7 @@ FINAL FANTASY XIII-1:
 <br>
 
 FINAL FANTASY XIII-2:
-<br>https://docs.google.com/spreadsheets/d/1KTL35B5hBfbYWyJ1prAG9ziuBZOQKKmObiR8R34iH_0/
+<br>https://docs.google.com/spreadsheets/d/1KTL35B5hBfbYWyJ1prAG9ziuBZOQKKmObiR8R34iH_0/edit?usp=sharing
 
 <br>
 
