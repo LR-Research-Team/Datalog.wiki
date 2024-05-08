@@ -413,12 +413,13 @@ N.B.: The purpose of these two byte keys are unknown.
 
 ### Color keys
 
-The color keys indicate the color with which a particular portion of text is displayed ingame in FINAL FANTASY XIII. please refer to the below image to get a better idea on how the colors would look like when its displayed ingame.
+The color keys indicate the color with which a particular portion of text is displayed ingame in FINAL FANTASY XIII. 
+<br>Please refer the image given below, to get a better idea on how the colors would look like when its displayed ingame.
 
 ![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiii1_ztr_colors.png)
 
 <br>**Color Notes**
-- The ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game. colors keys Ex00 and Ex27, are barely visible and it is recommended not to use these keys.
+- The ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game.
 
 #### Group 1
 **Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
@@ -566,7 +567,8 @@ The color keys indicate the color with which a particular portion of text is dis
 
 ### Icon keys
 
-These keys are used in FINAL FANTASY XIII, to insert special icons next to a text when its displayed ingame. please refer to the below image for the icons. 
+These keys are used in FINAL FANTASY XIII, to insert special icons next to a text when its displayed ingame. 
+<br>Please refer the below image for the icons. 
 
 ![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiii1_ztr_icons.png)
 
@@ -873,7 +875,8 @@ These keys are used in FINAL FANTASY XIII, to insert controller button icons nex
 
 ### Icon keys
 
-These keys are used in FINAL FANTASY XIII-2, to insert special icons next to a text when its displayed ingame. please refer to the below image for the icons. 
+These keys are used in FINAL FANTASY XIII-2, to insert special icons next to a text when its displayed ingame. 
+<br>Please refer the below image for the icons. 
 
 ![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiii2_ztr_icons.png)
 
@@ -1160,7 +1163,7 @@ The order of the keys given in the tables below would be the order of the icons 
 
 ### Button prompt keys
 
-These keys are used for representing controller button icons in FINAL FANTASY XIII-2.
+These keys are used in FINAL FANTASY XIII-2, to insert controller button icons next to a text when its displayed ingame. 
 
 #### Group 1
 **Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
@@ -1280,7 +1283,8 @@ These keys are used for representing controller button icons in FINAL FANTASY XI
 
 ### Icon keys
 
-These keys are used in LIGHTNING RETURNS FINAL FANTASY XIII, to insert special icons next to a text when its displayed ingame. please refer to the below image for the icons. 
+These keys are used in LIGHTNING RETURNS FINAL FANTASY XIII, to insert special icons next to a text when its displayed ingame. 
+<br>Please refer to the below image for the icons. 
 
 ![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiiilr_ztr_icons.png)
 
@@ -1708,7 +1712,7 @@ These keys are used in LIGHTNING RETURNS FINAL FANTASY XIII, to insert controlle
 ### Color keys
 
 The color keys indicate the color with which a particular portion of text is displayed ingame and these keys are common for FINAL FANTASY XIII-2 and LIGHTNING RETURNS FINAL FANTASY XIII. 
-<br>please refer to the images given below to get a better idea on how the colors would look like when its displayed ingame. 
+<br>Please refer to the images given below, to get a better idea on how the colors would look like when its displayed ingame. 
 
 **XIII-2 Colors**
 <br>![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiii2_ztr_colors.png)
