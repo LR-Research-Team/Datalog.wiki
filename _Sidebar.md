@@ -43,6 +43,7 @@
    <summary>Text Format</summary>
 
    * [ZTR](https://github.com/LR-Research-Team/Datalog/wiki/ZTR)
+   * [Encoding Keys Info](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-Info)
    </details>
 
    <details>
