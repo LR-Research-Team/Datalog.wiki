@@ -413,9 +413,12 @@ N.B.: The purpose of these two byte keys are unknown.
 
 ### Color keys
 
-The color keys indicate the color with which a particular portion of text is displayed ingame in FINAL FANTASY XIII. the ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game. please refer to the below image to get a better idea on how the colors would look like when its displayed ingame.
+The color keys indicate the color with which a particular portion of text is displayed ingame in FINAL FANTASY XIII. please refer to the below image to get a better idea on how the colors would look like when its displayed ingame.
 
 ![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiii1_ztr_colors.png)
+
+<br>**Color Notes**
+- The ones that begin with 'Ex' are semi transparent colors which are mostly unused by the game. colors keys Ex00 and Ex27, are barely visible and it is recommended not to use these keys.
 
 #### Group 1
 **Important:** For English (us), French (fr), German (gr), Italian (it), Japanese (jp), and Spanish (sp) ztr files.
@@ -1704,7 +1707,8 @@ These keys are used in LIGHTNING RETURNS FINAL FANTASY XIII, to insert controlle
 
 ### Color keys
 
-The color keys indicate the color with which a particular portion of text is displayed ingame and these keys are common for FINAL FANTASY XIII-2 and LIGHTNING RETURNS FINAL FANTASY XIII. please refer to the images given below to get a better idea on how the colors would look like when its displayed ingame. 
+The color keys indicate the color with which a particular portion of text is displayed ingame and these keys are common for FINAL FANTASY XIII-2 and LIGHTNING RETURNS FINAL FANTASY XIII. 
+<br>please refer to the images given below to get a better idea on how the colors would look like when its displayed ingame. 
 
 **XIII-2 Colors**
 <br>![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiii2_ztr_colors.png)
