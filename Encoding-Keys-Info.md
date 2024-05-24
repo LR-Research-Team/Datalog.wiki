@@ -297,6 +297,7 @@ N.B.: These are duplicate keys that are used for representing special characters
 | Byte | Key | Purpose |
 | --- | --- | --- |
 | 0x85, 0x80 | {ExChara85 80} | Inserts character ¿ |
+| 0x85, 0x97 | {ExChara85 97} | Inserts character × |
 | 0x85, 0xA0 | {ExChara85 A0} | Inserts character Á |
 | 0x85, 0xA1 | {ExChara85 A1} | Inserts character Â |
 | 0x85, 0xA2 | {ExChara85 A2} | Inserts character Ã |
