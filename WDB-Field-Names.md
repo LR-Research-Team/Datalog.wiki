@@ -3,14 +3,23 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 ## auto_clip.wdb
 | Field | Type | Description |
 | -- | -- | -- |
-| sTitle | UInt32 | offset to !!string section |
-| Unk1 | UInt32 | offset to !!string section |
-| Unk2 | UInt32 | offset to !!string section |
-| sText | UInt32 | offset to !!string section |
-| sPicture | UInt32 | offset to !!string section |
+| sTitle | UInt32 | relative offset in !!string section |
+| Unk1 | UInt32 | relative offset in !!string section |
+| Unk2 | UInt32 | relative offset in !!string section |
+| sText | UInt32 | relative offset in !!string section |
+| sPicture | UInt32 | relative offset in !!string section |
 | u4Category | Bits | Unsigned 4 bits |
 | u7Sort | Bits | Unsigned 7 bits |
 | u21Chapter | Bits | Unsigned 21 bits |
+
+## movie_items.win32.wdb
+N.B: also applies to movie_items.win32_us.wdb file
+| Field | Type | Description |
+| -- | -- | -- |
+| sWMPName | UInt32 | relative offset in !!string section |
+| uCinemaSize | UInt32 | uint32 value |
+| Unk1 | UInt32 | uint32 value, the ps3 version makes use of this and the next one together as an UInt64 offset |
+| uCinemaStart | UInt32 | uint32 value |
 
 ## sound_fileid_dic.wdb
 N.B: also applies to sound_fileid_dic_us.wdb file
@@ -23,21 +32,21 @@ N.B: also applies to sound_fileid_dic_us.wdb file
 N.B: also applies to sound_filename_dic_us.wdb
 | Field | Type | Description |
 | -- | -- | -- |
-| sResourceName | UInt32 | offset to !!string section |
+| sResourceName | UInt32 | relative offset in !!string section |
 
 ## treasurebox.wdb
 | Field | Type | Description |
 | -- | -- | -- |
-| sItemResourceId | UInt32 | offset to !!string section |
-| iItemCount | Int32 | int value |
-| Unk1 | UInt32 | offset to !!string section |
+| sItemResourceId | UInt32 | relative offset in !!string section |
+| iItemCount | Int32 | int32 value |
+| Unk1 | UInt32 | relative offset in !!string section |
 
 ## white.wdb
 | Field | Type | Description |
 | -- | -- | -- |
 | fVal | Float32 | float value |
-| iVal1 | Int32 | int value |
-| sResourceName | UInt32 | offset to !!string section |
+| iVal1 | Int32 | int32 value |
+| sResourceName | UInt32 | relative offset in !!string section |
 | fPosX | Float32 | float value |
 | fPosY | Float32 | float value |
 | fPosZ | Float32 | float value |
