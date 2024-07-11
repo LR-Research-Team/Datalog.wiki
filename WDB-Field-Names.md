@@ -1,4 +1,4 @@
-This page contains manually reversed field names for each WDB file from FINAL FANTASY XIII. all the offsets have to be parsed in Big Endian format.
+This page contains manually reversed field names for each WDB file from FINAL FANTASY XIII. all the offsets values are in Big Endian order.
 
 ## auto_clip.wdb
 | Field | Type | Description |
