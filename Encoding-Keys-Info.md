@@ -363,8 +363,8 @@ Just like the [Single byte keys](https://github.com/LR-Research-Team/Datalog/wik
 
 #### Group 3
 **Important:** For Korean (kr) ztr files.
-| Byte | Key |
-| --- | --- |
+| Byte | Key | Purpose |
+| --- | --- | --- |
 | 0x40, 0x70 | {Text NewPage} | Purpose unknown |
 | 0x40, 0x72 | {Text NewLine} | Moves the text following this key to a newline |
 | 0x85, 0x60 | {Text Tab} | Purpose unknown |
