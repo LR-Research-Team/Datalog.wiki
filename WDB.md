@@ -65,7 +65,7 @@ This section contains a 4bytes field that potentially holds some sort of version
 This section contain a string (null terminated), that gives a brief idea about the type of records that are stored in the WDB file.
 
 ### !structitem
-The section contains one or more strings (each null terminated) which are all the field names for each record's data, that are stored in the WDB file.
+The section contains one or more strings (each null terminated) which are all the field names for each record's data, stored in the WDB file.
 
 ### !structitemnum
 This section contains a UInt32 value that indicates the total number of fields used in the WDB file. you can also use this value to determine the number of field names, present in the !structitem section.
