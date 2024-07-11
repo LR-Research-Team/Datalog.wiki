@@ -22,20 +22,20 @@ N.B.: The below sections are all in Big Endian.
 
 ## Database Structure
 Each WDB file contains these common sections/records at the starting portion of the file. 
-- [!!string](https://github.com/LR-Research-Team/Datalog/wiki/#string)
-- [!!strtypelist](https://github.com/LR-Research-Team/Datalog/wiki/#strtypelist)
-- [!!typelist](https://github.com/LR-Research-Team/Datalog/wiki/#typelist)
-- [!!version](https://github.com/LR-Research-Team/Datalog/wiki/#version)
+- [!!string](https://github.com/LR-Research-Team/Datalog/wiki/WDB#string)
+- [!!strtypelist](https://github.com/LR-Research-Team/Datalog/wiki/WDB#strtypelist)
+- [!!typelist](https://github.com/LR-Research-Team/Datalog/wiki/WDB#typelist)
+- [!!version](https://github.com/LR-Research-Team/Datalog/wiki/WDB#version)
 
 The structure underwent few changes in XIII-2 and LR where a section for the field names was introduced. this section gives information on how to parse each record's data and this being completely absent in XIII-1's wdb files, made parsing the wdb files from that game a bit difficult. the !!strtypelist section was changed to !!strtypelistb, while the !!typelist section got completely removed.
 
 These following new sections were introduced:
-- [!!sheetname](https://github.com/LR-Research-Team/Datalog/wiki/#sheetname)
-- [!structitem](https://github.com/LR-Research-Team/Datalog/wiki/#structitem)
-- [!structitemnum](https://github.com/LR-Research-Team/Datalog/wiki/#structitemnum)
-- [!!strArray](https://github.com/LR-Research-Team/Datalog/wiki/#strArray)
-- [!!strArrayInfo](https://github.com/LR-Research-Team/Datalog/wiki/#strArrayInfo) 
-- [!!strArrayList](https://github.com/LR-Research-Team/Datalog/wiki/#strArrayList)
+- [!!sheetname](https://github.com/LR-Research-Team/Datalog/wiki/WDB#sheetname)
+- [!structitem](https://github.com/LR-Research-Team/Datalog/wiki/WDB#structitem)
+- [!structitemnum](https://github.com/LR-Research-Team/Datalog/wiki/WDB#structitemnum)
+- [!!strArray](https://github.com/LR-Research-Team/Datalog/wiki/WDB#strArray)
+- [!!strArrayInfo](https://github.com/LR-Research-Team/Datalog/wiki/WDB#strArrayInfo) 
+- [!!strArrayList](https://github.com/LR-Research-Team/Datalog/wiki/WDB#strArrayList)
 
 Do note that the !!strArray, !!strArrayInfo and the !!strArrayList are only present in some of the WDB files.
 
