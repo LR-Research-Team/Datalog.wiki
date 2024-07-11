@@ -48,10 +48,10 @@ This section contains specific values that indicate how each 4bytes field of a r
 
 | Value | Description | Comments |
 | -- | -- | -- |
-| 0 | Bitpacked field | denotes more than one field or a single Signed integer type field |
+| 0 | Bitpacked field | denotes more than one field or a single signed integer type field |
 | 1 | Floating point type field | denotes a single field with a floating point value |
 | 2 | !!string offset type field | denotes a single field with a UInt32 relative offset in the !!string section |
-| 3 | UInt32 type field | denotes a single field with a UInt32 value |
+| 3 | UInt32 type field | denotes a single field with a UInt32 or Int32 value |
 
 Do note that one of the ps3 version's WDB file, uses the same value `3` to also denote a 64bit unsigned integer.  
 
