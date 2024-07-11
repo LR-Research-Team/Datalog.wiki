@@ -10,7 +10,7 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 | sPicture | UInt32 | relative offset in !!string section |
 | u4Category | Bits | Unsigned 4 bits |
 | u7Sort | Bits | Unsigned 7 bits |
-| u21Chapter | Bits | Unsigned 21 bits |
+| u4Chapter | Bits | Unsigned 4 bits |
 
 ## movie_items.win32.wdb
 N.B: also applies to movie_items.win32_us.wdb file
