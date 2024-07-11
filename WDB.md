@@ -40,21 +40,31 @@ These following new sections were introduced:
 Do note that the !!strArray, !!strArrayInfo and the !!strArrayList are only present in some of the WDB files.
 
 ### !!string
+Information will be added soon
 
 ### !!strtypelist
+Information will be added soon
 
 ### !!typelist
+Information will be added soon
 
 ### !!version
+Information will be added soon
 
 ### !!sheetname
+Information will be added soon
 
 ### !structitem
+Information will be added soon
 
 ### !structitemnum
+Information will be added soon
 
 ### !!strArray
+Information will be added soon
 
 ### !!strArrayInfo
+Information will be added soon
 
 ### !!strArrayList
+Information will be added soon
