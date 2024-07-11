@@ -16,7 +16,7 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 N.B: also applies to movie_items.win32_us.wdb file
 | Field | Type | Description |
 | -- | -- | -- |
-| sWMPName | UInt32 | relative offset in !!string section |
+| sZoneName | UInt32 | relative offset in !!string section |
 | uCinemaSize | UInt32 | uint32 value |
 | Unk1 | UInt32 | Reserved, always null |
 | uCinemaStart | UInt32 | uint32 value, the ps3 version of this file makes use of the previous offset and this one as an UInt64 offset |
@@ -39,7 +39,7 @@ N.B: also applies to sound_filename_dic_us.wdb
 | -- | -- | -- |
 | sItemResourceId | UInt32 | relative offset in !!string section |
 | iItemCount | Int32 | int32 value |
-| Unk1 | UInt32 | relative offset in !!string section |
+| sNextTreasureBoxResourceId | UInt32 | relative offset in !!string section |
 
 ## white.wdb
 | Field | Type | Description |
