@@ -55,26 +55,26 @@ This section contains specific values that indicate how each 4bytes field of a r
 
 Do note that one of the ps3 version's WDB file, uses the same value `3` to also denote a 64bit unsigned integer.  
 
-### !!typelist
+## !!typelist
 Information will be added soon
 
-### !!version
+## !!version
 This section contains a 4bytes field that potentially holds some sort of version number or id. 
 
-### !!sheetname
+## !!sheetname
 This section contain a string (null terminated), that gives a brief idea about the type of records that are stored in the WDB file.
 
-### !structitem
+## !structitem
 The section contains one or more strings (each null terminated) which are all the field names for each record's data, stored in the WDB file.
 
-### !structitemnum
+## !structitemnum
 This section contains a UInt32 value that indicates the total number of fields used in the WDB file. you can also use this value to determine the number of field names, present in the !structitem section.
 
-### !!strArray
+## !!strArray
 Information will be added soon
 
-### !!strArrayInfo
+## !!strArrayInfo
 Information will be added soon
 
-### !!strArrayList
+## !!strArrayList
 Information will be added soon
