@@ -344,6 +344,7 @@ Just like the [Single byte keys](https://github.com/LR-Research-Team/Datalog/wik
 | 0xF6, 0x40 | {Key Entity} | Key Entity or object name that is displayed ingame with the text following this key | 		   
 | 0xF7, 0x40 | {Counter Type 1} | Used when displaying text that has a numerical value |
 | 0xF7, 0x41 | {Counter Type 2} | Used when displaying text that has a numerical value |
+| 0xF7, 0x42 | {Counter Type 3} | Used when displaying text that has a numerical value |
 
 #### Group 2
 **Important:** For Chinese (ch) ztr files.
@@ -358,6 +359,7 @@ Just like the [Single byte keys](https://github.com/LR-Research-Team/Datalog/wik
 | 0xFC, 0x43 | {Entity 4} | Entity or object name that is displayed ingame with the text following this key |
 | 0xFD, 0x40 | {Counter Type 1} | Used when displaying text that has a numerical value |
 | 0xFD, 0x41 | {Counter Type 2} | Used when displaying text that has a numerical value |
+| 0xFD, 0x42 | {Counter Type 3} | Used when displaying text that has a numerical value | 
 
 #### Group 3
 **Important:** For Korean (kr) ztr files.
@@ -372,6 +374,7 @@ Just like the [Single byte keys](https://github.com/LR-Research-Team/Datalog/wik
 | 0xAA, 0xA4 | {Entity 4} | Entity or object name that is displayed ingame with the text following this key |
 | 0xAB, 0xA1 | {Counter Type 1} | Used when displaying text that has a numerical value |
 | 0xAB, 0xA2 | {Counter Type 2} | Used when displaying text that has a numerical value |
+| 0xAB, 0xA3 | {Counter Type 3} | Used when displaying text that has a numerical value |
 
 
 ### Unknown byte keys
@@ -391,11 +394,23 @@ N.B.: The purpose of these two byte keys are unknown.
 | 0xFF, 0x9D | {UnkFF 9D} |
 | 0xFF, 0x9E | {UnkFF 9E} |
 | 0xFF, 0xA9 | {UnkFF A9} |
+| 0xFF, 0xB8 | {UnkFF B8} |
 | 0xFF, 0xC9 | {UnkFF C9} |
+| 0xFF, 0xCC | {UnkFF CC} |
+| 0xFF, 0xCE | {UnkFF CE} |
 | 0xFF, 0xD0 | {UnkFF D0} |
 | 0xFF, 0xD3 | {UnkFF D3} |
 | 0xFF, 0xDA | {UnkFF DA} |
+| 0xFF, 0xDD | {UnkFF DD} |
 | 0xFF, 0xE0 | {UnkFF E0} |
+| 0xFF, 0xE3 | {UnkFF E3} |
+| 0xFF, 0xE4 | {UnkFF E4} |
+| 0xFF, 0xE6 | {UnkFF E6} |
+| 0xFF, 0xF1 | {UnkFF F1} |
+| 0xFF, 0x82 | {UnkFF 82} |
+| 0xFF, 0x83 | {UnkFF 83} |
+| 0xFF, 0x8F | {UnkFF 8F} |
+| 0xFF, 0x96 | {UnkFF 96} |
 
 ### Unknown2 byte keys
 N.B.: The purpose of these two byte keys are unknown.
@@ -403,11 +418,14 @@ N.B.: The purpose of these two byte keys are unknown.
 | --- | --- |
 | 0xF1, 0x78 | {Unk2_F1 78} |
 | 0xF4, 0x44 | {Unk2_F4 44} |
+| 0xF4, 0x45 | {Unk2_F4 45} |
 | 0xF4, 0x46 | {Unk2_F4 46} |
+| 0xF4, 0x47 | {Unk2_F4 47} |
 | 0xF4, 0x48 | {Unk2_F4 48} |
+| 0xF4, 0x49 | {Unk2_F4 49} |
 | 0xF4, 0x60 | {Unk2_F4 60} |
+| 0xF5, 0x40 | {Unk2_F5 40} |
 | 0xF6, 0x60 | {Unk2_F6 60} |
-| 0xF7, 0x42 | {Unk2_F7 42} |
 
 
 ## FFXIII-1 
