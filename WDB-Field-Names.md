@@ -18,8 +18,8 @@ N.B: also applies to movie_items.win32_us.wdb file
 | -- | -- | -- |
 | sWMPName | UInt32 | relative offset in !!string section |
 | uCinemaSize | UInt32 | uint32 value |
-| Unk1 | UInt32 | uint32 value, the ps3 version makes use of this and the next one together as an UInt64 offset |
-| uCinemaStart | UInt32 | uint32 value |
+| Unk1 | UInt32 | Reserved, always null |
+| uCinemaStart | UInt32 | uint32 value, the ps3 version of this file makes use of the previous offset and this one as an UInt64 offset |
 
 ## sound_fileid_dic.wdb
 N.B: also applies to sound_fileid_dic_us.wdb file
