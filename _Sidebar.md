@@ -23,6 +23,7 @@
    <details>
    <summary>Database Formats</summary>
 
+   * [WDB](https://github.com/LR-Research-Team/Datalog/wiki/WDB)
    * [WDB Contents](https://github.com/LR-Research-Team/Datalog/wiki/WDB-Contents)
    * [WDB Field Names](https://github.com/LR-Research-Team/Datalog/wiki/WDB-Field-Names)
    </details> 
