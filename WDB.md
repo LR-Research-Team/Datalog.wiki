@@ -59,13 +59,13 @@ Do note that one of the ps3 version's WDB file, uses the same value `3` to also 
 Information will be added soon
 
 ### !!version
-This section contains a 4bytes field that potentially holds a version number of some sort. 
+This section contains a 4bytes field that potentially holds some sort of version number or id. 
 
 ### !!sheetname
-This section contain a string, that gives a brief idea on the type of records stored in the WDB file.
+This section contain a string (null terminated), that gives a brief idea about the type of records that are stored in the WDB file.
 
 ### !structitem
-The section contains one or more strings which are all the field names for each record's data, stored in the WDB file
+The section contains one or more strings (each null terminated) which are all the field names for each record's data, that are stored in the WDB file.
 
 ### !structitemnum
 This section contains a UInt32 value that indicates the total number of fields used in the WDB file. you can also use this value to determine the number of field names, present in the !structitem section.
