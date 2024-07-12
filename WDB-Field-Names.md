@@ -4,8 +4,8 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 | Field | Type | Description |
 | -- | -- | -- |
 | sTitle | UInt32 | relative offset in !!string section |
-| Unk1 | UInt32 | relative offset in !!string section |
-| Unk2 | UInt32 | relative offset in !!string section |
+| !!string_Unk1 | UInt32 | relative offset in !!string section |
+| !!string_Unk2 | UInt32 | relative offset in !!string section |
 | sText | UInt32 | relative offset in !!string section |
 | sPicture | UInt32 | relative offset in !!string section |
 | u4Category | Bits | Unsigned 4 bits |
