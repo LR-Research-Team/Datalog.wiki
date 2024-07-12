@@ -75,3 +75,11 @@ N.B: also applies to sound_filename_dic_us.wdb
 | u1OnDisk3 | Bits | Unsigned 1 bit |
 | u1On1stLayerPS3 | Bits | Unsigned 1 bit |
 | u1On2ndtLayerPS3 | Bits | Unsigned 1 bit |
+
+## monster_book.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| u6MbookId | Bits | Unsigned 6 bit |
+| u9SortId | Bits | Unsigned 9 bit |
+| u9PictureId | Bits | Unsigned 9 bit |
+| u1Unk1 | Bits | Unsigned 1 bit |
