@@ -18,8 +18,7 @@ N.B: also applies to movie_items.win32_us.wdb file
 | -- | -- | -- |
 | sZoneName | UInt32 | relative offset in !!string section |
 | uCinemaSize | UInt32 | uint32 value |
-| Unk1 | UInt32 | Reserved, always null |
-| uCinemaStart | UInt32 | uint32 value, the ps3 version of this file makes use of the previous offset and this one as an UInt64 offset |
+| u64CinemaStart | UInt64 | uint64 value |
 
 ## sound_fileid_dic.wdb
 N.B: also applies to sound_fileid_dic_us.wdb file
@@ -50,3 +49,26 @@ N.B: also applies to sound_filename_dic_us.wdb
 | fPosX | Float32 | float value |
 | fPosY | Float32 | float value |
 | fPosZ | Float32 | float value |
+
+## zonelist.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| fMovieTotalTimeSec | Float32 | float value |
+| iImageSize | Int32 | int32 value |
+| u8RefZoneNum0 | Bits | Unsigned 8 bits |
+| u8RefZoneNum1 | Bits | Unsigned 8 bits |
+| u8RefZoneNum2 | Bits | Unsigned 8 bits |
+| u8RefZoneNum3 | Bits | Unsigned 8 bits |
+| u8RefZoneNum4 | Bits | Unsigned 8 bits |
+| u8RefZoneNum5 | Bits | Unsigned 8 bits |
+| u8RefZoneNum6 | Bits | Unsigned 8 bits |
+| u8RefZoneNum7 | Bits | Unsigned 8 bits |
+| u8RefZoneNum8 | Bits | Unsigned 8 bits |
+| u8RefZoneNum9 | Bits | Unsigned 8 bits |
+| u8RefZoneNum10 | Bits | Unsigned 8 bits |
+| u1OnDisk0 | Bits | Unsigned 1 bit |
+| u1OnDisk1 | Bits | Unsigned 1 bit |
+| u1OnDisk2 | Bits | Unsigned 1 bit |
+| u1OnDisk3 | Bits | Unsigned 1 bit |
+| u1On1stLayerPS3 | Bits | Unsigned 1 bit |
+| u1On2ndtLayerPS3 | Bits | Unsigned 1 bit |
