@@ -12,6 +12,14 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 | u7Sort | Bits | Unsigned 7 bits |
 | u4Chapter | Bits | Unsigned 4 bits |
 
+## monster_book.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| u6MbookId | Bits | Unsigned 6 bit |
+| u9SortId | Bits | Unsigned 9 bit |
+| u9PictureId | Bits | Unsigned 9 bit |
+| u8Unk1 | Bits | Unsigned 1 bit |
+
 ## movie_items.win32.wdb
 N.B: also applies to movie_items.win32_us.wdb file
 | Field | Type | Description |
@@ -22,6 +30,14 @@ N.B: also applies to movie_items.win32_us.wdb file
 | uCinemaStart | UInt32 | uint32 value |
 
 The ps3 version of this file uses the Unk1 and uCinemaStart fields together as an UInt64 value.
+
+## savepoint.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| sLoadScriptId | UInt32 | relative offset in !!string section |
+| i17PartyPositionMarkerGroupIndex | Bits | Signed 17 bits | 
+| u15SaveIconBackgroundImageIndex | Bits | Unsigned 15 bits |
+| i16SaveIconOverrideImageIndex | Bits | Signed 16 bits |
 
 ## sound_fileid_dic.wdb
 N.B: also applies to sound_fileid_dic_us.wdb file
@@ -75,14 +91,6 @@ N.B: also applies to sound_filename_dic_us.wdb
 | u1OnDisk3 | Bits | Unsigned 1 bit |
 | u1On1stLayerPS3 | Bits | Unsigned 1 bit |
 | u1On2ndtLayerPS3 | Bits | Unsigned 1 bit |
-
-## monster_book.wdb
-| Field | Type | Description |
-| -- | -- | -- |
-| u6MbookId | Bits | Unsigned 6 bit |
-| u9SortId | Bits | Unsigned 9 bit |
-| u9PictureId | Bits | Unsigned 9 bit |
-| u8Unk1 | Bits | Unsigned 1 bit |
 
 ## z###.wdb
 N.B: applies to the wdb files present inside each zone\z### folders
