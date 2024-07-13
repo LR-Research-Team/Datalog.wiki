@@ -90,4 +90,4 @@ N.B: applies to the wdb files present inside each zone\z### folders
 | u6MbookId | Bits | Unsigned 6 bit |
 | u9SortId | Bits | Unsigned 9 bit |
 | u9PictureId | Bits | Unsigned 9 bit |
-| u1Unk1 | Bits | Unsigned 1 bit |
+| u8Unk1 | Bits | Unsigned 1 bit |
