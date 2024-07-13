@@ -76,14 +76,6 @@ N.B: also applies to sound_filename_dic_us.wdb
 | u1On1stLayerPS3 | Bits | Unsigned 1 bit |
 | u1On2ndtLayerPS3 | Bits | Unsigned 1 bit |
 
-## z###.wdb
-N.B: applies to the wdb files present inside each zone\z### folders
-| Field | Type | Description |
-| -- | -- | -- |
-| iBaseNum | Int32 | int32 value |
-| sName0 | UInt32 | relative offset in !!string section |
-| sName1 | UInt32 | relative offset in !!string section |
-
 ## monster_book.wdb
 | Field | Type | Description |
 | -- | -- | -- |
@@ -91,3 +83,11 @@ N.B: applies to the wdb files present inside each zone\z### folders
 | u9SortId | Bits | Unsigned 9 bit |
 | u9PictureId | Bits | Unsigned 9 bit |
 | u8Unk1 | Bits | Unsigned 1 bit |
+
+## z###.wdb
+N.B: applies to the wdb files present inside each zone\z### folders
+| Field | Type | Description |
+| -- | -- | -- |
+| iBaseNum | Int32 | int32 value |
+| sName0 | UInt32 | relative offset in !!string section |
+| sName1 | UInt32 | relative offset in !!string section |
