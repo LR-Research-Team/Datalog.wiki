@@ -40,8 +40,7 @@ These following new sections were introduced:
 Do note that the !!strArray, !!strArrayInfo and the !!strArrayList are only present in some of the WDB files.
 
 ### !!string
-This section contains strings used by each record stored in the WDB file. each string is terminated by a null value. 
-Each record would contain one or more fields with a relative offset in this section. sometimes a record's string offset would point to a null terminator value in this section and this would indicate that the particular field in that record has no string.
+This section contains strings (each terminated by a null value), used by each record stored in the WDB file. each record would contain one or more fields with a relative offset in this section. sometimes a record's string offset would point to a null terminator value in this section and this would indicate that the particular field in that record has no string.
 
 ### !!strtypelist
 This section contains specific values that indicate how each 4bytes field of a record's data is supposed to be parsed. each 4bytes field (UInt32) value in this section would contain the parsing value. in the !!strtypelistb section (introduced from XIII-2 and LR), instead of using 4bytes, a single byte is used for storing the value.
@@ -59,7 +58,7 @@ Do note that one of the ps3 version's WDB file, uses the same value `3` to also 
 Information will be added soon
 
 ## !!version
-This section contains a 4bytes field that potentially holds some sort of version number or id. 
+This section contains a 4bytes field that potentially holds some sort of a version number or id. 
 
 ## !!sheetname
 This section contain a string (null terminated), that gives a brief idea about the type of records that are stored in the WDB file.
@@ -68,7 +67,7 @@ This section contain a string (null terminated), that gives a brief idea about t
 The section contains one or more strings (each null terminated) which are all the field names for each record's data, stored in the WDB file.
 
 ## !structitemnum
-This section contains a UInt32 value that indicates the total number of fields used in the WDB file. you can also use this value to determine the number of field names, present in the !structitem section.
+This section contains a UInt32 value that indicates the total number of fields used in the WDB file. you can use this value to determine the number of field names, present in the !structitem section.
 
 ## !!strArray
 Information will be added soon
