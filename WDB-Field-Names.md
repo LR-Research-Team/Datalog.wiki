@@ -15,10 +15,10 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 ## monster_book.wdb
 | Field | Type | Description |
 | -- | -- | -- |
-| u6MbookId | Bits | Unsigned 6 bit |
-| u9SortId | Bits | Unsigned 9 bit |
-| u9PictureId | Bits | Unsigned 9 bit |
-| u8Unk1 | Bits | Unsigned 1 bit |
+| u6MbookId | Bits | Unsigned 6 bits |
+| u9SortId | Bits | Unsigned 9 bits |
+| u9PictureId | Bits | Unsigned 9 bits |
+| u8Unk1 | Bits | Unsigned 8 bits |
 
 ## movie_items.win32.wdb
 N.B: also applies to movie_items.win32_us.wdb file
