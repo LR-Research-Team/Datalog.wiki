@@ -8,7 +8,7 @@ The following header is for all the different sections.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| 0x0 | 0x4 | UInt32| FourCC. Always 0x53454442 (SEDB, "Square enix database" ?) |
+| 0x0 | 0x4 | UInt32| FourCC. Always 0x53454442 (SEDB, "Section Data Binary") |
 | 0x4 | 0x4 | UInt32| Resource FourCC, gives the section type |
 | 0x8 | 0x4 | UInt32 | Version |
 | 0xC | 0x2 | UInt16 (BE) | Resource type 2, seems to define a subtype |
