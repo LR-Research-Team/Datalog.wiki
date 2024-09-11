@@ -29,7 +29,7 @@ N.B: also applies to movie_items.win32_us.wdb file
 | uReserved | UInt32 | uint32 value |
 | uCinemaStart | UInt32 | uint32 value |
 
-The ps3 version of this file uses the Unk1 and uCinemaStart fields together as an UInt64 value.
+The ps3 version of this file uses the uReserved and uCinemaStart fields together as an UInt64 value.
 
 ## savepoint.wdb
 | Field | Type | Description |
