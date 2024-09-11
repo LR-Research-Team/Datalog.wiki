@@ -26,7 +26,7 @@ N.B: also applies to movie_items.win32_us.wdb file
 | -- | -- | -- |
 | sZoneName | UInt32 | relative offset in !!string section |
 | uCinemaSize | UInt32 | uint32 value |
-| Unk1 | UInt32 | uint32 value |
+| uReserved | UInt32 | uint32 value |
 | uCinemaStart | UInt32 | uint32 value |
 
 The ps3 version of this file uses the Unk1 and uCinemaStart fields together as an UInt64 value.
