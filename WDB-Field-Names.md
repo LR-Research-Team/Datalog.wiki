@@ -1,4 +1,6 @@
-This page contains manually reversed field names for each WDB file from FINAL FANTASY XIII. all the offsets values are in Big Endian order.
+This page contains manually reversed field names for each WDB file from FINAL FANTASY XIII. as of now the field names are reversed and given only for some of the WDB files. more will be added to this page slowly when the field names are reversed.
+
+<br>All the offsets values are in Big Endian order. 
 
 ## auto_clip.wdb
 | Field | Type | Description |
@@ -11,6 +13,74 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 | u4Category | Bits | Unsigned 4 bits |
 | u7Sort | Bits | Unsigned 7 bits |
 | u4Chapter | Bits | Unsigned 4 bits |
+
+## bt_chainbonus.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| u6WhoFrom | Bits | Unsigned 6 bits |
+| u6When0 | Bits | Unsigned 6 bits |
+| u6When1 | Bits | Unsigned 6 bits |
+| u6When2 | Bits | Unsigned 6 bits |
+| u6WhatState | Bits | Unsigned 6 bits |
+| u6WhoTo | Bits | Unsigned 6 bits |
+| u6DoWhat | Bits | Unsigned 6 bits |
+| u6Where | Bits | Unsigned 6 bits |
+| u6How | Bits | Unsigned 6 bits |
+| u16Bonus | Bits | Unsigned 16 bits |
+
+## bt_chara_prop.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| sInfoStrId | UInt32 | relative offset in !!string section |
+| sOpenCondArgS0 | UInt32 | relative offset in !!string section |
+| u1NoLibra | Bits | Unsigned 1 bit |
+| u8OpenCond | Bits | Unsigned 8 bits |
+| u8AiOrderEn | Bits | Unsigned 8 bits |
+| u8AiOrderJm | Bits | Unsigned 8 bits |
+| u4FlavorAtk | Bits | Unsigned 4 bits |
+| u4FlavorBla | Bits | Unsigned 4 bits |
+| u4FlavorDef | Bits | Unsigned 4 bits |
+
+## bt_constants.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| iiVal | Int32 | int32 value |
+| ffVal | Float32 | float value |
+| ssVal | UInt32 | relative offset in !!string section |
+
+## item.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| sItemNameStringId | UInt32 | relative offset in !!string section |
+| sHelpStringId | UInt32 | relative offset in !!string section |
+| sScriptId | UInt32 | relative offset in !!string section |
+| uPurchasePrice | UInt32 | uint32 value |
+| uSellPrice | UInt32 | uint32 value |
+| u8MenuIcon | Bits | Unsigned 8 bits |
+| u8ItemCategory | Bits | Unsigned 8 bits |
+| i16ScriptArg0 | Bits | Signed 16 bits | 
+| i16ScriptArg1 | Bits | Signed 16 bits | 
+| u1IsUseBattleMenu | Bits | Unsigned 1 bit |
+| u1IsUseMenu | Bits | Unsigned 1 bit |
+| u1IsDisposable | Bits | Unsigned 1 bit |
+| u1IsSellable | Bits | Unsigned 1 bit |
+| u5Rank | Bits | Unsigned 5 bits |
+| u6Genre | Bits | Unsigned 6 bits |
+| u1IsIgnoreGenre | Bits | Unsigned 1 bit |
+| u16SortAllByKCategory | Bits | Unsigned 16 bits |
+| u16SortCategoryByCategory | Bits | Unsigned 16 bits |
+| u16Experience | Bits | Unsigned 16 bits |
+| i8Noise | Bits | Signed 8 bits |
+| u1IsUseItemChange | Bits | Unsigned 1 bit |
+
+## item_consume.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| sAbilityId | UInt32 | relative offset in !!string section |
+| sLearnAbilityId | UInt32 | relative offset in !!string section |
+| u1IsUseRemodel | Bits | Unsigned 1 bit |
+| u1IsUseGrow | Bits | Unsigned 1 bit |
+| u16ConsumeAP | Bits | Unsigned 16 bits |
 
 ## monster_book.wdb
 | Field | Type | Description |
@@ -51,6 +121,12 @@ N.B: also applies to sound_filename_dic_us.wdb
 | Field | Type | Description |
 | -- | -- | -- |
 | sResourceName | UInt32 | relative offset in !!string section |
+
+## special_ability.wdb
+| Field | Type | Description |
+| sAbility | UInt32 | relative offset in !!string section |
+| u6Genre | Bits | Unsigned 6 bits |
+| u3Count | Bits | Unsigned 3 bits |
 
 ## treasurebox.wdb
 | Field | Type | Description |
