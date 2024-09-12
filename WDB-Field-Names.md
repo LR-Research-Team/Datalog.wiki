@@ -124,6 +124,7 @@ N.B: also applies to sound_filename_dic_us.wdb
 
 ## special_ability.wdb
 | Field | Type | Description |
+| -- | -- | -- |
 | sAbility | UInt32 | relative offset in !!string section |
 | u6Genre | Bits | Unsigned 6 bits |
 | u3Count | Bits | Unsigned 3 bits |
