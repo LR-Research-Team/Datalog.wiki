@@ -88,7 +88,7 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 | u6MbookId | Bits | Unsigned 6 bits |
 | u9SortId | Bits | Unsigned 9 bits |
 | u9PictureId | Bits | Unsigned 9 bits |
-| u8Unk1 | Bits | Unsigned 8 bits |
+| u1Unk | Bits | Unsigned 1 bit |
 
 ## movie_items.win32.wdb
 N.B: also applies to movie_items.win32_us.wdb file
