@@ -82,6 +82,62 @@ This page contains manually reversed field names for each WDB file from FINAL FA
 | u1IsUseGrow | Bits | Unsigned 1 bit |
 | u16ConsumeAP | Bits | Unsigned 16 bits |
 
+## item_weapon.wdb
+N.B: Only reversed partially
+| Field | Type | Description |
+| -- | -- | -- |
+| sWeaponCharaSpecId | UInt32 | relative offset in !!string section |
+| sWeaponCharaSpecId2 | UInt32 | relative offset in !!string section |
+| sAbility | UInt32 | relative offset in !!string section |
+| sAbility2 | UInt32 | relative offset in !!string section |
+| sAbility3 | UInt32 | relative offset in !!string section |
+| sUpgradeAbility | UInt32 | relative offset in !!string section |
+| sAbilityHelpStringId | UInt32 | relative offset in !!string section |
+| uBuyPriceIncrement | UInt32 | uint32 value |
+| uSellPriceIncrement | UInt32 | uint32 value |
+| sDisasItem1 | UInt32 | relative offset in !!string section |
+| sDisasItem2 | UInt32 | relative offset in !!string section |
+| sDisasItem3 | UInt32 | relative offset in !!string section |
+| sDisasItem4 | UInt32 | relative offset in !!string section |
+| sDisasItem5 | UInt32 | relative offset in !!string section |
+| u8UnkVal1 | Bits | Unsigned 8 bits |
+| u8UnkVal2 | Bits | Unsigned 8 bits |
+| u2UnkVal3 | Bits | Unsigned 2 bits |
+| u7MaxLvl | Bits | Unsigned 7 bits |
+| u4UnkVal4 | Bits | Unsigned 4 bits |
+| u1UnkBool1 | Bits | Unsigned 1 bit |
+| u1UnkBool2 | Bits | Unsigned 1 bit |
+| u1UnkBool3 | Bits | Unsigned 1 bit |
+| i10ExpRate1 | Bits | Signed 10 bits |
+| i10ExpRate2 | Bits | Signed 10 bits |
+| i10ExpRate3 | Bits | Signed 10 bits |
+| u1UnkBool4 | Bits | Unsigned 1 bit |
+| u1UnkBool5 | Bits | Unsigned 1 bit |
+| u8StatusModKind0 | Bits | Unsigned 8 bits |
+| u8StatusModKind1 | Bits | Unsigned 8 bits |
+| u4StatusModType | Bits | Unsigned 4 bits |
+| u1UnkBool6 | Bits | Unsigned 1 bit |
+| u1UnkBool7 | Bits | Unsigned 1 bit |
+| u16UnkVal5 | Bits | Unsigned 16 bits |
+| i16StatusModVal | Bits | Signed 16 bits |
+| u16UnkVal6 | Bits | Unsigned 16 bits |
+| i16AttackModVal | Bits | Signed 16 bits |
+| u16UnkVal7 | Bits | Unsigned 16 bits |
+| i16MagicModVal | Bits | Signed 16 bits |
+| i16AtbModVal | Bits | Signed 16 bits |
+| u16UnkVal8 | Bits | Unsigned 16 bits |
+| u16UnkVal9 | Bits | Unsigned 16 bits |
+| u16UnkVal10 | Bits | Unsigned 16 bits |
+| u14DisasRate1 | Bits | Unsigned 14 bits |
+| u7UnkVal11 | Bits | Unsigned 7 bits |
+| u7UnkVal12 | Bits | Unsigned 7 bits |
+| u14DisasRate2 | Bits | Unsigned 14 bits |
+| u14DisasRate3 | Bits | Unsigned 14 bits |
+| u7UnkVal13 | Bits | Unsigned 7 bits |
+| u14DisasRate4 | Bits | Unsigned 14 bits |
+| u7UnkVal14 | Bits | Unsigned 7 bits |
+| u14DisasRate5 | Bits | Unsigned 14 bits |
+
 ## monster_book.wdb
 | Field | Type | Description |
 | -- | -- | -- |
@@ -100,6 +156,38 @@ N.B: also applies to movie_items.win32_us.wdb file
 | uCinemaStart | UInt32 | uint32 value |
 
 The ps3 version of this file uses the uReserved and uCinemaStart fields together as an UInt64 value.
+
+## party.wdb
+| Field | Type | Description |
+| -- | -- | -- |
+| sCharaSpecId | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId0 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId1 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId2 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId3 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId4 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId5 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId6 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId7 | UInt32 | relative offset in !!string section |
+| sSubCharaSpecId8 | UInt32 | relative offset in !!string section |
+| sRideObjectCharaSpecId0 | UInt32 | relative offset in !!string section |
+| sRideObjectCharaSpecId1 | UInt32 | relative offset in !!string section |
+| sFieldFreeCameraSettingResourceId | UInt32 | relative offset in !!string section |
+| sIconResourceId | UInt32 | relative offset in !!string section |
+| sScriptIdOnPartyCharaAIStarted | UInt32 | relative offset in !!string section |
+| sScriptIdOnIdle | UInt32 | relative offset in !!string section |
+| sBattleCharaSpecId | UInt32 | relative offset in !!string section |
+| sSummonId | UInt32 | relative offset in !!string section |
+| fStopDistance | Float32 | float value |
+| fWalkDistance | Float32 | float value |
+| fPlayerRestraint | Float32 | float value |
+| u1IsEnableUserControl | Bits | Unsigned 1 bit |
+| u5OrderNumForCrest | Bits | Unsigned 5 bits |
+| u8OrderNumForTool | Bits | Unsigned 8 bits |
+| u7Expresspower | Bits | Unsigned 7 bits |
+| u7Willpower | Bits | Unsigned 7 bits |
+| u7Brightness | Bits | Unsigned 7 bits |
+| u7Cognition | Bits | Unsigned 7 bits |
 
 ## savepoint.wdb
 | Field | Type | Description |
