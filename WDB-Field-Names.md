@@ -9,12 +9,8 @@ The following list contains commonly used starting letters for the field names.
 | f# | represents a non decimal signed integer value field |
 | i# | represents a signed integer value field |
 | s | represents a string value field |
-| s# | represents a string value field. the value points to the string's index in the !!strArray section |
+| s# | represents a string value field. the value points to the string item's index in the !!strArray section |
 | u# | represents an unsigned integer value field |
-
-
-
-
 
 # Field names for FINAL FANTASY XIII's WDBs
 This section contains manually reversed field names for each WDB file from FINAL FANTASY XIII. as of now the field names are reversed and given only for some of the WDB files. more will be added to this page slowly when their field names are reversed.
