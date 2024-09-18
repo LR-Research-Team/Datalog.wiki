@@ -1,4 +1,23 @@
-This page contains manually reversed field names for each WDB file from FINAL FANTASY XIII. as of now the field names are reversed and given only for some of the WDB files. more will be added to this page slowly when the field names are reversed.
+# Field name types
+The field names in the WDB files indicates how to parse each record's binary data and is present only in XIII-2 and XIII-LR's WDB files. each field would begin with a single letter that indicates the type of field, a number that indicates the amount of bits used by that field's value, and a small description about what the field is supposed to do ingame. 
+
+The following list contains commonly used starting letters for the field names.
+
+| Field Letter | Description |
+| -- | -- |
+| f | represents a floating point value field |
+| f# | represents a non decimal signed integer value field |
+| i# | represents a signed integer value field |
+| s | represents a string value field |
+| s# | represents a string value field. the value points to the string's index in the !!strArray section |
+| u# | represents an unsigned integer value field |
+
+
+
+
+
+# Field names for FINAL FANTASY XIII's WDBs
+This section contains manually reversed field names for each WDB file from FINAL FANTASY XIII. as of now the field names are reversed and given only for some of the WDB files. more will be added to this page slowly when their field names are reversed.
 
 <br>All the offsets values are in Big Endian order. 
 
