@@ -126,6 +126,23 @@ This section contains manually reversed field names for each WDB file from FINAL
 | u16Mag15 | Bits | Unsigned 16 bits |
 | u16Mag16 | Bits | Unsigned 16 bits |
 
+## crystal wdb files
+* crystal_fang.wdb
+* crystal_hope.wdb
+* crystal_lightning.wdb
+* crystal_sazh.wdb
+* crystal_snow.wdb
+* crystal_vanille.wdb
+
+| Field | Type | Description |
+| -- | -- | -- |
+| uCPCost | UInt32 | uint32 value |
+| sAbilityID | UInt32 | relative offset in !!string section |
+| u4Role | Bits | Unsigned 4 bits |
+| u4CrystalStage | Bits | Unsigned 4 bits |
+| u8NodeType | Bits | Unsigned 8 bits |
+| u16NodeVal | Bits | Unsigned 16 bits |
+
 ## item.wdb
 | Field | Type | Description |
 | -- | -- | -- |
