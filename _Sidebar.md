@@ -68,3 +68,4 @@
 * Resources
    * [File info docs](https://github.com/LR-Research-Team/Datalog/wiki/File-info-docs)  
    * [Zone info docs](https://github.com/LR-Research-Team/Datalog/wiki/Zone-info-docs)
+   * [File ID docs](https://github.com/LR-Research-Team/Datalog/wiki/File-ID-docs)
