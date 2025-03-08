@@ -1,4 +1,4 @@
-These docs contain the documentation on the contents that some of the game files contain.
+These docs contain information on some of the game files from the trilogy.
 <br>
 
 Currently only Lightning Returns and a small bit of data from Final Fantasy XIII-2 has some documentation on its doc sheets. this includes information for main characters models, garb models, weapon models, monster models, and some environment models.
