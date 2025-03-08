@@ -48,7 +48,7 @@
    * [Encoding Keys Info](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-Info)
    * [Encoding Keys Common](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-Common)
    * [Encoding Keys XIII](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-XIII)
-   * [Encoding Keys XIII-2](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-XIII-2)
+   * [Encoding Keys XIII-2](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-XIII%E2%80%902)
    * [Encoding Keys LR](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-LR)
    </details>
 
