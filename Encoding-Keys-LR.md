@@ -1,0 +1,1 @@
+This page contains encoding keys used only by LIGHTNING RETURNS FINAL FANTASY XIII.
