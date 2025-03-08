@@ -66,6 +66,8 @@
    * [Importing custom BGM](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Importing-custom-BGM-into-Final-Fantasy-XIII-trilogy-(with-looping))
 
 * Resources
+   * [Additional Tools](https://github.com/LR-Research-Team/Datalog/wiki/additional-tools-docs)
+   * [Directory Info](https://github.com/LR-Research-Team/Datalog/wiki/dirs-info)
    * [File ID docs](https://github.com/LR-Research-Team/Datalog/wiki/File-ID-docs)
    * [File info docs](https://github.com/LR-Research-Team/Datalog/wiki/File-info-docs)  
    * [Zone info docs](https://github.com/LR-Research-Team/Datalog/wiki/Zone-info-docs)
