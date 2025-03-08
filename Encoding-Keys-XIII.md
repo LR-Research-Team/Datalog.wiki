@@ -1,0 +1,1 @@
+This page contains encoding keys used only by FINAL FANTASY XIII.
