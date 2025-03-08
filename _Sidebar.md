@@ -46,6 +46,10 @@
 
    * [ZTR](https://github.com/LR-Research-Team/Datalog/wiki/ZTR)
    * [Encoding Keys Info](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-Info)
+   * [Encoding Keys Common](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-Common)
+   * [Encoding Keys XIII](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-XIII)
+   * [Encoding Keys XIII-2](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-XIII2)
+   * [Encoding Keys LR](https://github.com/LR-Research-Team/Datalog/wiki/Encoding-Keys-LR)
    </details>
 
    <details>
