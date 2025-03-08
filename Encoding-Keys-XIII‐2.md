@@ -2,7 +2,7 @@ This page contains encoding keys used only by FINAL FANTASY XIII-2.
 
 ### Color keys
 
-The color keys indicate the color with which a particular portion of text is displayed ingame and these keys are common for FINAL FANTASY XIII-2 and LIGHTNING RETURNS FINAL FANTASY XIII. 
+The color keys indicate the color with which a particular portion of text is displayed ingame in FINAL FANTASY XIII-2.
 <br>Please refer to the images given below, to get a better idea on how the colors would look like when its displayed ingame. 
 
 <br>![Image Text](https://github.com/LR-Research-Team/Datalog/blob/main/images/xiii2_ztr_colors.png)
