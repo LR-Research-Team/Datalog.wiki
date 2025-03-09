@@ -722,7 +722,7 @@ This chunk container is used to define bounding box information (Mesh & MDL) and
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | 0x0 | 0x20 | [Chunk Container Header](https://github.com/LR-Research-Team/Datalog/wiki/TRB#chunk-container-header) | Chunk Container Header |
-| 0x20 | 0x30 | [AABB Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#AABB-/-Comp)[Variable count] | AABB Chunk |
+| 0x20 | 0x30 | [AABB Chunk](https://github.com/LR-Research-Team/Datalog/wiki/TRB#aabb--comp)[Variable count] | AABB Chunk |
 
 ### LTCD
 
