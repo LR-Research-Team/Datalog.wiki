@@ -1,9 +1,10 @@
 These docs contain information on file IDs that are used by some of files in their filecodes. you can use these IDs as a reference when generating new filepaths for these types of files with the [WhiteFilelistManager](https://github.com/Surihix/WhiteFilelistManager) tool.
 ***
-<br>
 
 ## Sound files
-Files referenced in this doc, can be found in the `sound/pack` folder. this docs contains just the internal names of the sound files without the `.win32` suffix and the extension.
+Files referenced in this doc, can be found in the `sound/pack` folder. 
+
+Only the internal names of the sound files are given in the doc and as these are internal names, they do not have the platform identifier `.win32` string suffix at the end of the name.
 
 XIII and XIII-2 have an additional sheet called `_us` which includes a separate set of ids for all the files when they are included with the english audio files. because of this reason, there can be cases where the same filename would use a different id, when included with the english audio files.
 
