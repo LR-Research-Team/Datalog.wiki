@@ -10,7 +10,9 @@
 
 * [WDBJsonTool](https://github.com/Surihix/WDBJsonTool) - allows you to extract WDB files to Json format as well as convert the Json file back to WDB format.
 
-* [WDBXlsxConverter](https://github.com/Surihix/WDBXlsxConverter) - allows you to convert the WDB files to Xlsx format.
+* [WDBXlsxTool](https://github.com/Surihix/WDBXlsxTool) - allows you to extract WDB files to excel (.xlsx) format as well as convert the xlsx file back to WDB format.
+
+* [WDBXlsxConverter](https://github.com/Surihix/WDBXlsxConverter) [depreciated] - allows you to convert the WDB files to Xlsx format.
 
 * [WhiteBinTools](https://github.com/Surihix/WhiteBinTools) - allows you to manage the filelist and white archive files present in the trilogy.
 
