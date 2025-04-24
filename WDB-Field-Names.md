@@ -690,7 +690,7 @@ N.B: also applies to mapset_loc###.wdb files present inside the db\bg folder
 | u6MbookId | Bits | Unsigned 6 bits |
 | u9SortId | Bits | Unsigned 9 bits |
 | u9PictureId | Bits | Unsigned 9 bits |
-| u1Unk | Bits | Unsigned 1 bit |
+| u1UnkBool | Bits | Unsigned 1 bit |
 
 ## movie.wdb
 | Field | Type | Description |
