@@ -31,6 +31,7 @@
    <details>
    <summary>Event Schedule Formats</summary>
 
+   * XWB
    * SCB
    * SRB
    </details>
