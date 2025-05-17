@@ -1,13 +1,13 @@
 ### Navigation Links
 - [Accessories](#accessories)
-- [Artefacts & Gate Seals]()
+- [Artefacts & Gate Seals](#artefacts--gate-seals)
 - [Adornments](#adornments)
-- [Casino Items]()
+- [Casino Items](#casino-items)
 - [Consumables](#consumables)
 - [Keys](#keys)
 - [Maps](#maps)
 - [Materials](#materials)
-- [Monster Crystals]()
+- [Monster Crystals](#monster-crystals)
 - [Weapons](#weapons)
 
 ### Accessories
