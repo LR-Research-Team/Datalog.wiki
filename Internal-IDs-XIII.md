@@ -1,3 +1,13 @@
+### Navigation Links
+- [Abilities](#abilities)
+- [Accessories](#accessories)
+- [Consumables](#consumables)
+- [Keys](#keys)
+- [Materials](#materials)
+- [Stats](#stats)
+- [Synthesized Abilities](#synthesized-abilities)
+- [Weapons](#weapons)
+
 ### Abilities
 
 | ID | Name |
