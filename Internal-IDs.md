@@ -1,8 +1,8 @@
 This page contains links to internal ids used for representing abilities, items, and stats used by each game from the trilogy
 ***
 
-- XIII IDs
+- [XIII IDs](https://github.com/LR-Research-Team/Datalog/wiki/Internal-IDs-XIII)
 
-- XIII-2 IDs
+- [XIII-2 IDs](https://github.com/LR-Research-Team/Datalog/wiki/Internal-IDs-XIII-2)
 
-- LR IDs
+- [LR IDs]()
