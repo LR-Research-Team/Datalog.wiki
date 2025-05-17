@@ -29,6 +29,13 @@
    </details> 
 
    <details>
+   <summary>Event Schedule Formats</summary>
+
+   * SCB
+   * SRB
+   </details>
+
+   <details>
    <summary>Map Format</summary>
 
    * LYB
