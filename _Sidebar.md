@@ -74,4 +74,5 @@
    * [Directory Info](https://github.com/LR-Research-Team/Datalog/wiki/Directory-Info)
    * [File ID docs](https://github.com/LR-Research-Team/Datalog/wiki/File-ID-docs)
    * [File info docs](https://github.com/LR-Research-Team/Datalog/wiki/File-info-docs)  
+   * [Internal IDs](https://github.com/LR-Research-Team/Datalog/wiki/Internal-IDs)
    * [Zone info docs](https://github.com/LR-Research-Team/Datalog/wiki/Zone-info-docs)
