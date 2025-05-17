@@ -5,4 +5,4 @@ This page contains links to internal ids used for representing abilities, items,
 
 - [XIII-2 IDs](https://github.com/LR-Research-Team/Datalog/wiki/Internal-IDs-XIII%E2%80%902)
 
-- [LR IDs]()
+- [LR IDs](https://github.com/LR-Research-Team/Datalog/wiki/Internal-IDs-LR)
