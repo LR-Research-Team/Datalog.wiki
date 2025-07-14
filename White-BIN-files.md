@@ -93,6 +93,6 @@ The following offsets are present at the end of the filelist file and is part of
 | 0x0 | 0x4 | UInt32 | Filelist data size. same as the encryption header but in LE |
 | 0x4 | 0x4 | UInt32 | Filelist checksum |
 
-If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header, and footer sections. the MD5 hash need not be updated as the game just uses those bytes in the header as a seed for decryption/encryption processes. the size of the filelist data has to be divisible by 8 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 8 value. 
+If you are rebuilding the filelist file, then make sure to update the filelist data size values present in the header, and footer sections. the MD5 hash need not be updated as the game directly uses those bytes in the header as a seed for decryption process. the size of the filelist data has to be divisible by 8 and if its not divisible, then add some null bytes at the end to pad the size to the next closest divisible by 8 value. 
 
 After you are done building the filelist, encrypt the file with WhiteCryptTool's encryption function. this will also calculate the checksum of the filelist before encrypting it.
