@@ -60,7 +60,7 @@ The filelist file has to be decrypted with the [WhiteCryptTool](https://github.c
 | 0x14 | 0x4 | UInt32 | Encryption tag. value is always 501232760 |
 | 0x18 | 0x8 | UInt32[2] | Reserved, always null |
 
-Note: The MD5 hash is just for the decrypted filelist data without the additional padding, the [Filelist Encryption Header](https://github.com/LR-Research-Team/Datalog/wiki/White-BIN-files#filelist-encryption-header) and [Filelist Encryption Footer](https://github.com/LR-Research-Team/Datalog/wiki/White-BIN-files#filelist-encryption-footer) sections.
+Note: The MD5 hash is just for the decrypted filelist data without the additional padding at the end of the filelist data, the [Filelist Encryption Header](https://github.com/LR-Research-Team/Datalog/wiki/White-BIN-files#filelist-encryption-header) and [Filelist Encryption Footer](https://github.com/LR-Research-Team/Datalog/wiki/White-BIN-files#filelist-encryption-footer) sections.
 
 #### Filelist Header section
 | Offset | Size | Type | Description |
