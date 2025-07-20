@@ -75,7 +75,7 @@
    <details>
    <summary>Vfx Formats</summary>
 
-   * [VTEX](https://github.com/LR-Research-Team/Datalog/wiki/VTEX)
+   * VTEX
    * VEFF
    * VMDL
    * VANM
