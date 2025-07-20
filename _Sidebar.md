@@ -72,6 +72,15 @@
    * DAT
    </details>
 
+   <details>
+   <summary>Vfx Formats</summary>
+
+   * [VTEX](https://github.com/LR-Research-Team/Datalog/wiki/VTEX)
+   * VEFF
+   * VMDL
+   * VANM
+   </details>
+
 * Guides
    * [Setting up the Nova Chrysalia Mod manager](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Setting-up-the-Nova-Chrysalia-Mod-manager)
    * [Installing mods for Nova Chrysalia](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Installing-mods-for-Nova-Chrysalia)
