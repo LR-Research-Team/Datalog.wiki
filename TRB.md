@@ -91,7 +91,7 @@ N.B.: This chunk is in Big Endian.
 | --- | --- | 
 | 0x0 | "Classic" | 
 | 0x1 | Cubemap | 
-| 0x2 | "Stacked" ? | 
+| 0x2 | "Volumemap" | 
 
 #### Mipmap Specs
 
