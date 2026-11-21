@@ -2,7 +2,7 @@
 There are mainly two types of Mods that are made to work with Nova Chrysalia's Unpacked filesystem mode function. 
 * Mod files that are packed in a .ncmp file format which has to be installed through Nova
 * Mod files that modify or replace the unpacked game files which only work when the game is running in **Unpacked mode**. 
-  You will find this type of mods linked in the [Discord server](https://discord.gg/mvqaETHjbh) in the **#releases** channel
+  You will find this type of mods linked in the [Discord server](https://discord.gg/73FGmVhfG) in the **#releases** channel
 
 All of these mods will require the game data to be Unpacked and will only work if the game is launched through Nova, with the Filesystem set to **Unpacked Mode**.
 
