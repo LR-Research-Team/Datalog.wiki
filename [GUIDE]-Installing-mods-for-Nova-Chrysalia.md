@@ -11,7 +11,7 @@ All of these mods will require the game data to be Unpacked and will only work i
 Here is a demo which will help to identify and install a .ncmp mod file with Nova.
 
 
-1. Download the Core mods.zip file from the **#announcements** channel in the [Discord server](https://discord.gg/mvqaETHjbh).
+1. Download the Core mods.zip file from the **#announcements** channel in the [Discord server](https://discord.gg/73FGmVhfG).
 
 2. Extract the zip file that you downloaded and you will get lots of .ncmp files. Take notice of the filenames and you will see the short names that are used to refer to the games from the FFXIII trilogy (as explained in the [Setting up the Nova Chrysalia Mod manager](https://github.com/LR-Research-Team/Datalog/wiki/%5BGUIDE%5D-Setting-up-the-Nova-Chrysalia-Mod-manager) guide page).
 
